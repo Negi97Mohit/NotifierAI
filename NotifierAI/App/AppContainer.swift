@@ -29,7 +29,7 @@ public final class AppContainer {
         let keychain = KeychainStore.shared
         let permissionManager = PermissionManager()
         let discoveryService = AppDiscoveryService(store: store)
-        let mcpClient = MCPClientService(store: store, keychain: keychain)
+        let mcpClient = MCPClientService(store: store, keychain: keychain, seedDemoIfEmpty: inMemory)
         let integrationRegistry = IntegrationRegistry(
             discoveryService: discoveryService,
             mcpClient: mcpClient,

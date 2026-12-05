@@ -20,12 +20,49 @@ public struct StatusPill: View {
             }
             Text(title)
                 .font(.caption2.weight(.medium))
+                .lineLimit(1)
         }
         .padding(.horizontal, 8)
         .padding(.vertical, 4)
         .foregroundStyle(color)
         .background(color.opacity(0.12), in: Capsule())
+        .fixedSize(horizontal: true, vertical: false)
         .accessibilityElement(children: .combine)
+    }
+}
+
+/// Renders real App Store artwork when available, or a brand-tinted iOS icon badge.
+public struct AppProfileIcon: View {
+    public let artworkURL: String?
+    public let systemImage: String
+    public let tint: Color
+    public var size: CGFloat = 38
+
+    public init(artworkURL: String?, systemImage: String, tint: Color = .accentColor, size: CGFloat = 38) {
+        self.artworkURL = artworkURL
+        self.systemImage = systemImage
+        self.tint = tint
+        self.size = size
+    }
+
+    public var body: some View {
+        if let raw = artworkURL, let url = URL(string: raw), !raw.isEmpty {
+            AsyncImage(url: url) { phase in
+                switch phase {
+                case .success(let image):
+                    image
+                        .resizable()
+                        .scaledToFill()
+                        .frame(width: size, height: size)
+                        .clipShape(RoundedRectangle(cornerRadius: size * 0.24, style: .continuous))
+                default:
+                    AppSymbolBadge(systemImage: systemImage, tint: tint, size: size)
+                }
+            }
+            .frame(width: size, height: size)
+        } else {
+            AppSymbolBadge(systemImage: systemImage, tint: tint, size: size)
+        }
     }
 }
 
@@ -76,10 +113,13 @@ public struct MetricTile: View {
             Text(value)
                 .font(.title2.weight(.semibold))
                 .monospacedDigit()
+                .lineLimit(1)
+                .minimumScaleFactor(0.75)
             Text(title)
                 .font(.caption)
                 .foregroundStyle(.secondary)
                 .lineLimit(1)
+                .minimumScaleFactor(0.8)
         }
         .padding(NotifierTheme.Spacing.md)
         .frame(maxWidth: .infinity, alignment: .leading)

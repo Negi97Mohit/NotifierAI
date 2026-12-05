@@ -485,9 +485,6 @@ public final class NotificationIntelligenceEngine {
         self.integrationRegistry = integrationRegistry
         self.activeProvider = provider
         self.notifications = store.loadNotifications()
-        if notifications.isEmpty {
-            seedInitialSamples()
-        }
     }
 
     public func ingestAndAnalyze(
@@ -555,13 +552,5 @@ public final class NotificationIntelligenceEngine {
     public func clearAll() {
         store.clearNotifications()
         notifications = []
-    }
-
-    private func seedInitialSamples() {
-        Task {
-            for sample in SampleNotificationTemplate.defaults.prefix(3) {
-                _ = await loadSample(sample)
-            }
-        }
     }
 }

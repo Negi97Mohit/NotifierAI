@@ -20,6 +20,8 @@ public struct AppProfile: Identifiable, Codable, Hashable, Sendable {
     public var category: AppCategory
     public var summary: String
     public var iconSymbol: String
+    public var artworkURL: String?
+    public var brandTintHex: String?
     public var documentationURL: String?
     public var supportedIntegrationTypes: [IntegrationType]
     public var capabilities: [AppCapability]
@@ -38,6 +40,8 @@ public struct AppProfile: Identifiable, Codable, Hashable, Sendable {
         category: AppCategory,
         summary: String,
         iconSymbol: String = "app.dashed",
+        artworkURL: String? = nil,
+        brandTintHex: String? = nil,
         documentationURL: String? = nil,
         supportedIntegrationTypes: [IntegrationType] = [],
         capabilities: [AppCapability] = [],
@@ -55,6 +59,8 @@ public struct AppProfile: Identifiable, Codable, Hashable, Sendable {
         self.category = category
         self.summary = summary
         self.iconSymbol = iconSymbol
+        self.artworkURL = artworkURL
+        self.brandTintHex = brandTintHex
         self.documentationURL = documentationURL
         self.supportedIntegrationTypes = supportedIntegrationTypes
         self.capabilities = capabilities

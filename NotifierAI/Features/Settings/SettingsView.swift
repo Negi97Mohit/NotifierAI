@@ -3,6 +3,7 @@ import SwiftUI
 public struct SettingsView: View {
     @Bindable var container: AppContainer
     @State private var showingResetAlert = false
+    @State private var showingOnboarding = false
 
     public init(container: AppContainer) {
         self.container = container
@@ -11,39 +12,11 @@ public struct SettingsView: View {
     public var body: some View {
         NavigationStack {
             List {
-                Section("AI & Intelligence") {
-                    HStack {
-                        Label("Active Provider", systemImage: "cpu")
-                        Spacer()
-                        StatusPill(title: container.intelligenceEngine.activeProvider.displayName, color: .green)
-                    }
-
-                    NavigationLink {
-                        ClaudeConfigurationView(container: container)
-                    } label: {
-                        HStack {
-                            Label("Claude Configuration", systemImage: "sparkles")
-                            Spacer()
-                            Text(container.claudeConfig.connectionStatus.label)
-                                .font(.caption)
-                                .foregroundStyle(.secondary)
-                        }
-                    }
-
-                    HStack {
-                        Label("On-Device Model Provider", systemImage: "brain")
-                        Spacer()
-                        Text("Planned")
-                            .font(.caption)
-                            .foregroundStyle(.secondary)
-                    }
-                }
-
-                Section("Privacy & Permissions") {
+                Section("Permissions & Services") {
                     NavigationLink {
                         PermissionsSettingsView(container: container)
                     } label: {
-                        Label("iOS Permissions (EventKit, Contacts)", systemImage: "hand.raised")
+                        Label("iOS Permissions", systemImage: "hand.raised")
                     }
 
                     NavigationLink {
@@ -51,16 +24,42 @@ public struct SettingsView: View {
                     } label: {
                         Label("Apple Services Workspace", systemImage: "iphone")
                     }
+
+                    Button {
+                        showingOnboarding = true
+                    } label: {
+                        Label("Setup & Permissions Guide", systemImage: "sparkles.rectangle.stack")
+                    }
                 }
 
-                Section("Connected Services") {
+                Section("Intelligence") {
+                    HStack {
+                        Label("Engine", systemImage: "cpu")
+                        Spacer()
+                        StatusPill(title: "On-Device", color: .green)
+                    }
+
+                    NavigationLink {
+                        ClaudeConfigurationView(container: container)
+                    } label: {
+                        HStack {
+                            Label("AI Keychain", systemImage: "key")
+                            Spacer()
+                            Text(container.claudeConfig.hasStoredKey ? "Saved" : "Optional")
+                                .font(.caption)
+                                .foregroundStyle(.secondary)
+                        }
+                    }
+                }
+
+                Section("Overview") {
                     LabeledContent("MCP Servers", value: "\(container.mcpClient.servers.count)")
-                    LabeledContent("Registry Bindings", value: "\(container.integrationRegistry.integrations.count)")
-                    LabeledContent("Manual Apps", value: "\(container.discoveryService.apps.filter(\.isUserRegistered).count)")
+                    LabeledContent("Active Integrations", value: "\(container.integrationRegistry.integrations.count)")
+                    LabeledContent("Registered Apps", value: "\(container.discoveryService.apps.filter(\.isUserRegistered).count)")
                 }
 
-                Section("Local Data Management") {
-                    Button("Clear Processed Notifications") {
+                Section("Local Data") {
+                    Button("Clear Analyzed Alerts") {
                         container.intelligenceEngine.clearAll()
                     }
                     Button("Clear Activity History") {
@@ -71,27 +70,33 @@ public struct SettingsView: View {
                     }
                 }
 
-                Section("Diagnostics & Platform Boundaries") {
+                Section("Diagnostics") {
                     NavigationLink {
                         ArchitectureDiagnosticsView(container: container)
                     } label: {
-                        Label("System Capabilities & Limitations", systemImage: "stethoscope")
+                        Label("Capabilities & iOS Rules", systemImage: "stethoscope")
                     }
                 }
             }
             .listStyle(.insetGrouped)
             .safeAreaPadding(.bottom, FloatingTabBar.reservedBottomPadding)
             .navigationTitle("Settings")
+            .fullScreenCover(isPresented: $showingOnboarding) {
+                OnboardingView(container: container, isReplay: true) {
+                    showingOnboarding = false
+                }
+            }
             .alert("Reset Local Data?", isPresented: $showingResetAlert) {
                 Button("Reset", role: .destructive) {
                     container.store.clearAllUserData()
                     container.discoveryService.reloadCatalog()
                     container.integrationRegistry.rebuildRegistry()
                     container.actionEngine.refreshActivityLog()
+                    container.workflowEngine.loadSavedWorkflows()
                 }
                 Button("Cancel", role: .cancel) {}
             } message: {
-                Text("This clears locally stored notifications, activity logs, custom apps, and saved server configurations. Keychain secrets are preserved unless deleted individually.")
+                Text("This clears locally stored alerts, activity logs, custom apps, workflows, and server configurations. Keychain secrets are preserved unless removed individually.")
             }
         }
     }

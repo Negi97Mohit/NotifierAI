@@ -4,7 +4,7 @@ public struct HomeView: View {
     @Bindable var container: AppContainer
     @Binding var selectedTab: PrimaryTab
 
-    @State private var showingSimulator = false
+    @State private var showingAnalyzeSheet = false
     @State private var showingNativeWorkspace = false
     @State private var showingCreateWorkflow = false
     @State private var selectedActionSheetRequest: ActionRequest?
@@ -38,9 +38,9 @@ public struct HomeView: View {
         NavigationStack {
             List {
                 summaryMetricsSection
+                notificationIntelligenceSection
                 workflowsSection
                 integrationHealthSection
-                notificationIntelligenceSection
                 availableActionsSection
                 recentActivitySection
             }
@@ -50,9 +50,9 @@ public struct HomeView: View {
             .toolbar {
                 ToolbarItem(placement: .primaryAction) {
                     Button {
-                        showingSimulator = true
+                        showingAnalyzeSheet = true
                     } label: {
-                        Label("Simulate Alert", systemImage: "bell.badge.plus")
+                        Label("Analyze", systemImage: "plus.bubble")
                     }
                 }
                 ToolbarItem(placement: .topBarLeading) {
@@ -69,7 +69,7 @@ public struct HomeView: View {
                 container.integrationRegistry.rebuildRegistry()
                 await container.intelligenceEngine.reanalyzeAll()
             }
-            .sheet(isPresented: $showingSimulator) {
+            .sheet(isPresented: $showingAnalyzeSheet) {
                 NotificationSimulatorSheet(container: container)
             }
             .sheet(isPresented: $showingNativeWorkspace) {
@@ -105,7 +105,7 @@ public struct HomeView: View {
                     tint: .blue
                 )
                 MetricTile(
-                    title: "Active MCP",
+                    title: "MCP Servers",
                     value: "\(activeMCPServersCount)",
                     systemImage: "network",
                     tint: .green
@@ -117,7 +117,7 @@ public struct HomeView: View {
                     tint: .orange
                 )
                 MetricTile(
-                    title: "Processed Alerts",
+                    title: "Analyzed Alerts",
                     value: "\(container.intelligenceEngine.notifications.count)",
                     systemImage: "tray.full",
                     tint: .purple
@@ -125,6 +125,66 @@ public struct HomeView: View {
             }
             .listRowInsets(EdgeInsets(top: 6, leading: 0, bottom: 6, trailing: 0))
             .listRowBackground(Color.clear)
+        }
+    }
+
+    private var notificationIntelligenceSection: some View {
+        Section {
+            if container.intelligenceEngine.notifications.isEmpty {
+                VStack(alignment: .leading, spacing: 10) {
+                    HStack(spacing: 10) {
+                        AppSymbolBadge(systemImage: "text.magnifyingglass", tint: .accentColor, size: 38)
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text("Analyze Messages & Alerts")
+                                .font(.subheadline.weight(.semibold))
+                            Text("Paste any email, order update, or flight alert to extract details and trigger actions.")
+                                .font(.caption)
+                                .foregroundStyle(.secondary)
+                        }
+                    }
+                    Button {
+                        showingAnalyzeSheet = true
+                    } label: {
+                        Label("Paste or Enter Alert", systemImage: "doc.on.clipboard")
+                            .font(.subheadline.weight(.medium))
+                            .frame(maxWidth: .infinity)
+                    }
+                    .buttonStyle(.borderedProminent)
+                    .controlSize(.regular)
+                }
+                .padding(.vertical, 4)
+            } else {
+                ForEach(container.intelligenceEngine.notifications.prefix(4)) { item in
+                    NotificationIntelligenceRow(
+                        notification: item,
+                        onSelectSuggestion: { suggestion in
+                            let req = ActionRequest(
+                                appID: suggestion.appID,
+                                appName: suggestion.appName,
+                                capability: suggestion.capability,
+                                parameters: suggestion.prefilledParameters,
+                                sourceDescription: "Alert Suggestion"
+                            )
+                            triggerAction(req)
+                        },
+                        onRunWorkflow: {
+                            if let plan = container.workflowEngine.contextualWorkflows(for: item).first {
+                                container.workflowEngine.prepareSession(plan: plan)
+                                selectedWorkflowPlan = plan
+                            }
+                        }
+                    )
+                }
+            }
+        } header: {
+            HStack {
+                Text("Analyzed Alerts")
+                Spacer()
+                Button("Add") {
+                    showingAnalyzeSheet = true
+                }
+                .font(.caption.weight(.semibold))
+            }
         }
     }
 
@@ -141,12 +201,13 @@ public struct HomeView: View {
                             Text(plan.title)
                                 .font(.subheadline.weight(.semibold))
                                 .foregroundStyle(.primary)
-                            Text("\(plan.steps.count) steps • \(plan.summary)")
+                                .lineLimit(1)
+                            Text("\(plan.steps.count) steps • \(plan.category.rawValue)")
                                 .font(.caption)
                                 .foregroundStyle(.secondary)
-                                .lineLimit(2)
+                                .lineLimit(1)
                         }
-                        Spacer()
+                        Spacer(minLength: 6)
                         Image(systemName: "play.circle.fill")
                             .font(.title3)
                             .foregroundStyle(Color.accentColor)
@@ -169,115 +230,101 @@ public struct HomeView: View {
     }
 
     private var integrationHealthSection: some View {
-        Section("System & Intelligence Status") {
-            HStack {
-                Label("Intelligence Engine", systemImage: "cpu")
-                Spacer()
-                StatusPill(
-                    title: container.intelligenceEngine.activeProvider.displayName,
-                    color: .green
-                )
-            }
-
-            HStack {
-                Label("Claude Integration", systemImage: "sparkles")
-                Spacer()
-                StatusPill(
-                    title: container.claudeConfig.connectionStatus.label,
-                    color: .secondary
-                )
-            }
-
+        Section("Connections") {
             Button {
                 showingNativeWorkspace = true
             } label: {
-                HStack {
-                    Label("Apple Calendar, Reminders & Contacts", systemImage: "calendar")
-                    Spacer()
+                HStack(spacing: 12) {
+                    AppSymbolBadge(systemImage: "calendar", tint: .red, size: 34)
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text("Apple Services")
+                            .font(.subheadline.weight(.medium))
+                            .foregroundStyle(.primary)
+                            .lineLimit(1)
+                        Text("Calendar, Reminders & Contacts")
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                            .lineLimit(1)
+                    }
+                    Spacer(minLength: 6)
                     let authorized = [
                         container.permissionManager.calendarState,
                         container.permissionManager.remindersState,
                         container.permissionManager.contactsState
                     ].filter { $0 == .authorized }.count
-                    Text("\(authorized)/3 authorized")
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
+                    StatusPill(
+                        title: "\(authorized)/3 Active",
+                        color: authorized == 3 ? .green : (authorized > 0 ? .blue : .orange)
+                    )
                     Image(systemName: "chevron.right")
                         .font(.caption.weight(.semibold))
                         .foregroundStyle(.tertiary)
                 }
+                .padding(.vertical, 2)
             }
-            .foregroundStyle(.primary)
 
             Button {
                 selectedTab = .mcp
             } label: {
-                HStack {
-                    Label("Connected Services", systemImage: "link.circle")
-                    Spacer()
-                    Text("\(connectedIntegrations.count) active")
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
+                HStack(spacing: 12) {
+                    AppSymbolBadge(systemImage: "network", tint: .blue, size: 34)
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text("MCP & API Services")
+                            .font(.subheadline.weight(.medium))
+                            .foregroundStyle(.primary)
+                            .lineLimit(1)
+                        Text("External tools & endpoints")
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                            .lineLimit(1)
+                    }
+                    Spacer(minLength: 6)
+                    StatusPill(
+                        title: "\(connectedIntegrations.count) Active",
+                        color: connectedIntegrations.isEmpty ? .secondary : .green
+                    )
                     Image(systemName: "chevron.right")
                         .font(.caption.weight(.semibold))
                         .foregroundStyle(.tertiary)
                 }
+                .padding(.vertical, 2)
             }
-            .foregroundStyle(.primary)
-        }
-    }
 
-    private var notificationIntelligenceSection: some View {
-        Section {
-            if container.intelligenceEngine.notifications.isEmpty {
-                ContentUnavailableView(
-                    "No Ingested Alerts",
-                    systemImage: "bell.slash",
-                    description: Text("Add a sample notification in the Simulator to test local rule-based classification without an API key.")
-                )
-            } else {
-                ForEach(container.intelligenceEngine.notifications.prefix(4)) { item in
-                    NotificationIntelligenceRow(
-                        notification: item,
-                        onSelectSuggestion: { suggestion in
-                            let req = ActionRequest(
-                                appID: suggestion.appID,
-                                appName: suggestion.appName,
-                                capability: suggestion.capability,
-                                parameters: suggestion.prefilledParameters,
-                                sourceDescription: "Notification Suggestion"
-                            )
-                            triggerAction(req)
-                        },
-                        onRunWorkflow: {
-                            if let plan = container.workflowEngine.contextualWorkflows(for: item).first {
-                                container.workflowEngine.prepareSession(plan: plan)
-                                selectedWorkflowPlan = plan
-                            }
-                        }
+            Button {
+                selectedTab = .directory
+            } label: {
+                HStack(spacing: 12) {
+                    AppSymbolBadge(systemImage: "square.grid.2x2", tint: .indigo, size: 34)
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text("iPhone App Directory")
+                            .font(.subheadline.weight(.medium))
+                            .foregroundStyle(.primary)
+                            .lineLimit(1)
+                        Text("Browse & connect apps")
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                            .lineLimit(1)
+                    }
+                    Spacer(minLength: 6)
+                    StatusPill(
+                        title: "\(detectedAppsCount) Found",
+                        color: .blue
                     )
+                    Image(systemName: "chevron.right")
+                        .font(.caption.weight(.semibold))
+                        .foregroundStyle(.tertiary)
                 }
+                .padding(.vertical, 2)
             }
-        } header: {
-            HStack {
-                Text("Notification Intelligence (Local)")
-                Spacer()
-                Button("Simulate") {
-                    showingSimulator = true
-                }
-                .font(.caption.weight(.semibold))
-            }
-        } footer: {
-            Text("iOS prevents third-party apps from reading notifications sent by other apps. Use the simulator or paste text to exercise the local NaturalLanguage pipeline and multi-step workflows.")
         }
     }
 
     private var availableActionsSection: some View {
-        Section("Quick Verified Actions") {
+        Section("Quick Actions") {
             let quickActions = container.integrationRegistry.allExecutableCapabilities().prefix(5)
             if quickActions.isEmpty {
-                Text("Connect an MCP server or grant Calendar/Reminders permissions to unlock quick actions.")
-                    .font(.subheadline)
+                Text("Grant Apple permissions in Settings or connect an MCP server / REST API to run quick actions.")
+                    .font(.caption)
                     .foregroundStyle(.secondary)
             } else {
                 ForEach(Array(quickActions), id: \.capability.id) { item in
@@ -286,7 +333,7 @@ public struct HomeView: View {
                             appID: item.appID,
                             appName: item.appName,
                             capability: item.capability,
-                            sourceDescription: "Home Quick Action"
+                            sourceDescription: "Quick Action"
                         )
                         triggerAction(req)
                     } label: {
@@ -298,11 +345,13 @@ public struct HomeView: View {
                                 Text(item.capability.title)
                                     .font(.subheadline.weight(.medium))
                                     .foregroundStyle(.primary)
-                                Text("\(item.appName) • \(item.capability.integrationType.rawValue)")
+                                    .lineLimit(1)
+                                Text(item.appName)
                                     .font(.caption)
                                     .foregroundStyle(.secondary)
+                                    .lineLimit(1)
                             }
-                            Spacer()
+                            Spacer(minLength: 6)
                             Image(systemName: "play.fill")
                                 .font(.caption)
                                 .foregroundStyle(.secondary)
@@ -317,7 +366,7 @@ public struct HomeView: View {
         Section {
             if container.actionEngine.activityLog.isEmpty {
                 Text("No actions executed yet.")
-                    .font(.subheadline)
+                    .font(.caption)
                     .foregroundStyle(.secondary)
             } else {
                 ForEach(container.actionEngine.activityLog.prefix(4)) { entry in
@@ -333,10 +382,11 @@ public struct HomeView: View {
                                 .foregroundStyle(.secondary)
                                 .lineLimit(1)
                         }
-                        Spacer()
+                        Spacer(minLength: 6)
                         Text(entry.timestamp, style: .time)
                             .font(.caption2)
                             .foregroundStyle(.tertiary)
+                            .fixedSize()
                     }
                 }
             }
@@ -370,21 +420,24 @@ private struct NotificationIntelligenceRow: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
-            HStack(alignment: .firstTextBaseline) {
+            HStack(spacing: 8) {
                 Text(notification.sourceAppName)
                     .font(.caption.weight(.semibold))
                     .foregroundStyle(Color.accentColor)
+                    .lineLimit(1)
                 if let analysis = notification.analysis {
                     StatusPill(title: analysis.category.rawValue, color: .blue)
                 }
-                Spacer()
+                Spacer(minLength: 4)
                 Text(notification.receivedAt, style: .time)
                     .font(.caption2)
                     .foregroundStyle(.tertiary)
+                    .fixedSize()
             }
 
             Text(notification.title)
                 .font(.subheadline.weight(.semibold))
+                .lineLimit(2)
             Text(notification.body)
                 .font(.caption)
                 .foregroundStyle(.secondary)
@@ -397,7 +450,8 @@ private struct NotificationIntelligenceRow: View {
                             ForEach(analysis.entities.prefix(4)) { entity in
                                 Text("\(entity.kind.rawValue): \(entity.value)")
                                     .font(.caption2)
-                                    .padding(.horizontal, 7)
+                                    .lineLimit(1)
+                                    .padding(.horizontal, 8)
                                     .padding(.vertical, 3)
                                     .background(Color(.tertiarySystemFill), in: Capsule())
                             }
@@ -412,6 +466,7 @@ private struct NotificationIntelligenceRow: View {
                         } label: {
                             Label("Run Workflow", systemImage: "arrow.triangle.branch")
                                 .font(.caption.weight(.semibold))
+                                .lineLimit(1)
                         }
                         .buttonStyle(.borderedProminent)
                         .controlSize(.small)
@@ -422,6 +477,7 @@ private struct NotificationIntelligenceRow: View {
                             } label: {
                                 Label(suggestion.title, systemImage: suggestion.capability.integrationType.systemImage)
                                     .font(.caption.weight(.medium))
+                                    .lineLimit(1)
                             }
                             .buttonStyle(.bordered)
                             .controlSize(.small)
@@ -467,7 +523,7 @@ public struct ActionResultDetailSheet: View {
                 }
             }
             .listStyle(.insetGrouped)
-            .navigationTitle("Action Outcome")
+            .navigationTitle("Action Result")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {

@@ -5,7 +5,7 @@ import XCTest
 final class MCPClientTests: XCTestCase {
     func testLocalDemoMCPServerConnectsDiscoversAndExecutesTools() async throws {
         let store = LocalStore(inMemory: true)
-        let client = MCPClientService(store: store)
+        let client = MCPClientService(store: store, seedDemoIfEmpty: true)
 
         await client.connectAutoStartServers()
         guard let demoServer = client.servers.first else {
@@ -28,7 +28,7 @@ final class MCPClientTests: XCTestCase {
 
     func testDisabledToolCannotBeExecuted() async throws {
         let store = LocalStore(inMemory: true)
-        let client = MCPClientService(store: store)
+        let client = MCPClientService(store: store, seedDemoIfEmpty: true)
         await client.connectAutoStartServers()
 
         guard let demoServer = client.servers.first else {

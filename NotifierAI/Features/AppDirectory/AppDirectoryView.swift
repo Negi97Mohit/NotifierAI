@@ -63,8 +63,8 @@ public struct AppDirectoryView: View {
             }
             .listStyle(.insetGrouped)
             .safeAreaPadding(.bottom, FloatingTabBar.reservedBottomPadding)
-            .navigationTitle("App Directory")
-            .searchable(text: $searchText, prompt: "Search apps, categories, capabilities")
+            .navigationTitle("Apps")
+            .searchable(text: $searchText, prompt: "Search apps or categories")
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
                     Button {
@@ -72,10 +72,10 @@ public struct AppDirectoryView: View {
                         container.integrationRegistry.rebuildRegistry()
                         container.actionEngine.logCustomActivity(
                             kind: .discoveryScan,
-                            title: "Application Discovery Scan",
-                            subtitle: "Detected \(container.discoveryService.detectedSchemeCount) app(s) via \(container.discoveryService.queriedSchemeCount) permitted scheme(s)",
+                            title: "App Scan Complete",
+                            subtitle: "\(container.discoveryService.detectedSchemeCount) installed app(s) detected",
                             status: .succeeded,
-                            detail: "Used UIApplication.canOpenURL within Info.plist LSApplicationQueriesSchemes limits."
+                            detail: "Probed \(container.discoveryService.queriedSchemeCount)/\(AppDiscoveryService.appleSchemeLimit) permitted schemes."
                         )
                     } label: {
                         Label("Rescan", systemImage: "arrow.clockwise")
@@ -93,28 +93,35 @@ public struct AppDirectoryView: View {
             .sheet(isPresented: $showingManualRegistration) {
                 ManualAppRegistrationView(container: container)
             }
-            .alert("iOS App Discovery Rules", isPresented: $showingDiscoveryNotice) {
+            .alert("iOS App Discovery", isPresented: $showingDiscoveryNotice) {
+                Button("Search App Store") { showingManualRegistration = true }
                 Button("OK", role: .cancel) {}
             } message: {
-                Text("Apple restricts third-party apps from enumerating all installed applications. NotifierAI uses permitted iOS APIs: native framework checks (EventKit, Contacts) and UIApplication.canOpenURL for \(container.discoveryService.declaredQuerySchemes.count) schemes in LSApplicationQueriesSchemes (Apple limits apps to 50). Use '+' to manually register any other app.")
+                Text("iOS allows checking up to 50 URL schemes for installed apps. Use '+' to look up any other app on the App Store or add a custom integration.")
             }
         }
     }
 
     private var discoveryStatusCard: some View {
-        VStack(alignment: .leading, spacing: 8) {
-            HStack {
-                Label("Permitted iOS Discovery", systemImage: "shield.checkered")
+        HStack(spacing: 12) {
+            AppSymbolBadge(systemImage: "checkmark.shield", tint: .blue, size: 36)
+            VStack(alignment: .leading, spacing: 2) {
+                Text("\(container.discoveryService.detectedSchemeCount) Installed Apps Found")
                     .font(.subheadline.weight(.semibold))
-                Spacer()
-                Button("Why?") {
-                    showingDiscoveryNotice = true
-                }
-                .font(.caption.weight(.semibold))
+                    .lineLimit(1)
+                Text("Checked \(container.discoveryService.queriedSchemeCount)/\(AppDiscoveryService.appleSchemeLimit) iOS schemes • Tap + for any app")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                    .lineLimit(1)
             }
-            Text("Detected \(container.discoveryService.detectedSchemeCount) installed URL-scheme apps across \(container.discoveryService.queriedSchemeCount)/\(AppDiscoveryService.appleSchemeLimit) permitted scheme probes, plus native Apple frameworks and \(container.discoveryService.apps.filter(\.isUserRegistered).count) App Store / manually registered app(s).")
-                .font(.caption)
-                .foregroundStyle(.secondary)
+            Spacer(minLength: 4)
+            Button {
+                showingDiscoveryNotice = true
+            } label: {
+                Image(systemName: "info.circle")
+                    .foregroundStyle(.secondary)
+            }
+            .buttonStyle(.plain)
         }
         .padding(.vertical, 2)
     }
@@ -128,6 +135,7 @@ public struct AppDirectoryView: View {
         } label: {
             Text(title)
                 .font(.caption.weight(.medium))
+                .lineLimit(1)
                 .padding(.horizontal, 12)
                 .padding(.vertical, 6)
                 .foregroundStyle(isSelected ? .white : .primary)
@@ -148,26 +156,41 @@ private struct AppDirectoryRow: View {
         return .disconnected
     }
 
+    private var iconTint: Color {
+        if let hex = app.brandTintHex, let color = Color(hex: hex) {
+            return color
+        }
+        return app.isInstalledOnDevice == true ? .blue : .gray
+    }
+
     var body: some View {
         HStack(spacing: 12) {
-            AppSymbolBadge(systemImage: app.iconSymbol, tint: app.isInstalledOnDevice == true ? .blue : .gray)
-            VStack(alignment: .leading, spacing: 3) {
-                HStack(spacing: 6) {
+            AppProfileIcon(
+                artworkURL: app.artworkURL,
+                systemImage: app.iconSymbol,
+                tint: iconTint,
+                size: 38
+            )
+            VStack(alignment: .leading, spacing: 2) {
+                HStack(spacing: 5) {
                     Text(app.name)
                         .font(.body.weight(.medium))
+                        .lineLimit(1)
+                        .truncationMode(.tail)
                     if app.isInstalledOnDevice == true {
                         Image(systemName: "checkmark.seal.fill")
-                            .font(.caption)
+                            .font(.caption2)
                             .foregroundStyle(.green)
-                            .accessibilityLabel("Detected on device")
+                            .accessibilityLabel("Installed")
                     }
                 }
                 Text(app.category.rawValue)
                     .font(.caption)
                     .foregroundStyle(.secondary)
+                    .lineLimit(1)
             }
-            Spacer()
-            StatusPill(title: primaryStatus.rawValue, color: primaryStatus.tintColor)
+            Spacer(minLength: 8)
+            StatusPill(title: primaryStatus.shortLabel, color: primaryStatus.tintColor)
         }
         .padding(.vertical, 2)
     }

@@ -86,20 +86,23 @@ public struct AppProfileDetailView: View {
     private var headerSection: some View {
         Section {
             HStack(spacing: 14) {
-                AppSymbolBadge(systemImage: liveApp.iconSymbol, tint: .accentColor, size: 52)
+                let tint = liveApp.brandTintHex.flatMap(Color.init(hex:)) ?? .accentColor
+                AppProfileIcon(artworkURL: liveApp.artworkURL, systemImage: liveApp.iconSymbol, tint: tint, size: 52)
                 VStack(alignment: .leading, spacing: 4) {
                     Text(liveApp.name)
                         .font(.title3.weight(.semibold))
-                    Text("\(liveApp.category.rawValue) • \(liveApp.discoverySource.rawValue)")
+                        .lineLimit(1)
+                    Text(liveApp.category.rawValue)
                         .font(.caption)
                         .foregroundStyle(.secondary)
+                        .lineLimit(1)
                     HStack(spacing: 6) {
                         if liveApp.isInstalledOnDevice == true {
-                            StatusPill(title: "Detected on iPhone", color: .green)
+                            StatusPill(title: "Installed", color: .green)
                         } else if liveApp.isInstalledOnDevice == false {
                             StatusPill(title: "Not Detected", color: .secondary)
                         } else {
-                            StatusPill(title: "Unprobed / Manual", color: .orange)
+                            StatusPill(title: "Manual", color: .orange)
                         }
                     }
                 }

@@ -176,6 +176,22 @@ final class ProductionArchitectureTests: XCTestCase {
         let container = AppContainer(inMemory: true)
         XCTAssertLessThanOrEqual(container.discoveryService.declaredQuerySchemes.count, AppDiscoveryService.appleSchemeLimit)
         XCTAssertGreaterThanOrEqual(container.discoveryService.apps.count, 50)
+        XCTAssertFalse(container.discoveryService.apps.contains(where: { $0.id == "notifierai.demo_mcp_hub" }))
+        XCTAssertTrue(container.discoveryService.apps.contains(where: { $0.brandTintHex != nil }))
+    }
+
+    @MainActor
+    func testPermissionManagerOnboardingPersistence() {
+        let suiteName = "com.notifierai.tests.onboarding.\(UUID().uuidString)"
+        let defaults = UserDefaults(suiteName: suiteName)!
+        defer { defaults.removePersistentDomain(forName: suiteName) }
+
+        let manager = PermissionManager(defaults: defaults)
+        XCTAssertFalse(manager.hasCompletedOnboarding)
+        manager.completeOnboarding()
+        XCTAssertTrue(manager.hasCompletedOnboarding)
+        manager.resetOnboarding()
+        XCTAssertFalse(manager.hasCompletedOnboarding)
     }
 }
 

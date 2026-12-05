@@ -306,17 +306,17 @@ public struct StructuredResponseView: View {
     private func keyValueGrid(_ fields: [ResponseKeyValue]) -> some View {
         VStack(spacing: 6) {
             ForEach(fields) { field in
-                HStack(alignment: .top, spacing: 8) {
+                VStack(alignment: .leading, spacing: 2) {
                     Text(field.key)
-                        .font(.caption.weight(.medium))
+                        .font(.caption2.weight(.semibold))
                         .foregroundStyle(.secondary)
-                        .frame(minWidth: 80, alignment: .leading)
-                    Spacer(minLength: 4)
+                        .lineLimit(1)
                     Text(field.value)
-                        .font(.caption)
-                        .multilineTextAlignment(.trailing)
+                        .font(.subheadline)
                         .textSelection(.enabled)
+                        .fixedSize(horizontal: false, vertical: true)
                 }
+                .frame(maxWidth: .infinity, alignment: .leading)
                 .padding(.vertical, 2)
                 if field.id != fields.last?.id {
                     Divider()

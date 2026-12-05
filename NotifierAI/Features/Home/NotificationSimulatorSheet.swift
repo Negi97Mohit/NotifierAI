@@ -1,10 +1,15 @@
 import SwiftUI
+#if canImport(UIKit)
+import UIKit
+#endif
 
+/// Clean input sheet for analyzing real messages, emails, or alert text on-device
+/// and optionally scheduling a local iOS notification.
 public struct NotificationSimulatorSheet: View {
     @Bindable var container: AppContainer
     @Environment(\.dismiss) private var dismiss
 
-    @State private var sourceAppName = "Uber Eats"
+    @State private var sourceAppName = ""
     @State private var title = ""
     @State private var bodyText = ""
     @State private var alsoPostLocalUNNotification = false
@@ -18,75 +23,87 @@ public struct NotificationSimulatorSheet: View {
         NavigationStack {
             Form {
                 Section {
-                    PlatformNoticeBanner(
-                        title: "Local Simulation & Ingestion",
-                        message: "iOS isolates notifications per app. Use these realistic presets or enter custom text to test entity extraction, classification, and capability suggestions offline without Claude.",
-                        systemImage: "waveform.path.ecg"
-                    )
-                    .listRowInsets(EdgeInsets())
-                    .listRowBackground(Color.clear)
+                    Button {
+                        pasteFromClipboard()
+                    } label: {
+                        Label("Paste from Clipboard", systemImage: "doc.on.clipboard")
+                            .font(.subheadline.weight(.medium))
+                    }
+                } footer: {
+                    Text("Paste an email, SMS, order update, or flight confirmation to extract dates, amounts, tracking codes, and matching actions on-device.")
                 }
 
-                Section("Sample Presets") {
-                    ForEach(SampleNotificationTemplate.defaults) { sample in
-                        Button {
-                            sourceAppName = sample.sourceAppName
-                            title = sample.title
-                            bodyText = sample.body
-                        } label: {
-                            VStack(alignment: .leading, spacing: 2) {
-                                Text(sample.label)
-                                    .font(.subheadline.weight(.medium))
-                                    .foregroundStyle(.primary)
-                                Text("\(sample.sourceAppName) — \(sample.title)")
-                                    .font(.caption)
-                                    .foregroundStyle(.secondary)
-                            }
-                        }
+                Section("Message or Alert Details") {
+                    TextField("Source App (e.g. Gmail, Slack, Amazon)", text: $sourceAppName)
+                    TextField("Subject or Title", text: $title)
+                    TextField("Message Text", text: $bodyText, axis: .vertical)
+                        .lineLimit(4...8)
+                }
+
+                if container.permissionManager.notificationsState == .authorized {
+                    Section {
+                        Toggle("Also deliver as iOS notification (2s)", isOn: $alsoPostLocalUNNotification)
                     }
                 }
 
-                Section("Notification Content") {
-                    TextField("Source App Name (e.g. Flighty, Revolut)", text: $sourceAppName)
-                    TextField("Title", text: $title)
-                    TextField("Notification Body", text: $bodyText, axis: .vertical)
-                        .lineLimit(3...6)
-
-                    Toggle("Also schedule iOS banner alert (2s)", isOn: $alsoPostLocalUNNotification)
-                }
-
                 if let statusBanner {
-                    Section("Result") {
+                    Section {
                         Text(statusBanner)
                             .font(.caption)
                             .foregroundStyle(.secondary)
                     }
                 }
             }
-            .navigationTitle("Notification Simulator")
+            .navigationTitle("Analyze Alert")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button("Close") { dismiss() }
+                    Button("Cancel") { dismiss() }
                 }
                 ToolbarItem(placement: .confirmationAction) {
                     Button("Analyze") {
-                        Task {
-                            await runIngestion()
-                        }
+                        Task { await runIngestion() }
                     }
-                    .disabled(title.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty || bodyText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+                    .disabled(bodyText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty &&
+                              title.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
                 }
             }
         }
     }
 
+    private func pasteFromClipboard() {
+        #if canImport(UIKit)
+        if let raw = UIPasteboard.general.string?.trimmingCharacters(in: .whitespacesAndNewlines), !raw.isEmpty {
+            let lines = raw.components(separatedBy: .newlines).filter { !$0.trimmingCharacters(in: .whitespaces).isEmpty }
+            if title.isEmpty, let first = lines.first, lines.count > 1, first.count < 80 {
+                title = first
+                bodyText = lines.dropFirst().joined(separator: "\n")
+            } else {
+                bodyText = raw
+                if title.isEmpty {
+                    title = "Pasted Message"
+                }
+            }
+            statusBanner = nil
+        } else {
+            statusBanner = "Clipboard is empty or contains non-text content."
+        }
+        #endif
+    }
+
     private func runIngestion() async {
+        let effectiveTitle = title.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+            ? "Alert Analysis"
+            : title.trimmingCharacters(in: .whitespacesAndNewlines)
+        let effectiveBody = bodyText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+            ? effectiveTitle
+            : bodyText.trimmingCharacters(in: .whitespacesAndNewlines)
+
         let record = await container.intelligenceEngine.ingestAndAnalyze(
-            sourceAppName: sourceAppName.isEmpty ? "Unknown App" : sourceAppName,
-            title: title,
-            body: bodyText,
-            sourceKind: .simulator
+            sourceAppName: sourceAppName.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty ? "Pasted Text" : sourceAppName,
+            title: effectiveTitle,
+            body: effectiveBody,
+            sourceKind: .userPaste
         )
 
         if alsoPostLocalUNNotification {
@@ -96,9 +113,9 @@ public struct NotificationSimulatorSheet: View {
                     body: record.body,
                     delaySeconds: 2
                 )
-                statusBanner = "Analyzed locally and scheduled iOS notification banner."
+                dismiss()
             } catch {
-                statusBanner = "Analyzed locally. Banner error: \(error.localizedDescription)"
+                statusBanner = "Analyzed locally. Notification error: \(error.localizedDescription)"
             }
         } else {
             dismiss()

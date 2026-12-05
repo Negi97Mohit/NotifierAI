@@ -67,6 +67,7 @@
 		A167268658074D449F4A13B8 /* ActionParameterSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 13EC344E5B284454AFCF0911 /* ActionParameterSheet.swift */; };
 		4357B0DB6B2C466889554C31 /* WorkflowRunnerSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = DDCB053A4970489D9911F160 /* WorkflowRunnerSheet.swift */; };
 		D26DFF499F8D4434AAC26ACC /* ProductionArchitectureTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A9EB5B82789540528C444802 /* ProductionArchitectureTests.swift */; };
+		57AC87A9B5B04D569222FA18 /* OnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EB4D3DE5A706415A91330B2E /* OnboardingView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -144,6 +145,7 @@
 		13EC344E5B284454AFCF0911 /* ActionParameterSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "ActionParameterSheet.swift"; path = "NotifierAI/Features/Workflows/ActionParameterSheet.swift"; sourceTree = SOURCE_ROOT; };
 		DDCB053A4970489D9911F160 /* WorkflowRunnerSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "WorkflowRunnerSheet.swift"; path = "NotifierAI/Features/Workflows/WorkflowRunnerSheet.swift"; sourceTree = SOURCE_ROOT; };
 		A9EB5B82789540528C444802 /* ProductionArchitectureTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "ProductionArchitectureTests.swift"; path = "NotifierAITests/ProductionArchitectureTests.swift"; sourceTree = SOURCE_ROOT; };
+		EB4D3DE5A706415A91330B2E /* OnboardingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "OnboardingView.swift"; path = "NotifierAI/Features/Onboarding/OnboardingView.swift"; sourceTree = SOURCE_ROOT; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -221,6 +223,7 @@
 				58FA4B98C22D509E874788DE /* NotificationManager.swift */,
 				E3ED0C6244F154EAAFDD04E6 /* NotifierAppIntents.swift */,
 				E5B565A02CEA5E0FAB630B19 /* IntegrationRegistry.swift */,
+				EB4D3DE5A706415A91330B2E /* OnboardingView.swift */,
 				DB2028ABD4A54AA28A45DF9D /* FloatingTabBar.swift */,
 				1B05E254F2004AAD99510A88 /* StructuredResponseView.swift */,
 				4EA9F596E2694F27BB837FB8 /* WorkflowModels.swift */,
@@ -394,6 +397,7 @@
 				B26119FE47D55F15B6000746 /* NotificationManager.swift in Sources */,
 				3CE2F50D7AE7549E9FD1DE43 /* NotifierAppIntents.swift in Sources */,
 				2723488D77575EFAA3BC2EA2 /* IntegrationRegistry.swift in Sources */,
+				57AC87A9B5B04D569222FA18 /* OnboardingView.swift in Sources */,
 				AA3A413BB9B04A57BF5D3BCF /* FloatingTabBar.swift in Sources */,
 				D7F4DD0B3D3E40B99D217E59 /* StructuredResponseView.swift in Sources */,
 				C0AE362432744419992E96BC /* WorkflowModels.swift in Sources */,

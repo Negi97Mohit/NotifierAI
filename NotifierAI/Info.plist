@@ -51,6 +51,8 @@
 	<string>NotifierAI uses Reminders access to display upcoming tasks, create new reminders, and mark reminders complete at your request.</string>
 	<key>NSContactsUsageDescription</key>
 	<string>NotifierAI uses Contacts access only when you look up a contact or run a contact-related action.</string>
+	<key>NSLocalNetworkUsageDescription</key>
+	<string>NotifierAI uses Local Network access only when connecting to an MCP server or REST API hosted on your local network.</string>
 	<key>NSAppTransportSecurity</key>
 	<dict>
 		<key>NSAllowsLocalNetworking</key>

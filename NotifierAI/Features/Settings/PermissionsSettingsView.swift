@@ -1,11 +1,7 @@
 import SwiftUI
-#if canImport(UIKit)
-import UIKit
-#endif
 
 public struct PermissionsSettingsView: View {
     @Bindable var container: AppContainer
-    @State private var feedback: String?
 
     public init(container: AppContainer) {
         self.container = container
@@ -14,14 +10,15 @@ public struct PermissionsSettingsView: View {
     public var body: some View {
         List {
             Section {
-                Text("Permissions are requested only when you activate the corresponding feature. Nothing is requested silently at startup.")
+                Text("Permissions enable NotifierAI to read/create Calendar events, manage Reminders, look up Contacts, and deliver local notifications. Denied permissions can be updated anytime in iOS Settings.")
                     .font(.caption)
                     .foregroundStyle(.secondary)
             }
 
             Section("System Frameworks") {
                 permissionRow(
-                    title: "Calendar (EventKit)",
+                    title: "Calendar",
+                    subtitle: "Read events, check conflicts, create events",
                     state: container.permissionManager.calendarState,
                     systemImage: "calendar"
                 ) {
@@ -32,7 +29,8 @@ public struct PermissionsSettingsView: View {
                 }
 
                 permissionRow(
-                    title: "Reminders (EventKit)",
+                    title: "Reminders",
+                    subtitle: "List tasks, create & complete reminders",
                     state: container.permissionManager.remindersState,
                     systemImage: "checklist"
                 ) {
@@ -43,7 +41,8 @@ public struct PermissionsSettingsView: View {
                 }
 
                 permissionRow(
-                    title: "Contacts (CNContactStore)",
+                    title: "Contacts",
+                    subtitle: "Look up contact details for actions",
                     state: container.permissionManager.contactsState,
                     systemImage: "person.crop.circle"
                 ) {
@@ -54,7 +53,8 @@ public struct PermissionsSettingsView: View {
                 }
 
                 permissionRow(
-                    title: "Notifications (UserNotifications)",
+                    title: "Notifications",
+                    subtitle: "Deliver local follow-up alerts",
                     state: container.permissionManager.notificationsState,
                     systemImage: "bell.badge"
                 ) {
@@ -64,21 +64,22 @@ public struct PermissionsSettingsView: View {
                 }
             }
 
-            Section {
-                Button("Open iOS App Settings") {
-                    #if canImport(UIKit)
-                    if let url = URL(string: UIApplication.openSettingsURLString) {
-                        UIApplication.shared.open(url)
-                    }
-                    #endif
-                }
-            }
-
-            if let feedback {
-                Section {
-                    Text(feedback)
+            Section("Network & Security") {
+                VStack(alignment: .leading, spacing: 3) {
+                    Text("Local Network")
+                        .font(.subheadline.weight(.medium))
+                    Text("iOS prompts automatically the first time you connect to an MCP or REST server on your local Wi-Fi.")
                         .font(.caption)
                         .foregroundStyle(.secondary)
+                }
+                .padding(.vertical, 2)
+            }
+
+            Section {
+                Button {
+                    container.permissionManager.openAppSettings()
+                } label: {
+                    Label("Open iOS App Settings", systemImage: "gear")
                 }
             }
         }
@@ -93,25 +94,44 @@ public struct PermissionsSettingsView: View {
 
     private func permissionRow(
         title: String,
+        subtitle: String,
         state: SystemPermissionState,
         systemImage: String,
         requestAction: @escaping () -> Void
     ) -> some View {
-        HStack {
-            Label(title, systemImage: systemImage)
-            Spacer()
+        HStack(spacing: 12) {
+            Image(systemName: systemImage)
+                .foregroundStyle(Color.accentColor)
+                .frame(width: 24)
+            VStack(alignment: .leading, spacing: 2) {
+                Text(title)
+                    .font(.subheadline.weight(.medium))
+                    .lineLimit(1)
+                Text(subtitle)
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                    .lineLimit(2)
+            }
+            Spacer(minLength: 8)
             if state == .notDetermined {
-                Button("Request") {
+                Button("Allow") {
                     requestAction()
+                }
+                .buttonStyle(.borderedProminent)
+                .controlSize(.small)
+                .fixedSize()
+            } else if state == .denied || state == .restricted {
+                Button("Settings") {
+                    container.permissionManager.openAppSettings()
                 }
                 .buttonStyle(.bordered)
                 .controlSize(.small)
+                .tint(.orange)
+                .fixedSize()
             } else {
-                StatusPill(
-                    title: state.rawValue,
-                    color: state == .authorized ? .green : .orange
-                )
+                StatusPill(title: state.rawValue, color: .green)
             }
         }
+        .padding(.vertical, 2)
     }
 }

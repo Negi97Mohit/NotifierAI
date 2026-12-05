@@ -3,6 +3,9 @@ import Observation
 import EventKit
 import Contacts
 import UserNotifications
+#if canImport(UIKit)
+import UIKit
+#endif
 
 public enum SystemPermissionState: String, Sendable {
     case notDetermined = "Not Requested"
@@ -12,8 +15,9 @@ public enum SystemPermissionState: String, Sendable {
     case writeOnly = "Write Only"
 }
 
-/// Manages transparent, on-demand permission requests for Calendar, Reminders, Contacts, and Notifications.
-/// Never prompts at launch; prompts only when the user explicitly activates a feature requiring the scope.
+/// Manages onboarding state and transparent permission requests for Calendar, Reminders, Contacts, and Notifications.
+/// Upfront onboarding explains every scope clearly and requests only user-selected permissions;
+/// any skipped scope is requested only on-demand if a user later triggers a feature that needs it.
 @MainActor
 @Observable
 public final class PermissionManager {
@@ -21,12 +25,28 @@ public final class PermissionManager {
     public private(set) var remindersState: SystemPermissionState = .notDetermined
     public private(set) var contactsState: SystemPermissionState = .notDetermined
     public private(set) var notificationsState: SystemPermissionState = .notDetermined
+    public private(set) var hasCompletedOnboarding: Bool
 
     public let eventStore = EKEventStore()
     public let contactStore = CNContactStore()
 
-    public init() {
+    private let defaults: UserDefaults
+    private let onboardingKey = "notifierai.has_completed_onboarding"
+
+    public init(defaults: UserDefaults = .standard) {
+        self.defaults = defaults
+        self.hasCompletedOnboarding = defaults.bool(forKey: onboardingKey)
         refreshAllStatuses()
+    }
+
+    public func completeOnboarding() {
+        hasCompletedOnboarding = true
+        defaults.set(true, forKey: onboardingKey)
+    }
+
+    public func resetOnboarding() {
+        hasCompletedOnboarding = false
+        defaults.set(false, forKey: onboardingKey)
     }
 
     public func refreshAllStatuses() {
@@ -46,6 +66,32 @@ public final class PermissionManager {
         case .denied: notificationsState = .denied
         @unknown default: notificationsState = .restricted
         }
+    }
+
+    /// Requests only the permissions enabled by the user whose current state is `.notDetermined`.
+    public func requestPermissionsUpfront(
+        calendar: Bool,
+        reminders: Bool,
+        contacts: Bool,
+        notifications: Bool
+    ) async {
+        refreshAllStatuses()
+        await refreshNotificationStatus()
+
+        if calendar && calendarState == .notDetermined {
+            _ = try? await requestCalendarAccess()
+        }
+        if reminders && remindersState == .notDetermined {
+            _ = try? await requestRemindersAccess()
+        }
+        if contacts && contactsState == .notDetermined {
+            _ = try? await requestContactsAccess()
+        }
+        if notifications && notificationsState == .notDetermined {
+            _ = try? await requestNotificationAccess()
+        }
+        refreshAllStatuses()
+        await refreshNotificationStatus()
     }
 
     public func requestCalendarAccess() async throws -> Bool {
@@ -70,6 +116,14 @@ public final class PermissionManager {
         let granted = try await UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound, .badge])
         await refreshNotificationStatus()
         return granted
+    }
+
+    public func openAppSettings() {
+        #if canImport(UIKit)
+        if let url = URL(string: UIApplication.openSettingsURLString) {
+            UIApplication.shared.open(url)
+        }
+        #endif
     }
 
     public func state(for scope: PermissionScope) -> SystemPermissionState {

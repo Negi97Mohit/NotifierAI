@@ -15,6 +15,7 @@ public struct ManualAppRegistrationView: View {
     @State private var category: AppCategory = .other
     @State private var summary = ""
     @State private var documentationURL = ""
+    @State private var artworkURL = ""
     @State private var keywordsText = ""
     @State private var verifiedInstalledOnDevice: Bool?
     @State private var probeFeedback: String?
@@ -63,17 +64,26 @@ public struct ManualAppRegistrationView: View {
                         Button {
                             applyStoreResult(item)
                         } label: {
-                            VStack(alignment: .leading, spacing: 3) {
-                                HStack {
+                            HStack(spacing: 10) {
+                                AppProfileIcon(
+                                    artworkURL: item.artworkURL,
+                                    systemImage: item.mappedCategory.systemImage,
+                                    tint: .accentColor,
+                                    size: 38
+                                )
+                                VStack(alignment: .leading, spacing: 2) {
                                     Text(item.name)
                                         .font(.subheadline.weight(.semibold))
                                         .foregroundStyle(.primary)
-                                    Spacer()
-                                    StatusPill(title: item.mappedCategory.rawValue, color: .blue)
+                                        .lineLimit(1)
+                                    Text("\(item.sellerName) • \(item.mappedCategory.rawValue)")
+                                        .font(.caption2)
+                                        .foregroundStyle(.secondary)
+                                        .lineLimit(1)
                                 }
-                                Text("\(item.bundleIdentifier) • \(item.sellerName)")
-                                    .font(.caption2)
-                                    .foregroundStyle(.secondary)
+                                Spacer()
+                                Image(systemName: "arrow.down.circle")
+                                    .foregroundStyle(Color.accentColor)
                             }
                             .padding(.vertical, 2)
                         }
@@ -140,6 +150,7 @@ public struct ManualAppRegistrationView: View {
                             summary: summary,
                             documentationURL: documentationURL,
                             keywords: keywords,
+                            artworkURL: artworkURL,
                             verifiedInstalled: verifiedInstalledOnDevice
                         )
                         container.integrationRegistry.rebuildRegistry()
@@ -171,6 +182,7 @@ public struct ManualAppRegistrationView: View {
         category = item.mappedCategory
         summary = item.summary
         documentationURL = item.storeURL
+        artworkURL = item.artworkURL ?? ""
         if urlScheme.isEmpty {
             urlScheme = item.suggestedScheme
         }

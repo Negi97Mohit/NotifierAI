@@ -13,29 +13,32 @@ public struct ClaudeConfigurationView: View {
     public var body: some View {
         Form {
             Section {
-                PlatformNoticeBanner(
-                    title: "Claude Is Optional (Phase 2)",
-                    message: "NotifierAI works without a Claude API key. Phase 1 uses the local rule-based engine, EventKit, and MCP tools directly. Save a key here only when preparing for Phase 2.",
-                    systemImage: "sparkles"
-                )
-                .listRowInsets(EdgeInsets())
-                .listRowBackground(Color.clear)
+                Text("NotifierAI runs all classification, entity extraction, workflows, and MCP/REST integrations locally without requiring an external AI key. Store an Anthropic API key here if you want to prepare cloud AI credentials in iOS Keychain.")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
             }
 
             Section("Status") {
                 HStack {
-                    Text("Claude Status")
+                    Text("Credential Status")
                     Spacer()
                     StatusPill(
-                        title: container.claudeConfig.connectionStatus.label,
-                        color: container.claudeConfig.hasStoredKey ? .blue : .secondary
+                        title: container.claudeConfig.hasStoredKey ? "Saved in Keychain" : "Not Set",
+                        color: container.claudeConfig.hasStoredKey ? .green : .secondary
                     )
                 }
-                LabeledContent("Active Phase 1 Engine", value: container.intelligenceEngine.activeProvider.displayName)
+                HStack {
+                    Text("Active Engine")
+                    Spacer()
+                    Text(container.intelligenceEngine.activeProvider.displayName)
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                        .lineLimit(1)
+                }
             }
 
-            Section("API Key (iOS Keychain)") {
-                SecureField("sk-ant-... (Optional)", text: $apiKeyInput)
+            Section("Anthropic API Key (iOS Keychain)") {
+                SecureField("sk-ant-...", text: $apiKeyInput)
                     .autocorrectionDisabled()
                     .textInputAutocapitalization(.never)
 
@@ -64,16 +67,16 @@ public struct ClaudeConfigurationView: View {
                 }
             }
 
-            Section("Model Selection (Phase 2 Placeholder)") {
-                Picker("Preferred Model", selection: selectedModelBinding) {
+            Section("Preferred Model") {
+                Picker("Model", selection: selectedModelBinding) {
                     ForEach(ClaudeModelOption.allCases) { model in
                         Text(model.displayName).tag(model)
                     }
                 }
             }
 
-            Section("Test Configuration") {
-                Button("Verify Local Configuration") {
+            Section("Validation") {
+                Button("Verify Keychain Format") {
                     testFeedback = container.claudeConfig.runConfigurationCheck()
                 }
                 if let testFeedback {
@@ -87,14 +90,8 @@ public struct ClaudeConfigurationView: View {
                         .foregroundStyle(.red)
                 }
             }
-
-            Section("Planned Phase 2 Capabilities") {
-                Text("When enabled in a future release, ClaudeProvider will handle natural-language notification summarization, multi-step workflow planning, and autonomous MCP tool selection using the exact same ActionEngine and IntegrationRegistry built in Phase 1.")
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
-            }
         }
-        .navigationTitle("Claude Configuration")
+        .navigationTitle("AI Keychain")
         .navigationBarTitleDisplayMode(.inline)
         .safeAreaPadding(.bottom, FloatingTabBar.reservedBottomPadding)
     }

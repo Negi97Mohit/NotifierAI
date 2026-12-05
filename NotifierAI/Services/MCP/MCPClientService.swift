@@ -18,21 +18,21 @@ public final class MCPClientService {
     private let keychain: KeychainStore
     private let decoder = JSONDecoder()
 
-    public init(store: LocalStore, keychain: KeychainStore = .shared) {
+    public init(store: LocalStore, keychain: KeychainStore = .shared, seedDemoIfEmpty: Bool = false) {
         self.store = store
         self.keychain = keychain
-        loadServersOrSeedDemo()
+        loadServers(seedDemoIfEmpty: seedDemoIfEmpty)
     }
 
-    private func loadServersOrSeedDemo() {
+    private func loadServers(seedDemoIfEmpty: Bool) {
         var existing = store.loadMCPServers()
-        if existing.isEmpty {
+        if existing.isEmpty && seedDemoIfEmpty {
             let demo = MCPServerConfig(
-                name: "NotifierAI Demo MCP Server",
-                serverURL: "local://demo.notifierai.mcp",
+                name: "NotifierAI Test MCP Server",
+                serverURL: "local://test.notifierai.mcp",
                 transportType: .localDemo,
                 authType: .none,
-                linkedAppID: "notifierai.demo_mcp_hub",
+                linkedAppID: nil,
                 isAutoConnect: true
             )
             store.saveMCPServer(demo)

@@ -11,6 +11,7 @@ public enum PrimaryTab: Hashable, Sendable {
 public struct RootTabView: View {
     @Bindable var container: AppContainer
     @State private var selectedTab: PrimaryTab = .home
+    @State private var showingOnboarding = false
 
     public init(container: AppContainer) {
         self.container = container
@@ -51,5 +52,16 @@ public struct RootTabView: View {
             FloatingTabBar(selectedTab: $selectedTab, items: tabItems)
         }
         .ignoresSafeArea(.keyboard, edges: .bottom)
+        .onAppear {
+            if !container.permissionManager.hasCompletedOnboarding &&
+                ProcessInfo.processInfo.environment["XCTestConfigurationFilePath"] == nil {
+                showingOnboarding = true
+            }
+        }
+        .fullScreenCover(isPresented: $showingOnboarding) {
+            OnboardingView(container: container) {
+                showingOnboarding = false
+            }
+        }
     }
 }

@@ -6,12 +6,11 @@ public struct AddMCPServerView: View {
 
     @State private var name = ""
     @State private var serverURL = "https://"
-    @State private var transportType: MCPTransportType = .streamableHTTP
     @State private var authType: MCPAuthType = .none
     @State private var authHeaderName = "X-API-Key"
     @State private var secretCredential = ""
     @State private var linkedAppID: String = ""
-    @State private var isAutoConnect = false
+    @State private var isAutoConnect = true
     @State private var connectImmediately = true
     @State private var errorMessage: String?
 
@@ -24,40 +23,33 @@ public struct AddMCPServerView: View {
             Form {
                 Section("Server Endpoint") {
                     TextField("Server Name (e.g. Linear MCP)", text: $name)
-                    Picker("Transport", selection: $transportType) {
-                        ForEach(MCPTransportType.allCases) { t in
-                            Text(t.rawValue).tag(t)
+                    TextField("Streamable HTTP URL (https://...)", text: $serverURL)
+                        .keyboardType(.URL)
+                        .autocorrectionDisabled()
+                        .textInputAutocapitalization(.never)
+                }
+
+                Section("Authentication (iOS Keychain)") {
+                    Picker("Auth Method", selection: $authType) {
+                        ForEach(MCPAuthType.allCases) { a in
+                            Text(a.rawValue).tag(a)
                         }
                     }
-                    if transportType == .streamableHTTP {
-                        TextField("MCP Endpoint URL (e.g. http://localhost:8787/mcp)", text: $serverURL)
-                            .keyboardType(.URL)
+                    if authType == .customHeader {
+                        TextField("Header Name", text: $authHeaderName)
+                            .autocorrectionDisabled()
+                            .textInputAutocapitalization(.never)
+                    }
+                    if authType != .none {
+                        SecureField(authType == .bearerToken ? "Bearer Token" : "API Key", text: $secretCredential)
                             .autocorrectionDisabled()
                             .textInputAutocapitalization(.never)
                     }
                 }
 
-                if transportType == .streamableHTTP {
-                    Section("Authentication (Stored in iOS Keychain)") {
-                        Picker("Auth Method", selection: $authType) {
-                            ForEach(MCPAuthType.allCases) { a in
-                                Text(a.rawValue).tag(a)
-                            }
-                        }
-                        if authType == .customHeader {
-                            TextField("Header Name", text: $authHeaderName)
-                                .autocorrectionDisabled()
-                                .textInputAutocapitalization(.never)
-                        }
-                        if authType != .none {
-                            SecureField(authType == .bearerToken ? "Bearer Token" : "API Key", text: $secretCredential)
-                        }
-                    }
-                }
-
-                Section("App Directory Link (Optional)") {
+                Section("App Link (Optional)") {
                     Picker("Associated App", selection: $linkedAppID) {
-                        Text("None (Standalone MCP Service)").tag("")
+                        Text("Standalone Service").tag("")
                         ForEach(container.discoveryService.apps) { app in
                             Text(app.name).tag(app.id)
                         }
@@ -67,7 +59,7 @@ public struct AddMCPServerView: View {
                 }
 
                 if let errorMessage {
-                    Section("Error") {
+                    Section("Connection Notice") {
                         Text(errorMessage)
                             .font(.caption)
                             .foregroundStyle(.red)
@@ -82,11 +74,10 @@ public struct AddMCPServerView: View {
                 }
                 ToolbarItem(placement: .confirmationAction) {
                     Button("Save") {
-                        Task {
-                            await saveServer()
-                        }
+                        Task { await saveServer() }
                     }
-                    .disabled(name.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+                    .disabled(name.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty ||
+                              serverURL.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
                 }
             }
         }
@@ -94,11 +85,10 @@ public struct AddMCPServerView: View {
 
     private func saveServer() async {
         do {
-            let finalURL = transportType == .localDemo ? "local://demo.notifierai.mcp" : serverURL
             let created = try container.mcpClient.addServer(
                 name: name,
-                serverURL: finalURL,
-                transportType: transportType,
+                serverURL: serverURL,
+                transportType: .streamableHTTP,
                 authType: authType,
                 authHeaderName: authHeaderName,
                 secretCredential: secretCredential,

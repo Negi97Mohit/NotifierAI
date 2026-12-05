@@ -12,22 +12,28 @@ public struct MCPConnectionsView: View {
         NavigationStack {
             List {
                 Section {
-                    PlatformNoticeBanner(
-                        title: "Model Context Protocol (MCP)",
-                        message: "MCP is NotifierAI's primary integration protocol—no Claude API key is required. Connect remote Streamable HTTP MCP servers or use the built-in Demo Server to inspect schemas and execute tools with explicit approval.",
-                        systemImage: "network"
-                    )
-                    .listRowInsets(EdgeInsets())
-                    .listRowBackground(Color.clear)
-                }
-
-                Section("Configured Servers (\(container.mcpClient.servers.count))") {
                     if container.mcpClient.servers.isEmpty {
-                        ContentUnavailableView(
-                            "No MCP Servers",
-                            systemImage: "server.rack",
-                            description: Text("Add a Streamable HTTP MCP server URL to discover and run tools.")
-                        )
+                        VStack(alignment: .leading, spacing: 10) {
+                            HStack(spacing: 10) {
+                                AppSymbolBadge(systemImage: "network", tint: .blue, size: 38)
+                                VStack(alignment: .leading, spacing: 2) {
+                                    Text("No MCP Servers Connected")
+                                        .font(.subheadline.weight(.semibold))
+                                    Text("Add a Streamable HTTP MCP endpoint to discover tools and connect external apps.")
+                                        .font(.caption)
+                                        .foregroundStyle(.secondary)
+                                }
+                            }
+                            Button {
+                                showingAddServer = true
+                            } label: {
+                                Label("Add MCP Server", systemImage: "plus")
+                                    .font(.subheadline.weight(.medium))
+                                    .frame(maxWidth: .infinity)
+                            }
+                            .buttonStyle(.borderedProminent)
+                        }
+                        .padding(.vertical, 4)
                     } else {
                         ForEach(container.mcpClient.servers) { server in
                             NavigationLink {
@@ -42,11 +48,15 @@ public struct MCPConnectionsView: View {
                             }
                         }
                     }
+                } header: {
+                    Text("MCP Servers (\(container.mcpClient.servers.count))")
+                } footer: {
+                    Text("Credentials are stored in iOS Keychain. Tool calls require explicit approval.")
                 }
             }
             .listStyle(.insetGrouped)
             .safeAreaPadding(.bottom, FloatingTabBar.reservedBottomPadding)
-            .navigationTitle("MCP Connections")
+            .navigationTitle("MCP")
             .toolbar {
                 ToolbarItem(placement: .primaryAction) {
                     Button {
@@ -81,23 +91,20 @@ private struct MCPServerRow: View {
     var body: some View {
         HStack(spacing: 12) {
             AppSymbolBadge(
-                systemImage: server.transportType == .localDemo ? "cpu" : "server.rack",
+                systemImage: "server.rack",
                 tint: state.isConnected ? .green : .blue
             )
-            VStack(alignment: .leading, spacing: 3) {
+            VStack(alignment: .leading, spacing: 2) {
                 Text(server.name)
                     .font(.body.weight(.medium))
-                Text(server.serverURL)
+                    .lineLimit(1)
+                Text(state.isConnected ? "\(enabledTools)/\(totalTools) tools active" : server.serverURL)
                     .font(.caption)
                     .foregroundStyle(.secondary)
                     .lineLimit(1)
-                if state.isConnected {
-                    Text("\(enabledTools)/\(totalTools) tools enabled")
-                        .font(.caption2)
-                        .foregroundStyle(.secondary)
-                }
+                    .truncationMode(.middle)
             }
-            Spacer()
+            Spacer(minLength: 8)
             StatusPill(title: state.label, color: statusColor)
         }
         .padding(.vertical, 2)

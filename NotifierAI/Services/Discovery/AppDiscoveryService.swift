@@ -89,6 +89,7 @@ public final class AppDiscoveryService {
         summary: String,
         documentationURL: String?,
         keywords: [String],
+        artworkURL: String? = nil,
         verifiedInstalled: Bool? = nil
     ) -> AppProfile {
         let slug = name
@@ -125,6 +126,7 @@ public final class AppDiscoveryService {
                 ? "User-registered application profile."
                 : summary.trimmingCharacters(in: .whitespacesAndNewlines),
             iconSymbol: category.systemImage,
+            artworkURL: artworkURL?.trimmingCharacters(in: .whitespacesAndNewlines).nilIfEmpty,
             documentationURL: documentationURL?.trimmingCharacters(in: .whitespacesAndNewlines).nilIfEmpty,
             supportedIntegrationTypes: integrationTypes,
             capabilities: capabilities,

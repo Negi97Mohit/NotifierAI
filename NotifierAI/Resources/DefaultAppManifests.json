@@ -11,11 +11,24 @@
       "summary": "Native iOS calendar managed via EventKit for reading upcoming events, detecting scheduling conflicts, and creating new events.",
       "iconSymbol": "calendar",
       "documentationURL": "https://developer.apple.com/documentation/eventkit",
-      "supportedIntegrationTypes": ["Native iOS Framework", "URL Scheme", "App Intents"],
-      "requiredPermissions": ["Calendar"],
+      "supportedIntegrationTypes": [
+        "Native iOS Framework",
+        "URL Scheme",
+        "App Intents"
+      ],
+      "requiredPermissions": [
+        "Calendar"
+      ],
       "discoverySource": "iOS System Framework",
       "isUserRegistered": false,
-      "keywords": ["calendar", "meeting", "invite", "schedule", "event", "appointment"],
+      "keywords": [
+        "calendar",
+        "meeting",
+        "invite",
+        "schedule",
+        "event",
+        "appointment"
+      ],
       "capabilities": [
         {
           "id": "calendar.list_events",
@@ -24,9 +37,13 @@
           "integrationType": "Native iOS Framework",
           "actionIdentifier": "native.calendar.list_events",
           "sensitivity": "Read Only",
-          "requiredPermissions": ["Calendar"],
+          "requiredPermissions": [
+            "Calendar"
+          ],
           "isVerifiedExecutable": true,
-          "parameterHints": ["daysAhead"]
+          "parameterHints": [
+            "daysAhead"
+          ]
         },
         {
           "id": "calendar.check_conflicts",
@@ -35,9 +52,14 @@
           "integrationType": "Native iOS Framework",
           "actionIdentifier": "native.calendar.check_conflicts",
           "sensitivity": "Read Only",
-          "requiredPermissions": ["Calendar"],
+          "requiredPermissions": [
+            "Calendar"
+          ],
           "isVerifiedExecutable": true,
-          "parameterHints": ["startISO8601", "durationMinutes"]
+          "parameterHints": [
+            "startISO8601",
+            "durationMinutes"
+          ]
         },
         {
           "id": "calendar.create_event",
@@ -46,9 +68,16 @@
           "integrationType": "Native iOS Framework",
           "actionIdentifier": "native.calendar.create_event",
           "sensitivity": "Standard",
-          "requiredPermissions": ["Calendar"],
+          "requiredPermissions": [
+            "Calendar"
+          ],
           "isVerifiedExecutable": true,
-          "parameterHints": ["title", "startISO8601", "durationMinutes", "notes"]
+          "parameterHints": [
+            "title",
+            "startISO8601",
+            "durationMinutes",
+            "notes"
+          ]
         },
         {
           "id": "calendar.open_app",
@@ -61,7 +90,8 @@
           "isVerifiedExecutable": true,
           "parameterHints": []
         }
-      ]
+      ],
+      "brandTintHex": "#FF3B30"
     },
     {
       "id": "apple.reminders",
@@ -72,11 +102,24 @@
       "summary": "Native iOS task management via EventKit for listing incomplete tasks, creating reminders, and marking items complete.",
       "iconSymbol": "checklist",
       "documentationURL": "https://developer.apple.com/documentation/eventkit",
-      "supportedIntegrationTypes": ["Native iOS Framework", "URL Scheme", "App Intents"],
-      "requiredPermissions": ["Reminders"],
+      "supportedIntegrationTypes": [
+        "Native iOS Framework",
+        "URL Scheme",
+        "App Intents"
+      ],
+      "requiredPermissions": [
+        "Reminders"
+      ],
       "discoverySource": "iOS System Framework",
       "isUserRegistered": false,
-      "keywords": ["reminder", "todo", "task", "due", "deadline", "follow-up"],
+      "keywords": [
+        "reminder",
+        "todo",
+        "task",
+        "due",
+        "deadline",
+        "follow-up"
+      ],
       "capabilities": [
         {
           "id": "reminders.list",
@@ -85,7 +128,9 @@
           "integrationType": "Native iOS Framework",
           "actionIdentifier": "native.reminders.list",
           "sensitivity": "Read Only",
-          "requiredPermissions": ["Reminders"],
+          "requiredPermissions": [
+            "Reminders"
+          ],
           "isVerifiedExecutable": true,
           "parameterHints": []
         },
@@ -96,9 +141,15 @@
           "integrationType": "Native iOS Framework",
           "actionIdentifier": "native.reminders.create",
           "sensitivity": "Standard",
-          "requiredPermissions": ["Reminders"],
+          "requiredPermissions": [
+            "Reminders"
+          ],
           "isVerifiedExecutable": true,
-          "parameterHints": ["title", "dueISO8601", "notes"]
+          "parameterHints": [
+            "title",
+            "dueISO8601",
+            "notes"
+          ]
         },
         {
           "id": "reminders.complete",
@@ -107,11 +158,16 @@
           "integrationType": "Native iOS Framework",
           "actionIdentifier": "native.reminders.complete",
           "sensitivity": "Standard",
-          "requiredPermissions": ["Reminders"],
+          "requiredPermissions": [
+            "Reminders"
+          ],
           "isVerifiedExecutable": true,
-          "parameterHints": ["reminderID"]
+          "parameterHints": [
+            "reminderID"
+          ]
         }
-      ]
+      ],
+      "brandTintHex": "#007AFF"
     },
     {
       "id": "apple.contacts",
@@ -121,11 +177,21 @@
       "summary": "Permitted on-demand contact lookup using Apple's Contacts framework.",
       "iconSymbol": "person.crop.circle",
       "documentationURL": "https://developer.apple.com/documentation/contacts",
-      "supportedIntegrationTypes": ["Native iOS Framework"],
-      "requiredPermissions": ["Contacts"],
+      "supportedIntegrationTypes": [
+        "Native iOS Framework"
+      ],
+      "requiredPermissions": [
+        "Contacts"
+      ],
       "discoverySource": "iOS System Framework",
       "isUserRegistered": false,
-      "keywords": ["contact", "phone", "email", "person", "address book"],
+      "keywords": [
+        "contact",
+        "phone",
+        "email",
+        "person",
+        "address book"
+      ],
       "capabilities": [
         {
           "id": "contacts.search",
@@ -134,11 +200,16 @@
           "integrationType": "Native iOS Framework",
           "actionIdentifier": "native.contacts.search",
           "sensitivity": "Read Only",
-          "requiredPermissions": ["Contacts"],
+          "requiredPermissions": [
+            "Contacts"
+          ],
           "isVerifiedExecutable": true,
-          "parameterHints": ["query"]
+          "parameterHints": [
+            "query"
+          ]
         }
-      ]
+      ],
+      "brandTintHex": "#5856D6"
     },
     {
       "id": "apple.shortcuts",
@@ -149,11 +220,20 @@
       "summary": "Run user-configured Apple Shortcuts workflows via the shortcuts:// URL scheme and expose NotifierAI App Intents.",
       "iconSymbol": "square.stack.3d.up",
       "documentationURL": "https://support.apple.com/guide/shortcuts/run-a-shortcut-using-a-url-scheme-apd624386f42/ios",
-      "supportedIntegrationTypes": ["Shortcuts", "App Intents", "URL Scheme"],
+      "supportedIntegrationTypes": [
+        "Shortcuts",
+        "App Intents",
+        "URL Scheme"
+      ],
       "requiredPermissions": [],
       "discoverySource": "URL Scheme Probe",
       "isUserRegistered": false,
-      "keywords": ["shortcut", "automation", "workflow", "siri"],
+      "keywords": [
+        "shortcut",
+        "automation",
+        "workflow",
+        "siri"
+      ],
       "capabilities": [
         {
           "id": "shortcuts.run",
@@ -164,7 +244,10 @@
           "sensitivity": "Standard",
           "requiredPermissions": [],
           "isVerifiedExecutable": true,
-          "parameterHints": ["name", "input"]
+          "parameterHints": [
+            "name",
+            "input"
+          ]
         },
         {
           "id": "shortcuts.open",
@@ -177,7 +260,8 @@
           "isVerifiedExecutable": true,
           "parameterHints": []
         }
-      ]
+      ],
+      "brandTintHex": "#2B6AF6"
     },
     {
       "id": "apple.mail",
@@ -187,11 +271,19 @@
       "category": "Communication",
       "summary": "Compose emails using the standard mailto: URL scheme.",
       "iconSymbol": "envelope",
-      "supportedIntegrationTypes": ["URL Scheme"],
+      "supportedIntegrationTypes": [
+        "URL Scheme"
+      ],
       "requiredPermissions": [],
       "discoverySource": "URL Scheme Probe",
       "isUserRegistered": false,
-      "keywords": ["email", "mail", "compose", "reply", "support"],
+      "keywords": [
+        "email",
+        "mail",
+        "compose",
+        "reply",
+        "support"
+      ],
       "capabilities": [
         {
           "id": "mail.compose",
@@ -202,9 +294,14 @@
           "sensitivity": "Standard",
           "requiredPermissions": [],
           "isVerifiedExecutable": true,
-          "parameterHints": ["recipient", "subject", "body"]
+          "parameterHints": [
+            "recipient",
+            "subject",
+            "body"
+          ]
         }
-      ]
+      ],
+      "brandTintHex": "#007AFF"
     },
     {
       "id": "apple.messages",
@@ -214,11 +311,19 @@
       "category": "Communication",
       "summary": "Initiate SMS or iMessage drafts via the system sms: URL scheme.",
       "iconSymbol": "message",
-      "supportedIntegrationTypes": ["URL Scheme"],
+      "supportedIntegrationTypes": [
+        "URL Scheme"
+      ],
       "requiredPermissions": [],
       "discoverySource": "URL Scheme Probe",
       "isUserRegistered": false,
-      "keywords": ["sms", "imessage", "text", "message", "chat"],
+      "keywords": [
+        "sms",
+        "imessage",
+        "text",
+        "message",
+        "chat"
+      ],
       "capabilities": [
         {
           "id": "messages.compose",
@@ -229,9 +334,13 @@
           "sensitivity": "Standard",
           "requiredPermissions": [],
           "isVerifiedExecutable": true,
-          "parameterHints": ["recipient", "body"]
+          "parameterHints": [
+            "recipient",
+            "body"
+          ]
         }
-      ]
+      ],
+      "brandTintHex": "#34C759"
     },
     {
       "id": "app.whatsapp",
@@ -242,11 +351,20 @@
       "summary": "Messaging app detectable via whatsapp:// URL scheme. Connect an MCP bridge server for automated message actions.",
       "iconSymbol": "bubble.left.and.text.bubble.right",
       "documentationURL": "https://faq.whatsapp.com/5913398998672934",
-      "supportedIntegrationTypes": ["URL Scheme", "MCP Server"],
+      "supportedIntegrationTypes": [
+        "URL Scheme",
+        "MCP Server"
+      ],
       "requiredPermissions": [],
       "discoverySource": "URL Scheme Probe",
       "isUserRegistered": false,
-      "keywords": ["whatsapp", "chat", "message", "reply", "dm"],
+      "keywords": [
+        "whatsapp",
+        "chat",
+        "message",
+        "reply",
+        "dm"
+      ],
       "capabilities": [
         {
           "id": "whatsapp.open",
@@ -259,7 +377,8 @@
           "isVerifiedExecutable": true,
           "parameterHints": []
         }
-      ]
+      ],
+      "brandTintHex": "#25D366"
     },
     {
       "id": "app.slack",
@@ -270,11 +389,21 @@
       "summary": "Team workspace messaging detectable via slack://. Pair with a Slack MCP server or REST API token for channel operations.",
       "iconSymbol": "number.square",
       "documentationURL": "https://api.slack.com/messaging/interactivity",
-      "supportedIntegrationTypes": ["URL Scheme", "MCP Server", "REST API"],
+      "supportedIntegrationTypes": [
+        "URL Scheme",
+        "MCP Server",
+        "REST API"
+      ],
       "requiredPermissions": [],
       "discoverySource": "URL Scheme Probe",
       "isUserRegistered": false,
-      "keywords": ["slack", "workspace", "channel", "dm", "mention"],
+      "keywords": [
+        "slack",
+        "workspace",
+        "channel",
+        "dm",
+        "mention"
+      ],
       "capabilities": [
         {
           "id": "slack.open",
@@ -287,7 +416,8 @@
           "isVerifiedExecutable": true,
           "parameterHints": []
         }
-      ]
+      ],
+      "brandTintHex": "#4A154B"
     },
     {
       "id": "app.revolut",
@@ -297,11 +427,21 @@
       "category": "Finance",
       "summary": "Personal finance and card notifications. Open app via URL scheme or attach a read-only personal finance MCP server.",
       "iconSymbol": "creditcard.fill",
-      "supportedIntegrationTypes": ["URL Scheme", "MCP Server"],
+      "supportedIntegrationTypes": [
+        "URL Scheme",
+        "MCP Server"
+      ],
       "requiredPermissions": [],
       "discoverySource": "URL Scheme Probe",
       "isUserRegistered": false,
-      "keywords": ["revolut", "payment", "card", "transfer", "bank", "charge"],
+      "keywords": [
+        "revolut",
+        "payment",
+        "card",
+        "transfer",
+        "bank",
+        "charge"
+      ],
       "capabilities": [
         {
           "id": "revolut.open",
@@ -314,7 +454,8 @@
           "isVerifiedExecutable": true,
           "parameterHints": []
         }
-      ]
+      ],
+      "brandTintHex": "#191C1F"
     },
     {
       "id": "app.paypal",
@@ -324,11 +465,20 @@
       "category": "Finance",
       "summary": "Payment confirmations and subscription receipts. Detectable via paypal:// URL scheme.",
       "iconSymbol": "dollarsign.circle",
-      "supportedIntegrationTypes": ["URL Scheme", "REST API"],
+      "supportedIntegrationTypes": [
+        "URL Scheme",
+        "REST API"
+      ],
       "requiredPermissions": [],
       "discoverySource": "URL Scheme Probe",
       "isUserRegistered": false,
-      "keywords": ["paypal", "payment", "receipt", "subscription", "refund"],
+      "keywords": [
+        "paypal",
+        "payment",
+        "receipt",
+        "subscription",
+        "refund"
+      ],
       "capabilities": [
         {
           "id": "paypal.open",
@@ -341,7 +491,8 @@
           "isVerifiedExecutable": true,
           "parameterHints": []
         }
-      ]
+      ],
+      "brandTintHex": "#003087"
     },
     {
       "id": "app.amazon",
@@ -351,11 +502,21 @@
       "category": "Shopping",
       "summary": "Retail order and shipment updates. Connect a shipment-tracking MCP server or open the Amazon app directly.",
       "iconSymbol": "shippingbox",
-      "supportedIntegrationTypes": ["URL Scheme", "MCP Server"],
+      "supportedIntegrationTypes": [
+        "URL Scheme",
+        "MCP Server"
+      ],
       "requiredPermissions": [],
       "discoverySource": "URL Scheme Probe",
       "isUserRegistered": false,
-      "keywords": ["amazon", "order", "shipped", "package", "delivery", "tracking"],
+      "keywords": [
+        "amazon",
+        "order",
+        "shipped",
+        "package",
+        "delivery",
+        "tracking"
+      ],
       "capabilities": [
         {
           "id": "amazon.open",
@@ -368,7 +529,8 @@
           "isVerifiedExecutable": true,
           "parameterHints": []
         }
-      ]
+      ],
+      "brandTintHex": "#FF9900"
     },
     {
       "id": "app.ubereats",
@@ -378,11 +540,23 @@
       "category": "Food and Delivery",
       "summary": "Food delivery status and courier notifications. Connect a delivery MCP server for live status or open via URL scheme.",
       "iconSymbol": "bag.fill",
-      "supportedIntegrationTypes": ["URL Scheme", "MCP Server", "Shortcuts"],
+      "supportedIntegrationTypes": [
+        "URL Scheme",
+        "MCP Server",
+        "Shortcuts"
+      ],
       "requiredPermissions": [],
       "discoverySource": "URL Scheme Probe",
       "isUserRegistered": false,
-      "keywords": ["uber eats", "ubereats", "food", "delivery", "courier", "driver", "order"],
+      "keywords": [
+        "uber eats",
+        "ubereats",
+        "food",
+        "delivery",
+        "courier",
+        "driver",
+        "order"
+      ],
       "capabilities": [
         {
           "id": "ubereats.open",
@@ -395,7 +569,8 @@
           "isVerifiedExecutable": true,
           "parameterHints": []
         }
-      ]
+      ],
+      "brandTintHex": "#06C167"
     },
     {
       "id": "app.deliveroo",
@@ -405,11 +580,20 @@
       "category": "Food and Delivery",
       "summary": "Restaurant and grocery delivery updates. Detectable via deliveroo:// URL scheme.",
       "iconSymbol": "bicycle",
-      "supportedIntegrationTypes": ["URL Scheme", "MCP Server"],
+      "supportedIntegrationTypes": [
+        "URL Scheme",
+        "MCP Server"
+      ],
       "requiredPermissions": [],
       "discoverySource": "URL Scheme Probe",
       "isUserRegistered": false,
-      "keywords": ["deliveroo", "food", "delivery", "rider", "order"],
+      "keywords": [
+        "deliveroo",
+        "food",
+        "delivery",
+        "rider",
+        "order"
+      ],
       "capabilities": [
         {
           "id": "deliveroo.open",
@@ -422,7 +606,8 @@
           "isVerifiedExecutable": true,
           "parameterHints": []
         }
-      ]
+      ],
+      "brandTintHex": "#00CCBC"
     },
     {
       "id": "app.flighty",
@@ -432,11 +617,23 @@
       "category": "Travel",
       "summary": "Real-time flight tracking and gate alerts. Pair with a travel MCP server or launch directly via flighty://.",
       "iconSymbol": "airplane.departure",
-      "supportedIntegrationTypes": ["URL Scheme", "MCP Server", "Shortcuts"],
+      "supportedIntegrationTypes": [
+        "URL Scheme",
+        "MCP Server",
+        "Shortcuts"
+      ],
       "requiredPermissions": [],
       "discoverySource": "URL Scheme Probe",
       "isUserRegistered": false,
-      "keywords": ["flight", "gate", "boarding", "airline", "delay", "airport", "flighty"],
+      "keywords": [
+        "flight",
+        "gate",
+        "boarding",
+        "airline",
+        "delay",
+        "airport",
+        "flighty"
+      ],
       "capabilities": [
         {
           "id": "flighty.open",
@@ -449,7 +646,8 @@
           "isVerifiedExecutable": true,
           "parameterHints": []
         }
-      ]
+      ],
+      "brandTintHex": "#0A84FF"
     },
     {
       "id": "app.notion",
@@ -460,11 +658,22 @@
       "summary": "Connected workspace and notes. Supports official Notion MCP servers, REST APIs, and URL scheme launching.",
       "iconSymbol": "doc.text",
       "documentationURL": "https://developers.notion.com/docs/mcp",
-      "supportedIntegrationTypes": ["MCP Server", "REST API", "URL Scheme"],
+      "supportedIntegrationTypes": [
+        "MCP Server",
+        "REST API",
+        "URL Scheme"
+      ],
       "requiredPermissions": [],
       "discoverySource": "URL Scheme Probe",
       "isUserRegistered": false,
-      "keywords": ["notion", "workspace", "note", "page", "database", "comment"],
+      "keywords": [
+        "notion",
+        "workspace",
+        "note",
+        "page",
+        "database",
+        "comment"
+      ],
       "capabilities": [
         {
           "id": "notion.open",
@@ -477,7 +686,8 @@
           "isVerifiedExecutable": true,
           "parameterHints": []
         }
-      ]
+      ],
+      "brandTintHex": "#2F3437"
     },
     {
       "id": "app.linear",
@@ -488,11 +698,21 @@
       "summary": "Issue tracking and engineering workflows. Supports official Linear MCP server and URL scheme.",
       "iconSymbol": "checklist.checked",
       "documentationURL": "https://linear.app/docs/mcp",
-      "supportedIntegrationTypes": ["MCP Server", "REST API", "URL Scheme"],
+      "supportedIntegrationTypes": [
+        "MCP Server",
+        "REST API",
+        "URL Scheme"
+      ],
       "requiredPermissions": [],
       "discoverySource": "URL Scheme Probe",
       "isUserRegistered": false,
-      "keywords": ["linear", "issue", "ticket", "sprint", "triage"],
+      "keywords": [
+        "linear",
+        "issue",
+        "ticket",
+        "sprint",
+        "triage"
+      ],
       "capabilities": [
         {
           "id": "linear.open",
@@ -505,7 +725,8 @@
           "isVerifiedExecutable": true,
           "parameterHints": []
         }
-      ]
+      ],
+      "brandTintHex": "#5E6AD2"
     },
     {
       "id": "app.instagram",
@@ -515,11 +736,19 @@
       "category": "Social Media",
       "summary": "Social activity and direct message alerts. Detectable via instagram:// URL scheme.",
       "iconSymbol": "camera",
-      "supportedIntegrationTypes": ["URL Scheme"],
+      "supportedIntegrationTypes": [
+        "URL Scheme"
+      ],
       "requiredPermissions": [],
       "discoverySource": "URL Scheme Probe",
       "isUserRegistered": false,
-      "keywords": ["instagram", "dm", "follower", "mention", "reel"],
+      "keywords": [
+        "instagram",
+        "dm",
+        "follower",
+        "mention",
+        "reel"
+      ],
       "capabilities": [
         {
           "id": "instagram.open",
@@ -532,7 +761,8 @@
           "isVerifiedExecutable": true,
           "parameterHints": []
         }
-      ]
+      ],
+      "brandTintHex": "#E1306C"
     },
     {
       "id": "app.spotify",
@@ -542,11 +772,20 @@
       "category": "Entertainment",
       "summary": "Music, podcasts, and subscription alerts. Detectable via spotify:// URL scheme.",
       "iconSymbol": "music.note",
-      "supportedIntegrationTypes": ["URL Scheme", "REST API"],
+      "supportedIntegrationTypes": [
+        "URL Scheme",
+        "REST API"
+      ],
       "requiredPermissions": [],
       "discoverySource": "URL Scheme Probe",
       "isUserRegistered": false,
-      "keywords": ["spotify", "music", "podcast", "playlist", "subscription"],
+      "keywords": [
+        "spotify",
+        "music",
+        "podcast",
+        "playlist",
+        "subscription"
+      ],
       "capabilities": [
         {
           "id": "spotify.open",
@@ -559,7 +798,8 @@
           "isVerifiedExecutable": true,
           "parameterHints": []
         }
-      ]
+      ],
+      "brandTintHex": "#1DB954"
     },
     {
       "id": "app.strava",
@@ -569,11 +809,20 @@
       "category": "Health and Fitness",
       "summary": "Activity tracking and club alerts. Detectable via strava:// URL scheme.",
       "iconSymbol": "figure.run",
-      "supportedIntegrationTypes": ["URL Scheme", "REST API"],
+      "supportedIntegrationTypes": [
+        "URL Scheme",
+        "REST API"
+      ],
       "requiredPermissions": [],
       "discoverySource": "URL Scheme Probe",
       "isUserRegistered": false,
-      "keywords": ["strava", "run", "workout", "fitness", "cycling"],
+      "keywords": [
+        "strava",
+        "run",
+        "workout",
+        "fitness",
+        "cycling"
+      ],
       "capabilities": [
         {
           "id": "strava.open",
@@ -586,7 +835,8 @@
           "isVerifiedExecutable": true,
           "parameterHints": []
         }
-      ]
+      ],
+      "brandTintHex": "#FC4C02"
     },
     {
       "id": "apple.phone",
@@ -596,11 +846,18 @@
       "category": "Communication",
       "summary": "Place phone calls directly from contact cards or extracted phone numbers via tel:.",
       "iconSymbol": "phone",
-      "supportedIntegrationTypes": ["URL Scheme"],
+      "supportedIntegrationTypes": [
+        "URL Scheme"
+      ],
       "requiredPermissions": [],
       "discoverySource": "URL Scheme Probe",
       "isUserRegistered": false,
-      "keywords": ["phone", "call", "dial", "voice"],
+      "keywords": [
+        "phone",
+        "call",
+        "dial",
+        "voice"
+      ],
       "capabilities": [
         {
           "id": "phone.call",
@@ -611,9 +868,12 @@
           "sensitivity": "Sensitive",
           "requiredPermissions": [],
           "isVerifiedExecutable": true,
-          "parameterHints": ["url"]
+          "parameterHints": [
+            "url"
+          ]
         }
-      ]
+      ],
+      "brandTintHex": "#34C759"
     },
     {
       "id": "apple.facetime",
@@ -623,11 +883,18 @@
       "category": "Communication",
       "summary": "Native Apple video and audio calling detectable via facetime://.",
       "iconSymbol": "video",
-      "supportedIntegrationTypes": ["URL Scheme"],
+      "supportedIntegrationTypes": [
+        "URL Scheme"
+      ],
       "requiredPermissions": [],
       "discoverySource": "URL Scheme Probe",
       "isUserRegistered": false,
-      "keywords": ["facetime", "video", "call", "apple"],
+      "keywords": [
+        "facetime",
+        "video",
+        "call",
+        "apple"
+      ],
       "capabilities": [
         {
           "id": "facetime.open",
@@ -640,7 +907,8 @@
           "isVerifiedExecutable": true,
           "parameterHints": []
         }
-      ]
+      ],
+      "brandTintHex": "#30D158"
     },
     {
       "id": "apple.notes",
@@ -650,11 +918,19 @@
       "category": "Productivity",
       "summary": "Native iOS Notes app detectable via mobilenotes:// and extensible with Shortcuts.",
       "iconSymbol": "note.text",
-      "supportedIntegrationTypes": ["URL Scheme", "Shortcuts"],
+      "supportedIntegrationTypes": [
+        "URL Scheme",
+        "Shortcuts"
+      ],
       "requiredPermissions": [],
       "discoverySource": "URL Scheme Probe",
       "isUserRegistered": false,
-      "keywords": ["notes", "apple notes", "memo", "checklist"],
+      "keywords": [
+        "notes",
+        "apple notes",
+        "memo",
+        "checklist"
+      ],
       "capabilities": [
         {
           "id": "notes.open",
@@ -667,7 +943,8 @@
           "isVerifiedExecutable": true,
           "parameterHints": []
         }
-      ]
+      ],
+      "brandTintHex": "#FFCC00"
     },
     {
       "id": "apple.photos",
@@ -677,11 +954,18 @@
       "category": "Utilities",
       "summary": "Native iOS Photos library detectable via photos-redirect://.",
       "iconSymbol": "photo.on.rectangle",
-      "supportedIntegrationTypes": ["URL Scheme"],
+      "supportedIntegrationTypes": [
+        "URL Scheme"
+      ],
       "requiredPermissions": [],
       "discoverySource": "URL Scheme Probe",
       "isUserRegistered": false,
-      "keywords": ["photos", "pictures", "camera roll", "gallery"],
+      "keywords": [
+        "photos",
+        "pictures",
+        "camera roll",
+        "gallery"
+      ],
       "capabilities": [
         {
           "id": "photos.open",
@@ -694,7 +978,8 @@
           "isVerifiedExecutable": true,
           "parameterHints": []
         }
-      ]
+      ],
+      "brandTintHex": "#FF2D55"
     },
     {
       "id": "apple.files",
@@ -704,11 +989,18 @@
       "category": "Utilities",
       "summary": "iOS Files document manager detectable via shareddocuments://.",
       "iconSymbol": "folder",
-      "supportedIntegrationTypes": ["URL Scheme"],
+      "supportedIntegrationTypes": [
+        "URL Scheme"
+      ],
       "requiredPermissions": [],
       "discoverySource": "URL Scheme Probe",
       "isUserRegistered": false,
-      "keywords": ["files", "icloud drive", "documents", "pdf"],
+      "keywords": [
+        "files",
+        "icloud drive",
+        "documents",
+        "pdf"
+      ],
       "capabilities": [
         {
           "id": "files.open",
@@ -721,7 +1013,8 @@
           "isVerifiedExecutable": true,
           "parameterHints": []
         }
-      ]
+      ],
+      "brandTintHex": "#0A84FF"
     },
     {
       "id": "apple.maps",
@@ -731,11 +1024,19 @@
       "category": "Travel",
       "summary": "Native navigation and location lookup via maps:// URL parameters.",
       "iconSymbol": "map",
-      "supportedIntegrationTypes": ["URL Scheme"],
+      "supportedIntegrationTypes": [
+        "URL Scheme"
+      ],
       "requiredPermissions": [],
       "discoverySource": "URL Scheme Probe",
       "isUserRegistered": false,
-      "keywords": ["maps", "directions", "navigation", "address", "location"],
+      "keywords": [
+        "maps",
+        "directions",
+        "navigation",
+        "address",
+        "location"
+      ],
       "capabilities": [
         {
           "id": "maps.open",
@@ -746,9 +1047,12 @@
           "sensitivity": "Read Only",
           "requiredPermissions": [],
           "isVerifiedExecutable": true,
-          "parameterHints": ["url"]
+          "parameterHints": [
+            "url"
+          ]
         }
-      ]
+      ],
+      "brandTintHex": "#30B0C7"
     },
     {
       "id": "apple.music",
@@ -758,11 +1062,18 @@
       "category": "Entertainment",
       "summary": "Native Apple Music player detectable via music://.",
       "iconSymbol": "music.quarternote.3",
-      "supportedIntegrationTypes": ["URL Scheme"],
+      "supportedIntegrationTypes": [
+        "URL Scheme"
+      ],
       "requiredPermissions": [],
       "discoverySource": "URL Scheme Probe",
       "isUserRegistered": false,
-      "keywords": ["music", "apple music", "audio", "album"],
+      "keywords": [
+        "music",
+        "apple music",
+        "audio",
+        "album"
+      ],
       "capabilities": [
         {
           "id": "music.open",
@@ -775,7 +1086,8 @@
           "isVerifiedExecutable": true,
           "parameterHints": []
         }
-      ]
+      ],
+      "brandTintHex": "#FA243C"
     },
     {
       "id": "apple.podcasts",
@@ -785,11 +1097,18 @@
       "category": "Entertainment",
       "summary": "Native Apple Podcasts app detectable via podcasts://.",
       "iconSymbol": "waveform.circle",
-      "supportedIntegrationTypes": ["URL Scheme"],
+      "supportedIntegrationTypes": [
+        "URL Scheme"
+      ],
       "requiredPermissions": [],
       "discoverySource": "URL Scheme Probe",
       "isUserRegistered": false,
-      "keywords": ["podcasts", "episodes", "audio", "shows"],
+      "keywords": [
+        "podcasts",
+        "episodes",
+        "audio",
+        "shows"
+      ],
       "capabilities": [
         {
           "id": "podcasts.open",
@@ -802,7 +1121,8 @@
           "isVerifiedExecutable": true,
           "parameterHints": []
         }
-      ]
+      ],
+      "brandTintHex": "#8944AB"
     },
     {
       "id": "apple.health",
@@ -812,11 +1132,19 @@
       "category": "Health and Fitness",
       "summary": "Native Health dashboard detectable via apple-health://.",
       "iconSymbol": "heart.text.square",
-      "supportedIntegrationTypes": ["URL Scheme"],
+      "supportedIntegrationTypes": [
+        "URL Scheme"
+      ],
       "requiredPermissions": [],
       "discoverySource": "URL Scheme Probe",
       "isUserRegistered": false,
-      "keywords": ["health", "medical", "steps", "fitness", "sleep"],
+      "keywords": [
+        "health",
+        "medical",
+        "steps",
+        "fitness",
+        "sleep"
+      ],
       "capabilities": [
         {
           "id": "health.open",
@@ -829,7 +1157,8 @@
           "isVerifiedExecutable": true,
           "parameterHints": []
         }
-      ]
+      ],
+      "brandTintHex": "#FF2D55"
     },
     {
       "id": "app.telegram",
@@ -840,11 +1169,21 @@
       "summary": "Messaging and bot channel alerts. Connect via tg:// URL scheme or Telegram Bot REST/MCP integration.",
       "iconSymbol": "paperplane.fill",
       "documentationURL": "https://core.telegram.org/bots/api",
-      "supportedIntegrationTypes": ["URL Scheme", "REST API", "MCP Server"],
+      "supportedIntegrationTypes": [
+        "URL Scheme",
+        "REST API",
+        "MCP Server"
+      ],
       "requiredPermissions": [],
       "discoverySource": "URL Scheme Probe",
       "isUserRegistered": false,
-      "keywords": ["telegram", "tg", "chat", "bot", "channel"],
+      "keywords": [
+        "telegram",
+        "tg",
+        "chat",
+        "bot",
+        "channel"
+      ],
       "capabilities": [
         {
           "id": "telegram.open",
@@ -857,7 +1196,8 @@
           "isVerifiedExecutable": true,
           "parameterHints": []
         }
-      ]
+      ],
+      "brandTintHex": "#229ED9"
     },
     {
       "id": "app.discord",
@@ -868,11 +1208,21 @@
       "summary": "Community servers and direct messages. Supports discord:// URL launch, webhooks/REST API, and community MCP bridges.",
       "iconSymbol": "bubble.left.and.text.bubble.right",
       "documentationURL": "https://discord.com/developers/docs/intro",
-      "supportedIntegrationTypes": ["URL Scheme", "REST API", "MCP Server"],
+      "supportedIntegrationTypes": [
+        "URL Scheme",
+        "REST API",
+        "MCP Server"
+      ],
       "requiredPermissions": [],
       "discoverySource": "URL Scheme Probe",
       "isUserRegistered": false,
-      "keywords": ["discord", "server", "dm", "voice", "channel"],
+      "keywords": [
+        "discord",
+        "server",
+        "dm",
+        "voice",
+        "channel"
+      ],
       "capabilities": [
         {
           "id": "discord.open",
@@ -885,7 +1235,8 @@
           "isVerifiedExecutable": true,
           "parameterHints": []
         }
-      ]
+      ],
+      "brandTintHex": "#5865F2"
     },
     {
       "id": "app.signal",
@@ -895,11 +1246,18 @@
       "category": "Communication",
       "summary": "Encrypted messaging detectable via sgnl:// URL scheme.",
       "iconSymbol": "lock.bubble",
-      "supportedIntegrationTypes": ["URL Scheme"],
+      "supportedIntegrationTypes": [
+        "URL Scheme"
+      ],
       "requiredPermissions": [],
       "discoverySource": "URL Scheme Probe",
       "isUserRegistered": false,
-      "keywords": ["signal", "encrypted", "message", "chat"],
+      "keywords": [
+        "signal",
+        "encrypted",
+        "message",
+        "chat"
+      ],
       "capabilities": [
         {
           "id": "signal.open",
@@ -912,7 +1270,8 @@
           "isVerifiedExecutable": true,
           "parameterHints": []
         }
-      ]
+      ],
+      "brandTintHex": "#3A76F0"
     },
     {
       "id": "app.teams",
@@ -923,11 +1282,21 @@
       "summary": "Enterprise meetings and chat detectable via msteams://.",
       "iconSymbol": "person.3",
       "documentationURL": "https://learn.microsoft.com/en-us/graph/api/resources/teams-api-overview",
-      "supportedIntegrationTypes": ["URL Scheme", "REST API", "MCP Server"],
+      "supportedIntegrationTypes": [
+        "URL Scheme",
+        "REST API",
+        "MCP Server"
+      ],
       "requiredPermissions": [],
       "discoverySource": "URL Scheme Probe",
       "isUserRegistered": false,
-      "keywords": ["teams", "microsoft", "meeting", "work", "call"],
+      "keywords": [
+        "teams",
+        "microsoft",
+        "meeting",
+        "work",
+        "call"
+      ],
       "capabilities": [
         {
           "id": "teams.open",
@@ -940,7 +1309,8 @@
           "isVerifiedExecutable": true,
           "parameterHints": []
         }
-      ]
+      ],
+      "brandTintHex": "#6264A7"
     },
     {
       "id": "app.zoom",
@@ -951,11 +1321,21 @@
       "summary": "Video meetings and calendar invites detectable via zoomus://.",
       "iconSymbol": "video.badge.waveform",
       "documentationURL": "https://developers.zoom.us/docs/api/",
-      "supportedIntegrationTypes": ["URL Scheme", "REST API", "MCP Server"],
+      "supportedIntegrationTypes": [
+        "URL Scheme",
+        "REST API",
+        "MCP Server"
+      ],
       "requiredPermissions": [],
       "discoverySource": "URL Scheme Probe",
       "isUserRegistered": false,
-      "keywords": ["zoom", "video", "meeting", "webinar", "join"],
+      "keywords": [
+        "zoom",
+        "video",
+        "meeting",
+        "webinar",
+        "join"
+      ],
       "capabilities": [
         {
           "id": "zoom.open",
@@ -968,7 +1348,8 @@
           "isVerifiedExecutable": true,
           "parameterHints": []
         }
-      ]
+      ],
+      "brandTintHex": "#0B5CFF"
     },
     {
       "id": "app.gmail",
@@ -979,11 +1360,21 @@
       "summary": "Google email client detectable via googlegmail://. Connect a Gmail MCP server or REST API for inbox triage.",
       "iconSymbol": "envelope.open",
       "documentationURL": "https://developers.google.com/gmail/api",
-      "supportedIntegrationTypes": ["URL Scheme", "MCP Server", "REST API"],
+      "supportedIntegrationTypes": [
+        "URL Scheme",
+        "MCP Server",
+        "REST API"
+      ],
       "requiredPermissions": [],
       "discoverySource": "URL Scheme Probe",
       "isUserRegistered": false,
-      "keywords": ["gmail", "email", "google", "inbox", "mail"],
+      "keywords": [
+        "gmail",
+        "email",
+        "google",
+        "inbox",
+        "mail"
+      ],
       "capabilities": [
         {
           "id": "gmail.open",
@@ -996,7 +1387,8 @@
           "isVerifiedExecutable": true,
           "parameterHints": []
         }
-      ]
+      ],
+      "brandTintHex": "#EA4335"
     },
     {
       "id": "app.outlook",
@@ -1007,11 +1399,21 @@
       "summary": "Email and calendar client detectable via ms-outlook://.",
       "iconSymbol": "tray.and.arrow.down",
       "documentationURL": "https://learn.microsoft.com/en-us/graph/api/resources/mail-api-overview",
-      "supportedIntegrationTypes": ["URL Scheme", "REST API", "MCP Server"],
+      "supportedIntegrationTypes": [
+        "URL Scheme",
+        "REST API",
+        "MCP Server"
+      ],
       "requiredPermissions": [],
       "discoverySource": "URL Scheme Probe",
       "isUserRegistered": false,
-      "keywords": ["outlook", "email", "microsoft", "calendar", "work"],
+      "keywords": [
+        "outlook",
+        "email",
+        "microsoft",
+        "calendar",
+        "work"
+      ],
       "capabilities": [
         {
           "id": "outlook.open",
@@ -1024,7 +1426,8 @@
           "isVerifiedExecutable": true,
           "parameterHints": []
         }
-      ]
+      ],
+      "brandTintHex": "#0078D4"
     },
     {
       "id": "app.wise",
@@ -1035,11 +1438,21 @@
       "summary": "International transfers and multi-currency card alerts. Connect Wise REST API or MCP bridge for balance checks.",
       "iconSymbol": "arrow.left.arrow.right.circle",
       "documentationURL": "https://docs.wise.com/api-docs",
-      "supportedIntegrationTypes": ["URL Scheme", "REST API", "MCP Server"],
+      "supportedIntegrationTypes": [
+        "URL Scheme",
+        "REST API",
+        "MCP Server"
+      ],
       "requiredPermissions": [],
       "discoverySource": "URL Scheme Probe",
       "isUserRegistered": false,
-      "keywords": ["wise", "transfer", "fx", "currency", "payment"],
+      "keywords": [
+        "wise",
+        "transfer",
+        "fx",
+        "currency",
+        "payment"
+      ],
       "capabilities": [
         {
           "id": "wise.open",
@@ -1052,7 +1465,8 @@
           "isVerifiedExecutable": true,
           "parameterHints": []
         }
-      ]
+      ],
+      "brandTintHex": "#00B9FF"
     },
     {
       "id": "app.coinbase",
@@ -1063,11 +1477,19 @@
       "summary": "Portfolio and transaction alerts detectable via coinbase://.",
       "iconSymbol": "bitcoinsign.circle",
       "documentationURL": "https://docs.cdp.coinbase.com/",
-      "supportedIntegrationTypes": ["URL Scheme", "REST API"],
+      "supportedIntegrationTypes": [
+        "URL Scheme",
+        "REST API"
+      ],
       "requiredPermissions": [],
       "discoverySource": "URL Scheme Probe",
       "isUserRegistered": false,
-      "keywords": ["coinbase", "crypto", "wallet", "transaction"],
+      "keywords": [
+        "coinbase",
+        "crypto",
+        "wallet",
+        "transaction"
+      ],
       "capabilities": [
         {
           "id": "coinbase.open",
@@ -1080,7 +1502,8 @@
           "isVerifiedExecutable": true,
           "parameterHints": []
         }
-      ]
+      ],
+      "brandTintHex": "#0052FF"
     },
     {
       "id": "app.uber",
@@ -1090,11 +1513,20 @@
       "category": "Travel",
       "summary": "Ride pickup and trip status alerts detectable via uber://.",
       "iconSymbol": "car",
-      "supportedIntegrationTypes": ["URL Scheme", "REST API"],
+      "supportedIntegrationTypes": [
+        "URL Scheme",
+        "REST API"
+      ],
       "requiredPermissions": [],
       "discoverySource": "URL Scheme Probe",
       "isUserRegistered": false,
-      "keywords": ["uber", "ride", "driver", "pickup", "trip"],
+      "keywords": [
+        "uber",
+        "ride",
+        "driver",
+        "pickup",
+        "trip"
+      ],
       "capabilities": [
         {
           "id": "uber.open",
@@ -1107,7 +1539,8 @@
           "isVerifiedExecutable": true,
           "parameterHints": []
         }
-      ]
+      ],
+      "brandTintHex": "#1C1C1E"
     },
     {
       "id": "app.googlemaps",
@@ -1117,11 +1550,18 @@
       "category": "Travel",
       "summary": "Navigation and ETA deep-links detectable via comgooglemaps://.",
       "iconSymbol": "location.circle",
-      "supportedIntegrationTypes": ["URL Scheme"],
+      "supportedIntegrationTypes": [
+        "URL Scheme"
+      ],
       "requiredPermissions": [],
       "discoverySource": "URL Scheme Probe",
       "isUserRegistered": false,
-      "keywords": ["google maps", "directions", "transit", "eta"],
+      "keywords": [
+        "google maps",
+        "directions",
+        "transit",
+        "eta"
+      ],
       "capabilities": [
         {
           "id": "googlemaps.open",
@@ -1132,9 +1572,12 @@
           "sensitivity": "Read Only",
           "requiredPermissions": [],
           "isVerifiedExecutable": true,
-          "parameterHints": ["url"]
+          "parameterHints": [
+            "url"
+          ]
         }
-      ]
+      ],
+      "brandTintHex": "#4285F4"
     },
     {
       "id": "app.doordash",
@@ -1144,11 +1587,20 @@
       "category": "Food and Delivery",
       "summary": "Food and local delivery alerts detectable via doordash://.",
       "iconSymbol": "bag.circle",
-      "supportedIntegrationTypes": ["URL Scheme", "MCP Server"],
+      "supportedIntegrationTypes": [
+        "URL Scheme",
+        "MCP Server"
+      ],
       "requiredPermissions": [],
       "discoverySource": "URL Scheme Probe",
       "isUserRegistered": false,
-      "keywords": ["doordash", "dasher", "food", "delivery", "order"],
+      "keywords": [
+        "doordash",
+        "dasher",
+        "food",
+        "delivery",
+        "order"
+      ],
       "capabilities": [
         {
           "id": "doordash.open",
@@ -1161,7 +1613,8 @@
           "isVerifiedExecutable": true,
           "parameterHints": []
         }
-      ]
+      ],
+      "brandTintHex": "#FF3008"
     },
     {
       "id": "app.obsidian",
@@ -1172,11 +1625,21 @@
       "summary": "Markdown knowledge vault supporting obsidian:// URI commands, MCP vault servers, and Shortcuts.",
       "iconSymbol": "book.closed",
       "documentationURL": "https://help.obsidian.md/Extending+Obsidian/Obsidian+URI",
-      "supportedIntegrationTypes": ["URL Scheme", "MCP Server", "Shortcuts"],
+      "supportedIntegrationTypes": [
+        "URL Scheme",
+        "MCP Server",
+        "Shortcuts"
+      ],
       "requiredPermissions": [],
       "discoverySource": "URL Scheme Probe",
       "isUserRegistered": false,
-      "keywords": ["obsidian", "markdown", "vault", "notes", "knowledge"],
+      "keywords": [
+        "obsidian",
+        "markdown",
+        "vault",
+        "notes",
+        "knowledge"
+      ],
       "capabilities": [
         {
           "id": "obsidian.open",
@@ -1187,9 +1650,12 @@
           "sensitivity": "Read Only",
           "requiredPermissions": [],
           "isVerifiedExecutable": true,
-          "parameterHints": ["url"]
+          "parameterHints": [
+            "url"
+          ]
         }
-      ]
+      ],
+      "brandTintHex": "#7C3AED"
     },
     {
       "id": "app.todoist",
@@ -1200,11 +1666,21 @@
       "summary": "Task management supporting todoist:// schemes, official REST API, and MCP servers.",
       "iconSymbol": "checkmark.circle",
       "documentationURL": "https://developer.todoist.com/rest/v2/",
-      "supportedIntegrationTypes": ["URL Scheme", "REST API", "MCP Server"],
+      "supportedIntegrationTypes": [
+        "URL Scheme",
+        "REST API",
+        "MCP Server"
+      ],
       "requiredPermissions": [],
       "discoverySource": "URL Scheme Probe",
       "isUserRegistered": false,
-      "keywords": ["todoist", "task", "todo", "inbox", "project"],
+      "keywords": [
+        "todoist",
+        "task",
+        "todo",
+        "inbox",
+        "project"
+      ],
       "capabilities": [
         {
           "id": "todoist.open",
@@ -1217,7 +1693,8 @@
           "isVerifiedExecutable": true,
           "parameterHints": []
         }
-      ]
+      ],
+      "brandTintHex": "#E44332"
     },
     {
       "id": "app.github",
@@ -1228,11 +1705,22 @@
       "summary": "PR reviews, CI build alerts, and issues. Connect GitHub's official MCP server or REST API alongside github://.",
       "iconSymbol": "chevron.left.forwardslash.chevron.right",
       "documentationURL": "https://docs.github.com/en/rest",
-      "supportedIntegrationTypes": ["MCP Server", "REST API", "URL Scheme"],
+      "supportedIntegrationTypes": [
+        "MCP Server",
+        "REST API",
+        "URL Scheme"
+      ],
       "requiredPermissions": [],
       "discoverySource": "URL Scheme Probe",
       "isUserRegistered": false,
-      "keywords": ["github", "pr", "issue", "commit", "actions", "ci"],
+      "keywords": [
+        "github",
+        "pr",
+        "issue",
+        "commit",
+        "actions",
+        "ci"
+      ],
       "capabilities": [
         {
           "id": "github.open",
@@ -1245,7 +1733,8 @@
           "isVerifiedExecutable": true,
           "parameterHints": []
         }
-      ]
+      ],
+      "brandTintHex": "#24292F"
     },
     {
       "id": "app.figma",
@@ -1256,11 +1745,20 @@
       "summary": "Design comment and review alerts. Connect Figma MCP/REST API alongside figma://.",
       "iconSymbol": "paintbrush",
       "documentationURL": "https://www.figma.com/developers/api",
-      "supportedIntegrationTypes": ["MCP Server", "REST API", "URL Scheme"],
+      "supportedIntegrationTypes": [
+        "MCP Server",
+        "REST API",
+        "URL Scheme"
+      ],
       "requiredPermissions": [],
       "discoverySource": "URL Scheme Probe",
       "isUserRegistered": false,
-      "keywords": ["figma", "design", "comment", "prototype"],
+      "keywords": [
+        "figma",
+        "design",
+        "comment",
+        "prototype"
+      ],
       "capabilities": [
         {
           "id": "figma.open",
@@ -1273,7 +1771,8 @@
           "isVerifiedExecutable": true,
           "parameterHints": []
         }
-      ]
+      ],
+      "brandTintHex": "#F24E1E"
     },
     {
       "id": "app.trello",
@@ -1284,11 +1783,19 @@
       "summary": "Kanban boards and card due-date alerts via trello:// and Trello REST API.",
       "iconSymbol": "rectangle.split.3x1",
       "documentationURL": "https://developer.atlassian.com/cloud/trello/rest/",
-      "supportedIntegrationTypes": ["REST API", "URL Scheme"],
+      "supportedIntegrationTypes": [
+        "REST API",
+        "URL Scheme"
+      ],
       "requiredPermissions": [],
       "discoverySource": "URL Scheme Probe",
       "isUserRegistered": false,
-      "keywords": ["trello", "board", "card", "kanban"],
+      "keywords": [
+        "trello",
+        "board",
+        "card",
+        "kanban"
+      ],
       "capabilities": [
         {
           "id": "trello.open",
@@ -1301,7 +1808,8 @@
           "isVerifiedExecutable": true,
           "parameterHints": []
         }
-      ]
+      ],
+      "brandTintHex": "#0052CC"
     },
     {
       "id": "app.asana",
@@ -1312,11 +1820,20 @@
       "summary": "Project tasks and milestone alerts via asana:// and Asana REST/MCP integrations.",
       "iconSymbol": "list.bullet.rectangle",
       "documentationURL": "https://developers.asana.com/docs",
-      "supportedIntegrationTypes": ["MCP Server", "REST API", "URL Scheme"],
+      "supportedIntegrationTypes": [
+        "MCP Server",
+        "REST API",
+        "URL Scheme"
+      ],
       "requiredPermissions": [],
       "discoverySource": "URL Scheme Probe",
       "isUserRegistered": false,
-      "keywords": ["asana", "task", "project", "deadline"],
+      "keywords": [
+        "asana",
+        "task",
+        "project",
+        "deadline"
+      ],
       "capabilities": [
         {
           "id": "asana.open",
@@ -1329,7 +1846,8 @@
           "isVerifiedExecutable": true,
           "parameterHints": []
         }
-      ]
+      ],
+      "brandTintHex": "#F06A6A"
     },
     {
       "id": "app.onepassword",
@@ -1339,11 +1857,19 @@
       "category": "Utilities",
       "summary": "Security and vault alerts detectable via onepassword://.",
       "iconSymbol": "key.fill",
-      "supportedIntegrationTypes": ["URL Scheme"],
+      "supportedIntegrationTypes": [
+        "URL Scheme"
+      ],
       "requiredPermissions": [],
       "discoverySource": "URL Scheme Probe",
       "isUserRegistered": false,
-      "keywords": ["1password", "password", "security", "passkey", "2fa"],
+      "keywords": [
+        "1password",
+        "password",
+        "security",
+        "passkey",
+        "2fa"
+      ],
       "capabilities": [
         {
           "id": "onepassword.open",
@@ -1356,7 +1882,8 @@
           "isVerifiedExecutable": true,
           "parameterHints": []
         }
-      ]
+      ],
+      "brandTintHex": "#0094F5"
     },
     {
       "id": "app.youtube",
@@ -1366,11 +1893,19 @@
       "category": "Entertainment",
       "summary": "Channel uploads and live alerts detectable via youtube://.",
       "iconSymbol": "play.rectangle.fill",
-      "supportedIntegrationTypes": ["URL Scheme", "REST API"],
+      "supportedIntegrationTypes": [
+        "URL Scheme",
+        "REST API"
+      ],
       "requiredPermissions": [],
       "discoverySource": "URL Scheme Probe",
       "isUserRegistered": false,
-      "keywords": ["youtube", "video", "channel", "livestream"],
+      "keywords": [
+        "youtube",
+        "video",
+        "channel",
+        "livestream"
+      ],
       "capabilities": [
         {
           "id": "youtube.open",
@@ -1383,7 +1918,8 @@
           "isVerifiedExecutable": true,
           "parameterHints": []
         }
-      ]
+      ],
+      "brandTintHex": "#FF0000"
     },
     {
       "id": "app.reddit",
@@ -1393,11 +1929,19 @@
       "category": "Social Media",
       "summary": "Reply and subreddit notifications detectable via reddit://.",
       "iconSymbol": "text.bubble",
-      "supportedIntegrationTypes": ["URL Scheme", "REST API"],
+      "supportedIntegrationTypes": [
+        "URL Scheme",
+        "REST API"
+      ],
       "requiredPermissions": [],
       "discoverySource": "URL Scheme Probe",
       "isUserRegistered": false,
-      "keywords": ["reddit", "thread", "comment", "subreddit"],
+      "keywords": [
+        "reddit",
+        "thread",
+        "comment",
+        "subreddit"
+      ],
       "capabilities": [
         {
           "id": "reddit.open",
@@ -1410,7 +1954,8 @@
           "isVerifiedExecutable": true,
           "parameterHints": []
         }
-      ]
+      ],
+      "brandTintHex": "#FF4500"
     },
     {
       "id": "app.linkedin",
@@ -1420,11 +1965,19 @@
       "category": "Social Media",
       "summary": "Professional messages and connection alerts detectable via linkedin://.",
       "iconSymbol": "briefcase",
-      "supportedIntegrationTypes": ["URL Scheme"],
+      "supportedIntegrationTypes": [
+        "URL Scheme"
+      ],
       "requiredPermissions": [],
       "discoverySource": "URL Scheme Probe",
       "isUserRegistered": false,
-      "keywords": ["linkedin", "message", "job", "recruiter", "network"],
+      "keywords": [
+        "linkedin",
+        "message",
+        "job",
+        "recruiter",
+        "network"
+      ],
       "capabilities": [
         {
           "id": "linkedin.open",
@@ -1437,7 +1990,8 @@
           "isVerifiedExecutable": true,
           "parameterHints": []
         }
-      ]
+      ],
+      "brandTintHex": "#0A66C2"
     },
     {
       "id": "app.twitter",
@@ -1447,11 +2001,20 @@
       "category": "Social Media",
       "summary": "Mentions and direct message alerts detectable via twitter://.",
       "iconSymbol": "at",
-      "supportedIntegrationTypes": ["URL Scheme", "REST API"],
+      "supportedIntegrationTypes": [
+        "URL Scheme",
+        "REST API"
+      ],
       "requiredPermissions": [],
       "discoverySource": "URL Scheme Probe",
       "isUserRegistered": false,
-      "keywords": ["twitter", "x", "mention", "dm", "post"],
+      "keywords": [
+        "twitter",
+        "x",
+        "mention",
+        "dm",
+        "post"
+      ],
       "capabilities": [
         {
           "id": "twitter.open",
@@ -1464,21 +2027,8 @@
           "isVerifiedExecutable": true,
           "parameterHints": []
         }
-      ]
-    },
-    {
-      "id": "notifierai.demo_mcp_hub",
-      "name": "NotifierAI Demo Hub",
-      "bundleIdentifier": "com.notifierai.app.demohub",
-      "category": "Other",
-      "summary": "Built-in local MCP demonstration service exposing deterministic tools (order tracking, flight status lookup, receipt parsing, subscription audit) for testing without external servers or API keys.",
-      "iconSymbol": "cpu",
-      "supportedIntegrationTypes": ["MCP Server"],
-      "requiredPermissions": [],
-      "discoverySource": "MCP Server",
-      "isUserRegistered": false,
-      "keywords": ["demo", "mcp", "tracking", "order", "flight", "subscription", "receipt"],
-      "capabilities": []
+      ],
+      "brandTintHex": "#1C1C1E"
     }
   ]
 }
