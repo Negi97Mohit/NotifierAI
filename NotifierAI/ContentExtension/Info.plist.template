@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<!--
+  Reference only. When you add the "Notification Content Extension" target,
+  Xcode generates this file for you. You only need to make sure
+  UNNotificationExtensionCategory = NOTIFIER_AI  (matches NotificationManager.categoryID).
+-->
+<dict>
+    <key>NSExtension</key>
+    <dict>
+        <key>NSExtensionPointIdentifier</key>
+        <string>com.apple.usernotifications.content-extension</string>
+        <key>NSExtensionPrincipalClass</key>
+        <string>$(PRODUCT_MODULE_NAME).NotificationViewController</string>
+        <key>NSExtensionAttributes</key>
+        <dict>
+            <key>UNNotificationExtensionCategory</key>
+            <string>NOTIFIER_AI</string>
+            <key>UNNotificationExtensionInitialContentSizeRatio</key>
+            <real>0.5</real>
+        </dict>
+    </dict>
+</dict>
+</plist>
