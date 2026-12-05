@@ -31,6 +31,15 @@ brew install xcodegen
 xcodegen generate
 ```
 
+## Option D — Cloud Build via GitHub Actions (No Mac Required)
+
+This repository includes [ios-build.yml](../.github/workflows/ios-build.yml), which runs on a GitHub-hosted macOS runner (`macos-15`):
+
+1. Push to `main` (or open the **Actions** tab on GitHub and trigger **Build & Test NotifierAI (iOS)** manually).
+2. The workflow runs `NotifierAITests` on an available iPhone Simulator and builds an unsigned `Release` `.ipa` (`NotifierAI-unsigned.ipa`).
+3. Download the `NotifierAI-unsigned-ipa` artifact from the completed workflow run and unzip it to extract `NotifierAI-unsigned.ipa`.
+4. Sideload `NotifierAI-unsigned.ipa` onto a physical iPhone from Windows using **Sideloadly** or **AltStore** with your Apple ID (enable **Developer Mode** on iOS under **Settings → Privacy & Security**).
+
 ## Live Physical Device Testing Checklist
 
 1. **No API Key:** Launch the app and verify Home, App Directory, MCP (Demo Server), Simulator, and Activity all work with zero API keys configured.
