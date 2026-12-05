@@ -5,29 +5,13 @@ on:
 
 jobs:
   build:
-    runs-on: macos-15
+    runs-on: macos-26
 
     steps:
       - uses: actions/checkout@v4
 
-      - name: Select newest Xcode (image default can be 16.x / iOS 18 SDK)
+      - name: Show Xcode version
         run: |
-          python3 - <<'EOF'
-          import glob, plistlib, subprocess
-          best, bestv = None, (0, 0)
-          for d in glob.glob('/Applications/Xcode*.app'):
-              try:
-                  v = plistlib.load(open(d + '/Contents/Info.plist'))['CFBundleShortVersionString']
-              except Exception:
-                  v = '0'
-              print(d, '=', v)
-              parts = [int(x) for x in v.split('.') if x.isdigit()]
-              t = tuple(parts[:2]) if parts else (0, 0)
-              if t > bestv:
-                  best, bestv = d, t
-          print('SELECTED:', best, bestv)
-          subprocess.run(['sudo', 'xcode-select', '-s', best], check=True)
-          EOF
           xcodebuild -version
           xcodebuild -showsdks | grep -i iphoneos
 
