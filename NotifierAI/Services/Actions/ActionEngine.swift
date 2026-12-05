@@ -240,7 +240,7 @@ public final class ActionEngine {
 
     /// Coerces string parameters from SwiftUI/Workflow inputs into typed JSONValue values
     /// matching the MCP tool's JSON Schema (`integer`, `number`, `boolean`, `string`).
-    public static func coerceMCPArguments(
+    public nonisolated static func coerceMCPArguments(
         _ rawParameters: [String: String],
         tool: MCPToolDefinition?
     ) -> [String: JSONValue] {
