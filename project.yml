@@ -21,6 +21,6 @@ targets:
           - UIInterfaceOrientationLandscapeRight
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.yourname.notifierai   # <-- change to something unique
+        PRODUCT_BUNDLE_IDENTIFIER: com.mohitenjinegi.notifierai   # <-- change to something unique
         TARGETED_DEVICE_FAMILY: "1"
         GENERATE_INFOPLIST_FILE: NO
