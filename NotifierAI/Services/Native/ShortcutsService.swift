@@ -30,6 +30,29 @@ public final class ShortcutsService {
         return await openURL(url)
     }
 
+    public func openShortcutEditor(named name: String) async -> Bool {
+        var components = URLComponents()
+        components.scheme = "shortcuts"
+        components.host = "open-shortcut"
+        components.queryItems = [URLQueryItem(name: "name", value: name)]
+        guard let url = components.url else { return false }
+        return await openURL(url)
+    }
+
+    public func openShortcutsGallery() async -> Bool {
+        guard let url = URL(string: "shortcuts://gallery") else { return false }
+        return await openURL(url)
+    }
+
+    public func renderURLTemplate(_ template: String, parameters: [String: String]) -> URL? {
+        var rendered = template.trimmingCharacters(in: .whitespacesAndNewlines)
+        for (key, value) in parameters {
+            let encoded = value.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) ?? value
+            rendered = rendered.replacingOccurrences(of: "{{\(key)}}", with: encoded)
+        }
+        return URL(string: rendered)
+    }
+
     public func composeEmail(recipient: String?, subject: String?, body: String?) async -> Bool {
         var components = URLComponents()
         components.scheme = "mailto"

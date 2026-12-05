@@ -1,6 +1,6 @@
 import SwiftUI
 
-public enum PrimaryTab: Hashable {
+public enum PrimaryTab: Hashable, Sendable {
     case home
     case directory
     case mcp
@@ -16,37 +16,40 @@ public struct RootTabView: View {
         self.container = container
     }
 
+    private let tabItems: [FloatingTabItem] = [
+        FloatingTabItem(id: .home, title: "Home", systemImage: "house", selectedSystemImage: "house.fill"),
+        FloatingTabItem(id: .directory, title: "Apps", systemImage: "square.grid.2x2", selectedSystemImage: "square.grid.2x2.fill"),
+        FloatingTabItem(id: .mcp, title: "MCP", systemImage: "network"),
+        FloatingTabItem(id: .activity, title: "Activity", systemImage: "clock.arrow.circlepath"),
+        FloatingTabItem(id: .settings, title: "Settings", systemImage: "gearshape", selectedSystemImage: "gearshape.fill")
+    ]
+
     public var body: some View {
-        TabView(selection: $selectedTab) {
-            HomeView(container: container, selectedTab: $selectedTab)
-                .tabItem {
-                    Label("Home", systemImage: "house")
-                }
-                .tag(PrimaryTab.home)
+        ZStack(alignment: .bottom) {
+            TabView(selection: $selectedTab) {
+                HomeView(container: container, selectedTab: $selectedTab)
+                    .toolbar(.hidden, for: .tabBar)
+                    .tag(PrimaryTab.home)
 
-            AppDirectoryView(container: container)
-                .tabItem {
-                    Label("Directory", systemImage: "square.grid.2x2")
-                }
-                .tag(PrimaryTab.directory)
+                AppDirectoryView(container: container)
+                    .toolbar(.hidden, for: .tabBar)
+                    .tag(PrimaryTab.directory)
 
-            MCPConnectionsView(container: container)
-                .tabItem {
-                    Label("MCP", systemImage: "network")
-                }
-                .tag(PrimaryTab.mcp)
+                MCPConnectionsView(container: container)
+                    .toolbar(.hidden, for: .tabBar)
+                    .tag(PrimaryTab.mcp)
 
-            ActivityView(container: container)
-                .tabItem {
-                    Label("Activity", systemImage: "clock.arrow.circlepath")
-                }
-                .tag(PrimaryTab.activity)
+                ActivityView(container: container)
+                    .toolbar(.hidden, for: .tabBar)
+                    .tag(PrimaryTab.activity)
 
-            SettingsView(container: container)
-                .tabItem {
-                    Label("Settings", systemImage: "gearshape")
-                }
-                .tag(PrimaryTab.settings)
+                SettingsView(container: container)
+                    .toolbar(.hidden, for: .tabBar)
+                    .tag(PrimaryTab.settings)
+            }
+
+            FloatingTabBar(selectedTab: $selectedTab, items: tabItems)
         }
+        .ignoresSafeArea(.keyboard, edges: .bottom)
     }
 }

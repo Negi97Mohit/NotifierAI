@@ -62,6 +62,7 @@ public struct AppDirectoryView: View {
                 }
             }
             .listStyle(.insetGrouped)
+            .safeAreaPadding(.bottom, FloatingTabBar.reservedBottomPadding)
             .navigationTitle("App Directory")
             .searchable(text: $searchText, prompt: "Search apps, categories, capabilities")
             .toolbar {
@@ -111,7 +112,7 @@ public struct AppDirectoryView: View {
                 }
                 .font(.caption.weight(.semibold))
             }
-            Text("Detected \(container.discoveryService.detectedSchemeCount) installed URL-scheme apps across \(container.discoveryService.queriedSchemeCount) permitted probes, plus native Apple frameworks and \(container.discoveryService.apps.filter(\.isUserRegistered).count) manually registered app(s).")
+            Text("Detected \(container.discoveryService.detectedSchemeCount) installed URL-scheme apps across \(container.discoveryService.queriedSchemeCount)/\(AppDiscoveryService.appleSchemeLimit) permitted scheme probes, plus native Apple frameworks and \(container.discoveryService.apps.filter(\.isUserRegistered).count) App Store / manually registered app(s).")
                 .font(.caption)
                 .foregroundStyle(.secondary)
         }

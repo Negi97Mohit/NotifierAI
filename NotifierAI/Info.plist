@@ -91,6 +91,23 @@
 		<string>comgooglemaps</string>
 		<string>apple-health</string>
 		<string>strava</string>
+		<string>discord</string>
+		<string>sgnl</string>
+		<string>zoomus</string>
+		<string>facetime</string>
+		<string>mobilenotes</string>
+		<string>photos-redirect</string>
+		<string>shareddocuments</string>
+		<string>music</string>
+		<string>podcasts</string>
+		<string>reddit</string>
+		<string>linkedin</string>
+		<string>github</string>
+		<string>figma</string>
+		<string>trello</string>
+		<string>asana</string>
+		<string>onepassword</string>
+		<string>coinbase</string>
 	</array>
 </dict>
 </plist>

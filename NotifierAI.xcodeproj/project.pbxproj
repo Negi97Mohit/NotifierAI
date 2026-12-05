@@ -58,6 +58,15 @@
 		A6F68389C37E52738B3E6337 /* IntegrationRegistryTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 73E6E9370F3657938D848D0A /* IntegrationRegistryTests.swift */; };
 		AF080EB3C1E5594EB8045F19 /* MCPClientTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A25B512F3AB652EDB3C8FF91 /* MCPClientTests.swift */; };
 		036B8861A88658F3B5F4064B /* NotificationIntelligenceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 90D240ED253A5DDAB0F8236C /* NotificationIntelligenceTests.swift */; };
+		AA3A413BB9B04A57BF5D3BCF /* FloatingTabBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB2028ABD4A54AA28A45DF9D /* FloatingTabBar.swift */; };
+		D7F4DD0B3D3E40B99D217E59 /* StructuredResponseView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B05E254F2004AAD99510A88 /* StructuredResponseView.swift */; };
+		C0AE362432744419992E96BC /* WorkflowModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4EA9F596E2694F27BB837FB8 /* WorkflowModels.swift */; };
+		EE41D48FE8714B93AEE0A0D6 /* AppStoreLookupService.swift in Sources */ = {isa = PBXBuildFile; fileRef = D9D84C54ED9240BEABDE0D50 /* AppStoreLookupService.swift */; };
+		69E98171F3FC4E30887434EC /* RESTAPIService.swift in Sources */ = {isa = PBXBuildFile; fileRef = CFB8F1B8E3204C7C89C317BE /* RESTAPIService.swift */; };
+		B0F3B4FCFA3B472C839BB031 /* WorkflowEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 64C58FC3DFBC44AC98213F15 /* WorkflowEngine.swift */; };
+		A167268658074D449F4A13B8 /* ActionParameterSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 13EC344E5B284454AFCF0911 /* ActionParameterSheet.swift */; };
+		4357B0DB6B2C466889554C31 /* WorkflowRunnerSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = DDCB053A4970489D9911F160 /* WorkflowRunnerSheet.swift */; };
+		D26DFF499F8D4434AAC26ACC /* ProductionArchitectureTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A9EB5B82789540528C444802 /* ProductionArchitectureTests.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -126,6 +135,15 @@
 		90D240ED253A5DDAB0F8236C /* NotificationIntelligenceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "NotificationIntelligenceTests.swift"; path = "NotifierAITests/NotificationIntelligenceTests.swift"; sourceTree = SOURCE_ROOT; };
 		1BACCBA708505DDB802DA4F5 /* NotifierAI.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = NotifierAI.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		786D26E8148654BC8B7F3D26 /* NotifierAITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = NotifierAITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		DB2028ABD4A54AA28A45DF9D /* FloatingTabBar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "FloatingTabBar.swift"; path = "NotifierAI/Core/DesignSystem/FloatingTabBar.swift"; sourceTree = SOURCE_ROOT; };
+		1B05E254F2004AAD99510A88 /* StructuredResponseView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "StructuredResponseView.swift"; path = "NotifierAI/Core/DesignSystem/StructuredResponseView.swift"; sourceTree = SOURCE_ROOT; };
+		4EA9F596E2694F27BB837FB8 /* WorkflowModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "WorkflowModels.swift"; path = "NotifierAI/Core/Models/WorkflowModels.swift"; sourceTree = SOURCE_ROOT; };
+		D9D84C54ED9240BEABDE0D50 /* AppStoreLookupService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "AppStoreLookupService.swift"; path = "NotifierAI/Services/Discovery/AppStoreLookupService.swift"; sourceTree = SOURCE_ROOT; };
+		CFB8F1B8E3204C7C89C317BE /* RESTAPIService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "RESTAPIService.swift"; path = "NotifierAI/Services/REST/RESTAPIService.swift"; sourceTree = SOURCE_ROOT; };
+		64C58FC3DFBC44AC98213F15 /* WorkflowEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "WorkflowEngine.swift"; path = "NotifierAI/Services/Workflows/WorkflowEngine.swift"; sourceTree = SOURCE_ROOT; };
+		13EC344E5B284454AFCF0911 /* ActionParameterSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "ActionParameterSheet.swift"; path = "NotifierAI/Features/Workflows/ActionParameterSheet.swift"; sourceTree = SOURCE_ROOT; };
+		DDCB053A4970489D9911F160 /* WorkflowRunnerSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "WorkflowRunnerSheet.swift"; path = "NotifierAI/Features/Workflows/WorkflowRunnerSheet.swift"; sourceTree = SOURCE_ROOT; };
+		A9EB5B82789540528C444802 /* ProductionArchitectureTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "ProductionArchitectureTests.swift"; path = "NotifierAITests/ProductionArchitectureTests.swift"; sourceTree = SOURCE_ROOT; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -203,6 +221,14 @@
 				58FA4B98C22D509E874788DE /* NotificationManager.swift */,
 				E3ED0C6244F154EAAFDD04E6 /* NotifierAppIntents.swift */,
 				E5B565A02CEA5E0FAB630B19 /* IntegrationRegistry.swift */,
+				DB2028ABD4A54AA28A45DF9D /* FloatingTabBar.swift */,
+				1B05E254F2004AAD99510A88 /* StructuredResponseView.swift */,
+				4EA9F596E2694F27BB837FB8 /* WorkflowModels.swift */,
+				D9D84C54ED9240BEABDE0D50 /* AppStoreLookupService.swift */,
+				CFB8F1B8E3204C7C89C317BE /* RESTAPIService.swift */,
+				64C58FC3DFBC44AC98213F15 /* WorkflowEngine.swift */,
+				13EC344E5B284454AFCF0911 /* ActionParameterSheet.swift */,
+				DDCB053A4970489D9911F160 /* WorkflowRunnerSheet.swift */,
 				8FBB4BD1D9985FABAC8C2FDD /* Assets.xcassets */,
 				EE163AF8464B595ABD56F20F /* DefaultAppManifests.json */,
 				8F53EA20985B5AB4AF4FFE00 /* Info.plist */,
@@ -218,6 +244,7 @@
 				73E6E9370F3657938D848D0A /* IntegrationRegistryTests.swift */,
 				A25B512F3AB652EDB3C8FF91 /* MCPClientTests.swift */,
 				90D240ED253A5DDAB0F8236C /* NotificationIntelligenceTests.swift */,
+				A9EB5B82789540528C444802 /* ProductionArchitectureTests.swift */,
 			);
 			name = NotifierAITests;
 			sourceTree = "<group>";
@@ -367,6 +394,14 @@
 				B26119FE47D55F15B6000746 /* NotificationManager.swift in Sources */,
 				3CE2F50D7AE7549E9FD1DE43 /* NotifierAppIntents.swift in Sources */,
 				2723488D77575EFAA3BC2EA2 /* IntegrationRegistry.swift in Sources */,
+				AA3A413BB9B04A57BF5D3BCF /* FloatingTabBar.swift in Sources */,
+				D7F4DD0B3D3E40B99D217E59 /* StructuredResponseView.swift in Sources */,
+				C0AE362432744419992E96BC /* WorkflowModels.swift in Sources */,
+				EE41D48FE8714B93AEE0A0D6 /* AppStoreLookupService.swift in Sources */,
+				69E98171F3FC4E30887434EC /* RESTAPIService.swift in Sources */,
+				B0F3B4FCFA3B472C839BB031 /* WorkflowEngine.swift in Sources */,
+				A167268658074D449F4A13B8 /* ActionParameterSheet.swift in Sources */,
+				4357B0DB6B2C466889554C31 /* WorkflowRunnerSheet.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -378,6 +413,7 @@
 				A6F68389C37E52738B3E6337 /* IntegrationRegistryTests.swift in Sources */,
 				AF080EB3C1E5594EB8045F19 /* MCPClientTests.swift in Sources */,
 				036B8861A88658F3B5F4064B /* NotificationIntelligenceTests.swift in Sources */,
+				D26DFF499F8D4434AAC26ACC /* ProductionArchitectureTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

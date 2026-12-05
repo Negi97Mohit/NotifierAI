@@ -45,6 +45,7 @@ public struct MCPConnectionsView: View {
                 }
             }
             .listStyle(.insetGrouped)
+            .safeAreaPadding(.bottom, FloatingTabBar.reservedBottomPadding)
             .navigationTitle("MCP Connections")
             .toolbar {
                 ToolbarItem(placement: .primaryAction) {

@@ -72,6 +72,39 @@ public struct OpenNotifierSimulatorIntent: AppIntent {
     }
 }
 
+public struct AnalyzeNotificationTextIntent: AppIntent {
+    public static var title: LocalizedStringResource = "Analyze Text with NotifierAI"
+    public static var description = IntentDescription("Classifies alert text and extracts dates, amounts, tracking codes, and flight numbers locally without an API key.")
+    public static var openAppWhenRun: Bool = false
+
+    @Parameter(title: "Source App", default: "Shortcuts")
+    public var sourceApp: String
+
+    @Parameter(title: "Alert Text")
+    public var alertText: String
+
+    public init() {}
+
+    @MainActor
+    public func perform() async throws -> some IntentResult & ProvidesDialog & ReturnsValue<String> {
+        let analyzer = DeterministicNotificationAnalyzer()
+        let notification = IngestedNotification(
+            sourceAppName: sourceApp,
+            title: "Shortcut Input",
+            body: alertText,
+            sourceKind: .shortcutsTrigger
+        )
+        let analysis = analyzer.analyze(
+            notification: notification,
+            context: AIAnalysisContext(availableApps: [], activeIntegrations: [])
+        )
+        let entitySummary = analysis.entities.prefix(4).map { "\($0.kind.rawValue): \($0.value)" }.joined(separator: ", ")
+        let summary = "\(analysis.category.rawValue) • \(analysis.detectedIntent.rawValue)" +
+            (entitySummary.isEmpty ? "" : " (\(entitySummary))")
+        return .result(value: summary, dialog: "Classified as \(summary)")
+    }
+}
+
 public struct NotifierAppShortcuts: AppShortcutsProvider {
     public static var appShortcuts: [AppShortcut] {
         AppShortcut(

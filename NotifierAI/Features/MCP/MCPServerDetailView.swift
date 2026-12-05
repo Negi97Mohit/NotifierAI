@@ -42,6 +42,7 @@ public struct MCPServerDetailView: View {
             }
         }
         .listStyle(.insetGrouped)
+        .safeAreaPadding(.bottom, FloatingTabBar.reservedBottomPadding)
         .navigationTitle(currentServer.name)
         .navigationBarTitleDisplayMode(.inline)
         .sheet(item: $selectedToolForExecution) { tool in

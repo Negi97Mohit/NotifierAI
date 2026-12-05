@@ -15,17 +15,20 @@ public final class IntegrationRegistry {
     private let mcpClient: MCPClientService
     private let permissionManager: PermissionManager
     private let store: LocalStore
+    private let keychain: KeychainStore
 
     public init(
         discoveryService: AppDiscoveryService,
         mcpClient: MCPClientService,
         permissionManager: PermissionManager,
-        store: LocalStore
+        store: LocalStore,
+        keychain: KeychainStore = .shared
     ) {
         self.discoveryService = discoveryService
         self.mcpClient = mcpClient
         self.permissionManager = permissionManager
         self.store = store
+        self.keychain = keychain
         rebuildRegistry()
     }
 
@@ -171,6 +174,10 @@ public final class IntegrationRegistry {
         }
     }
 
+    public func customIntegration(id: UUID) -> RegisteredIntegration? {
+        integrations.first { $0.id == id }
+    }
+
     public func addCustomIntegration(
         appID: String,
         appName: String,
@@ -179,38 +186,108 @@ public final class IntegrationRegistry {
         endpointURL: String? = nil,
         shortcutName: String? = nil,
         capabilityTitle: String,
-        capabilitySummary: String
+        capabilitySummary: String,
+        restConfig: RESTEndpointConfig? = nil,
+        authRequirement: AuthRequirement? = nil,
+        authSecret: String? = nil
     ) {
+        let integrationID = UUID()
+        var effectiveRESTConfig = restConfig
+        let effectiveAuth = authRequirement ?? (integrationType == .restAPI ? .none : .none)
+
+        if integrationType == .restAPI {
+            var cfg = restConfig ?? RESTEndpointConfig()
+            if effectiveAuth != .none, let secret = authSecret?.trimmingCharacters(in: .whitespacesAndNewlines), !secret.isEmpty {
+                let accountID = "rest.\(integrationID.uuidString)"
+                try? keychain.save(secret, for: accountID)
+                cfg.keychainAccountID = accountID
+            }
+            effectiveRESTConfig = cfg
+        }
+
+        let extractedHints = Self.extractTemplateParameters(from: [
+            endpointURL,
+            effectiveRESTConfig?.bodyTemplate
+        ])
+
+        let actionIdentifier: String
+        let parameterHints: [String]
+        let sensitivity: ActionSensitivity
+
+        switch integrationType {
+        case .shortcuts:
+            actionIdentifier = "shortcuts.run"
+            parameterHints = shortcutName?.isEmpty == false ? ["input"] : ["name", "input"]
+            sensitivity = .standard
+        case .restAPI:
+            actionIdentifier = "rest.request.\(integrationID.uuidString)"
+            parameterHints = extractedHints
+            sensitivity = (effectiveRESTConfig?.method ?? .get) == .get ? .readOnly : .standard
+        case .urlScheme:
+            actionIdentifier = "url.template"
+            parameterHints = extractedHints
+            sensitivity = .readOnly
+        default:
+            actionIdentifier = "url.open"
+            parameterHints = []
+            sensitivity = .standard
+        }
+
         let capability = AppCapability(
-            id: "custom.\(UUID().uuidString.prefix(8).lowercased())",
+            id: "custom.\(integrationID.uuidString.prefix(8).lowercased())",
             title: capabilityTitle,
             summary: capabilitySummary,
             integrationType: integrationType,
-            actionIdentifier: integrationType == .shortcuts ? "shortcuts.run" : (integrationType == .restAPI ? "rest.get" : "url.open"),
-            sensitivity: .standard,
+            actionIdentifier: actionIdentifier,
+            sensitivity: sensitivity,
             isVerifiedExecutable: integrationType != .manual,
-            parameterHints: integrationType == .shortcuts ? ["name"] : []
+            parameterHints: parameterHints
         )
 
         let entry = RegisteredIntegration(
+            id: integrationID,
             appID: appID,
             appName: appName,
             serviceName: serviceName,
             integrationType: integrationType,
             status: integrationType == .manual ? .requiresConfiguration : .available,
-            authRequirement: integrationType == .restAPI ? .bearerToken : .none,
+            authRequirement: effectiveAuth,
             capabilities: [capability],
             urlScheme: endpointURL,
             endpointURL: endpointURL,
             shortcutName: shortcutName,
-            statusMessage: "User-configured integration."
+            restConfig: effectiveRESTConfig,
+            statusMessage: integrationType == .restAPI
+                ? "\(effectiveRESTConfig?.method.rawValue ?? "GET") REST endpoint (\(effectiveAuth.rawValue))."
+                : "User-configured integration."
         )
         store.saveCustomIntegration(entry)
         rebuildRegistry()
     }
 
     public func removeCustomIntegration(id: UUID) {
+        if let existing = customIntegration(id: id), let account = existing.restConfig?.keychainAccountID {
+            try? keychain.delete(account: account)
+        }
         store.deleteCustomIntegration(id: id)
         rebuildRegistry()
+    }
+
+    private static func extractTemplateParameters(from strings: [String?]) -> [String] {
+        var params: [String] = []
+        let pattern = #"\{\{([A-Za-z0-9_.-]+)\}\}"#
+        guard let regex = try? NSRegularExpression(pattern: pattern) else { return params }
+        for raw in strings.compactMap({ $0 }) {
+            let range = NSRange(raw.startIndex..<raw.endIndex, in: raw)
+            for match in regex.matches(in: raw, range: range) {
+                if let nameRange = Range(match.range(at: 1), in: raw) {
+                    let name = String(raw[nameRange])
+                    if !params.contains(name) {
+                        params.append(name)
+                    }
+                }
+            }
+        }
+        return params
     }
 }

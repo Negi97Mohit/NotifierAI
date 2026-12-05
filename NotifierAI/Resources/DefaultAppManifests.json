@@ -589,6 +589,884 @@
       ]
     },
     {
+      "id": "apple.phone",
+      "name": "Apple Phone",
+      "bundleIdentifier": "com.apple.mobilephone",
+      "urlScheme": "tel:",
+      "category": "Communication",
+      "summary": "Place phone calls directly from contact cards or extracted phone numbers via tel:.",
+      "iconSymbol": "phone",
+      "supportedIntegrationTypes": ["URL Scheme"],
+      "requiredPermissions": [],
+      "discoverySource": "URL Scheme Probe",
+      "isUserRegistered": false,
+      "keywords": ["phone", "call", "dial", "voice"],
+      "capabilities": [
+        {
+          "id": "phone.call",
+          "title": "Start Phone Call",
+          "summary": "Initiate a call via tel: URL scheme.",
+          "integrationType": "URL Scheme",
+          "actionIdentifier": "url.open",
+          "sensitivity": "Sensitive",
+          "requiredPermissions": [],
+          "isVerifiedExecutable": true,
+          "parameterHints": ["url"]
+        }
+      ]
+    },
+    {
+      "id": "apple.facetime",
+      "name": "FaceTime",
+      "bundleIdentifier": "com.apple.facetime",
+      "urlScheme": "facetime://",
+      "category": "Communication",
+      "summary": "Native Apple video and audio calling detectable via facetime://.",
+      "iconSymbol": "video",
+      "supportedIntegrationTypes": ["URL Scheme"],
+      "requiredPermissions": [],
+      "discoverySource": "URL Scheme Probe",
+      "isUserRegistered": false,
+      "keywords": ["facetime", "video", "call", "apple"],
+      "capabilities": [
+        {
+          "id": "facetime.open",
+          "title": "Open FaceTime",
+          "summary": "Launch FaceTime via facetime:// URL scheme.",
+          "integrationType": "URL Scheme",
+          "actionIdentifier": "url.open",
+          "sensitivity": "Read Only",
+          "requiredPermissions": [],
+          "isVerifiedExecutable": true,
+          "parameterHints": []
+        }
+      ]
+    },
+    {
+      "id": "apple.notes",
+      "name": "Apple Notes",
+      "bundleIdentifier": "com.apple.mobilenotes",
+      "urlScheme": "mobilenotes://",
+      "category": "Productivity",
+      "summary": "Native iOS Notes app detectable via mobilenotes:// and extensible with Shortcuts.",
+      "iconSymbol": "note.text",
+      "supportedIntegrationTypes": ["URL Scheme", "Shortcuts"],
+      "requiredPermissions": [],
+      "discoverySource": "URL Scheme Probe",
+      "isUserRegistered": false,
+      "keywords": ["notes", "apple notes", "memo", "checklist"],
+      "capabilities": [
+        {
+          "id": "notes.open",
+          "title": "Open Apple Notes",
+          "summary": "Launch Apple Notes via mobilenotes://.",
+          "integrationType": "URL Scheme",
+          "actionIdentifier": "url.open",
+          "sensitivity": "Read Only",
+          "requiredPermissions": [],
+          "isVerifiedExecutable": true,
+          "parameterHints": []
+        }
+      ]
+    },
+    {
+      "id": "apple.photos",
+      "name": "Apple Photos",
+      "bundleIdentifier": "com.apple.mobileslideshow",
+      "urlScheme": "photos-redirect://",
+      "category": "Utilities",
+      "summary": "Native iOS Photos library detectable via photos-redirect://.",
+      "iconSymbol": "photo.on.rectangle",
+      "supportedIntegrationTypes": ["URL Scheme"],
+      "requiredPermissions": [],
+      "discoverySource": "URL Scheme Probe",
+      "isUserRegistered": false,
+      "keywords": ["photos", "pictures", "camera roll", "gallery"],
+      "capabilities": [
+        {
+          "id": "photos.open",
+          "title": "Open Apple Photos",
+          "summary": "Launch Apple Photos via photos-redirect://.",
+          "integrationType": "URL Scheme",
+          "actionIdentifier": "url.open",
+          "sensitivity": "Read Only",
+          "requiredPermissions": [],
+          "isVerifiedExecutable": true,
+          "parameterHints": []
+        }
+      ]
+    },
+    {
+      "id": "apple.files",
+      "name": "Apple Files",
+      "bundleIdentifier": "com.apple.DocumentsApp",
+      "urlScheme": "shareddocuments://",
+      "category": "Utilities",
+      "summary": "iOS Files document manager detectable via shareddocuments://.",
+      "iconSymbol": "folder",
+      "supportedIntegrationTypes": ["URL Scheme"],
+      "requiredPermissions": [],
+      "discoverySource": "URL Scheme Probe",
+      "isUserRegistered": false,
+      "keywords": ["files", "icloud drive", "documents", "pdf"],
+      "capabilities": [
+        {
+          "id": "files.open",
+          "title": "Open Apple Files",
+          "summary": "Launch Files via shareddocuments://.",
+          "integrationType": "URL Scheme",
+          "actionIdentifier": "url.open",
+          "sensitivity": "Read Only",
+          "requiredPermissions": [],
+          "isVerifiedExecutable": true,
+          "parameterHints": []
+        }
+      ]
+    },
+    {
+      "id": "apple.maps",
+      "name": "Apple Maps",
+      "bundleIdentifier": "com.apple.Maps",
+      "urlScheme": "maps://",
+      "category": "Travel",
+      "summary": "Native navigation and location lookup via maps:// URL parameters.",
+      "iconSymbol": "map",
+      "supportedIntegrationTypes": ["URL Scheme"],
+      "requiredPermissions": [],
+      "discoverySource": "URL Scheme Probe",
+      "isUserRegistered": false,
+      "keywords": ["maps", "directions", "navigation", "address", "location"],
+      "capabilities": [
+        {
+          "id": "maps.open",
+          "title": "Open Apple Maps",
+          "summary": "Launch Apple Maps via maps://.",
+          "integrationType": "URL Scheme",
+          "actionIdentifier": "url.open",
+          "sensitivity": "Read Only",
+          "requiredPermissions": [],
+          "isVerifiedExecutable": true,
+          "parameterHints": ["url"]
+        }
+      ]
+    },
+    {
+      "id": "apple.music",
+      "name": "Apple Music",
+      "bundleIdentifier": "com.apple.Music",
+      "urlScheme": "music://",
+      "category": "Entertainment",
+      "summary": "Native Apple Music player detectable via music://.",
+      "iconSymbol": "music.quarternote.3",
+      "supportedIntegrationTypes": ["URL Scheme"],
+      "requiredPermissions": [],
+      "discoverySource": "URL Scheme Probe",
+      "isUserRegistered": false,
+      "keywords": ["music", "apple music", "audio", "album"],
+      "capabilities": [
+        {
+          "id": "music.open",
+          "title": "Open Apple Music",
+          "summary": "Launch Apple Music via music://.",
+          "integrationType": "URL Scheme",
+          "actionIdentifier": "url.open",
+          "sensitivity": "Read Only",
+          "requiredPermissions": [],
+          "isVerifiedExecutable": true,
+          "parameterHints": []
+        }
+      ]
+    },
+    {
+      "id": "apple.podcasts",
+      "name": "Apple Podcasts",
+      "bundleIdentifier": "com.apple.podcasts",
+      "urlScheme": "podcasts://",
+      "category": "Entertainment",
+      "summary": "Native Apple Podcasts app detectable via podcasts://.",
+      "iconSymbol": "waveform.circle",
+      "supportedIntegrationTypes": ["URL Scheme"],
+      "requiredPermissions": [],
+      "discoverySource": "URL Scheme Probe",
+      "isUserRegistered": false,
+      "keywords": ["podcasts", "episodes", "audio", "shows"],
+      "capabilities": [
+        {
+          "id": "podcasts.open",
+          "title": "Open Apple Podcasts",
+          "summary": "Launch Apple Podcasts via podcasts://.",
+          "integrationType": "URL Scheme",
+          "actionIdentifier": "url.open",
+          "sensitivity": "Read Only",
+          "requiredPermissions": [],
+          "isVerifiedExecutable": true,
+          "parameterHints": []
+        }
+      ]
+    },
+    {
+      "id": "apple.health",
+      "name": "Apple Health",
+      "bundleIdentifier": "com.apple.Health",
+      "urlScheme": "apple-health://",
+      "category": "Health and Fitness",
+      "summary": "Native Health dashboard detectable via apple-health://.",
+      "iconSymbol": "heart.text.square",
+      "supportedIntegrationTypes": ["URL Scheme"],
+      "requiredPermissions": [],
+      "discoverySource": "URL Scheme Probe",
+      "isUserRegistered": false,
+      "keywords": ["health", "medical", "steps", "fitness", "sleep"],
+      "capabilities": [
+        {
+          "id": "health.open",
+          "title": "Open Apple Health",
+          "summary": "Launch Apple Health via apple-health://.",
+          "integrationType": "URL Scheme",
+          "actionIdentifier": "url.open",
+          "sensitivity": "Read Only",
+          "requiredPermissions": [],
+          "isVerifiedExecutable": true,
+          "parameterHints": []
+        }
+      ]
+    },
+    {
+      "id": "app.telegram",
+      "name": "Telegram",
+      "bundleIdentifier": "ph.telegra.Telegraph",
+      "urlScheme": "tg://",
+      "category": "Communication",
+      "summary": "Messaging and bot channel alerts. Connect via tg:// URL scheme or Telegram Bot REST/MCP integration.",
+      "iconSymbol": "paperplane.fill",
+      "documentationURL": "https://core.telegram.org/bots/api",
+      "supportedIntegrationTypes": ["URL Scheme", "REST API", "MCP Server"],
+      "requiredPermissions": [],
+      "discoverySource": "URL Scheme Probe",
+      "isUserRegistered": false,
+      "keywords": ["telegram", "tg", "chat", "bot", "channel"],
+      "capabilities": [
+        {
+          "id": "telegram.open",
+          "title": "Open Telegram",
+          "summary": "Launch Telegram via tg://.",
+          "integrationType": "URL Scheme",
+          "actionIdentifier": "url.open",
+          "sensitivity": "Read Only",
+          "requiredPermissions": [],
+          "isVerifiedExecutable": true,
+          "parameterHints": []
+        }
+      ]
+    },
+    {
+      "id": "app.discord",
+      "name": "Discord",
+      "bundleIdentifier": "com.hammerandchisel.discord",
+      "urlScheme": "discord://",
+      "category": "Communication",
+      "summary": "Community servers and direct messages. Supports discord:// URL launch, webhooks/REST API, and community MCP bridges.",
+      "iconSymbol": "bubble.left.and.text.bubble.right",
+      "documentationURL": "https://discord.com/developers/docs/intro",
+      "supportedIntegrationTypes": ["URL Scheme", "REST API", "MCP Server"],
+      "requiredPermissions": [],
+      "discoverySource": "URL Scheme Probe",
+      "isUserRegistered": false,
+      "keywords": ["discord", "server", "dm", "voice", "channel"],
+      "capabilities": [
+        {
+          "id": "discord.open",
+          "title": "Open Discord",
+          "summary": "Launch Discord via discord://.",
+          "integrationType": "URL Scheme",
+          "actionIdentifier": "url.open",
+          "sensitivity": "Read Only",
+          "requiredPermissions": [],
+          "isVerifiedExecutable": true,
+          "parameterHints": []
+        }
+      ]
+    },
+    {
+      "id": "app.signal",
+      "name": "Signal",
+      "bundleIdentifier": "org.whispersystems.signal",
+      "urlScheme": "sgnl://",
+      "category": "Communication",
+      "summary": "Encrypted messaging detectable via sgnl:// URL scheme.",
+      "iconSymbol": "lock.bubble",
+      "supportedIntegrationTypes": ["URL Scheme"],
+      "requiredPermissions": [],
+      "discoverySource": "URL Scheme Probe",
+      "isUserRegistered": false,
+      "keywords": ["signal", "encrypted", "message", "chat"],
+      "capabilities": [
+        {
+          "id": "signal.open",
+          "title": "Open Signal",
+          "summary": "Launch Signal via sgnl://.",
+          "integrationType": "URL Scheme",
+          "actionIdentifier": "url.open",
+          "sensitivity": "Read Only",
+          "requiredPermissions": [],
+          "isVerifiedExecutable": true,
+          "parameterHints": []
+        }
+      ]
+    },
+    {
+      "id": "app.teams",
+      "name": "Microsoft Teams",
+      "bundleIdentifier": "com.microsoft.skype.teams",
+      "urlScheme": "msteams://",
+      "category": "Communication",
+      "summary": "Enterprise meetings and chat detectable via msteams://.",
+      "iconSymbol": "person.3",
+      "documentationURL": "https://learn.microsoft.com/en-us/graph/api/resources/teams-api-overview",
+      "supportedIntegrationTypes": ["URL Scheme", "REST API", "MCP Server"],
+      "requiredPermissions": [],
+      "discoverySource": "URL Scheme Probe",
+      "isUserRegistered": false,
+      "keywords": ["teams", "microsoft", "meeting", "work", "call"],
+      "capabilities": [
+        {
+          "id": "teams.open",
+          "title": "Open Microsoft Teams",
+          "summary": "Launch Microsoft Teams via msteams://.",
+          "integrationType": "URL Scheme",
+          "actionIdentifier": "url.open",
+          "sensitivity": "Read Only",
+          "requiredPermissions": [],
+          "isVerifiedExecutable": true,
+          "parameterHints": []
+        }
+      ]
+    },
+    {
+      "id": "app.zoom",
+      "name": "Zoom",
+      "bundleIdentifier": "us.zoom.videomeetings",
+      "urlScheme": "zoomus://",
+      "category": "Communication",
+      "summary": "Video meetings and calendar invites detectable via zoomus://.",
+      "iconSymbol": "video.badge.waveform",
+      "documentationURL": "https://developers.zoom.us/docs/api/",
+      "supportedIntegrationTypes": ["URL Scheme", "REST API", "MCP Server"],
+      "requiredPermissions": [],
+      "discoverySource": "URL Scheme Probe",
+      "isUserRegistered": false,
+      "keywords": ["zoom", "video", "meeting", "webinar", "join"],
+      "capabilities": [
+        {
+          "id": "zoom.open",
+          "title": "Open Zoom",
+          "summary": "Launch Zoom via zoomus://.",
+          "integrationType": "URL Scheme",
+          "actionIdentifier": "url.open",
+          "sensitivity": "Read Only",
+          "requiredPermissions": [],
+          "isVerifiedExecutable": true,
+          "parameterHints": []
+        }
+      ]
+    },
+    {
+      "id": "app.gmail",
+      "name": "Gmail",
+      "bundleIdentifier": "com.google.Gmail",
+      "urlScheme": "googlegmail://",
+      "category": "Communication",
+      "summary": "Google email client detectable via googlegmail://. Connect a Gmail MCP server or REST API for inbox triage.",
+      "iconSymbol": "envelope.open",
+      "documentationURL": "https://developers.google.com/gmail/api",
+      "supportedIntegrationTypes": ["URL Scheme", "MCP Server", "REST API"],
+      "requiredPermissions": [],
+      "discoverySource": "URL Scheme Probe",
+      "isUserRegistered": false,
+      "keywords": ["gmail", "email", "google", "inbox", "mail"],
+      "capabilities": [
+        {
+          "id": "gmail.open",
+          "title": "Open Gmail",
+          "summary": "Launch Gmail via googlegmail://.",
+          "integrationType": "URL Scheme",
+          "actionIdentifier": "url.open",
+          "sensitivity": "Read Only",
+          "requiredPermissions": [],
+          "isVerifiedExecutable": true,
+          "parameterHints": []
+        }
+      ]
+    },
+    {
+      "id": "app.outlook",
+      "name": "Microsoft Outlook",
+      "bundleIdentifier": "com.microsoft.Office.Outlook",
+      "urlScheme": "ms-outlook://",
+      "category": "Communication",
+      "summary": "Email and calendar client detectable via ms-outlook://.",
+      "iconSymbol": "tray.and.arrow.down",
+      "documentationURL": "https://learn.microsoft.com/en-us/graph/api/resources/mail-api-overview",
+      "supportedIntegrationTypes": ["URL Scheme", "REST API", "MCP Server"],
+      "requiredPermissions": [],
+      "discoverySource": "URL Scheme Probe",
+      "isUserRegistered": false,
+      "keywords": ["outlook", "email", "microsoft", "calendar", "work"],
+      "capabilities": [
+        {
+          "id": "outlook.open",
+          "title": "Open Outlook",
+          "summary": "Launch Outlook via ms-outlook://.",
+          "integrationType": "URL Scheme",
+          "actionIdentifier": "url.open",
+          "sensitivity": "Read Only",
+          "requiredPermissions": [],
+          "isVerifiedExecutable": true,
+          "parameterHints": []
+        }
+      ]
+    },
+    {
+      "id": "app.wise",
+      "name": "Wise",
+      "bundleIdentifier": "com.transferwise.Transferwise",
+      "urlScheme": "wise://",
+      "category": "Finance",
+      "summary": "International transfers and multi-currency card alerts. Connect Wise REST API or MCP bridge for balance checks.",
+      "iconSymbol": "arrow.left.arrow.right.circle",
+      "documentationURL": "https://docs.wise.com/api-docs",
+      "supportedIntegrationTypes": ["URL Scheme", "REST API", "MCP Server"],
+      "requiredPermissions": [],
+      "discoverySource": "URL Scheme Probe",
+      "isUserRegistered": false,
+      "keywords": ["wise", "transfer", "fx", "currency", "payment"],
+      "capabilities": [
+        {
+          "id": "wise.open",
+          "title": "Open Wise",
+          "summary": "Launch Wise via wise://.",
+          "integrationType": "URL Scheme",
+          "actionIdentifier": "url.open",
+          "sensitivity": "Read Only",
+          "requiredPermissions": [],
+          "isVerifiedExecutable": true,
+          "parameterHints": []
+        }
+      ]
+    },
+    {
+      "id": "app.coinbase",
+      "name": "Coinbase",
+      "bundleIdentifier": "com.vilcsak.bitcoin2",
+      "urlScheme": "coinbase://",
+      "category": "Finance",
+      "summary": "Portfolio and transaction alerts detectable via coinbase://.",
+      "iconSymbol": "bitcoinsign.circle",
+      "documentationURL": "https://docs.cdp.coinbase.com/",
+      "supportedIntegrationTypes": ["URL Scheme", "REST API"],
+      "requiredPermissions": [],
+      "discoverySource": "URL Scheme Probe",
+      "isUserRegistered": false,
+      "keywords": ["coinbase", "crypto", "wallet", "transaction"],
+      "capabilities": [
+        {
+          "id": "coinbase.open",
+          "title": "Open Coinbase",
+          "summary": "Launch Coinbase via coinbase://.",
+          "integrationType": "URL Scheme",
+          "actionIdentifier": "url.open",
+          "sensitivity": "Read Only",
+          "requiredPermissions": [],
+          "isVerifiedExecutable": true,
+          "parameterHints": []
+        }
+      ]
+    },
+    {
+      "id": "app.uber",
+      "name": "Uber",
+      "bundleIdentifier": "com.ubercab.UberClient",
+      "urlScheme": "uber://",
+      "category": "Travel",
+      "summary": "Ride pickup and trip status alerts detectable via uber://.",
+      "iconSymbol": "car",
+      "supportedIntegrationTypes": ["URL Scheme", "REST API"],
+      "requiredPermissions": [],
+      "discoverySource": "URL Scheme Probe",
+      "isUserRegistered": false,
+      "keywords": ["uber", "ride", "driver", "pickup", "trip"],
+      "capabilities": [
+        {
+          "id": "uber.open",
+          "title": "Open Uber",
+          "summary": "Launch Uber via uber://.",
+          "integrationType": "URL Scheme",
+          "actionIdentifier": "url.open",
+          "sensitivity": "Read Only",
+          "requiredPermissions": [],
+          "isVerifiedExecutable": true,
+          "parameterHints": []
+        }
+      ]
+    },
+    {
+      "id": "app.googlemaps",
+      "name": "Google Maps",
+      "bundleIdentifier": "com.google.Maps",
+      "urlScheme": "comgooglemaps://",
+      "category": "Travel",
+      "summary": "Navigation and ETA deep-links detectable via comgooglemaps://.",
+      "iconSymbol": "location.circle",
+      "supportedIntegrationTypes": ["URL Scheme"],
+      "requiredPermissions": [],
+      "discoverySource": "URL Scheme Probe",
+      "isUserRegistered": false,
+      "keywords": ["google maps", "directions", "transit", "eta"],
+      "capabilities": [
+        {
+          "id": "googlemaps.open",
+          "title": "Open Google Maps",
+          "summary": "Launch Google Maps via comgooglemaps://.",
+          "integrationType": "URL Scheme",
+          "actionIdentifier": "url.open",
+          "sensitivity": "Read Only",
+          "requiredPermissions": [],
+          "isVerifiedExecutable": true,
+          "parameterHints": ["url"]
+        }
+      ]
+    },
+    {
+      "id": "app.doordash",
+      "name": "DoorDash",
+      "bundleIdentifier": "com.doordash.Consumer",
+      "urlScheme": "doordash://",
+      "category": "Food and Delivery",
+      "summary": "Food and local delivery alerts detectable via doordash://.",
+      "iconSymbol": "bag.circle",
+      "supportedIntegrationTypes": ["URL Scheme", "MCP Server"],
+      "requiredPermissions": [],
+      "discoverySource": "URL Scheme Probe",
+      "isUserRegistered": false,
+      "keywords": ["doordash", "dasher", "food", "delivery", "order"],
+      "capabilities": [
+        {
+          "id": "doordash.open",
+          "title": "Open DoorDash",
+          "summary": "Launch DoorDash via doordash://.",
+          "integrationType": "URL Scheme",
+          "actionIdentifier": "url.open",
+          "sensitivity": "Read Only",
+          "requiredPermissions": [],
+          "isVerifiedExecutable": true,
+          "parameterHints": []
+        }
+      ]
+    },
+    {
+      "id": "app.obsidian",
+      "name": "Obsidian",
+      "bundleIdentifier": "md.obsidian",
+      "urlScheme": "obsidian://",
+      "category": "Productivity",
+      "summary": "Markdown knowledge vault supporting obsidian:// URI commands, MCP vault servers, and Shortcuts.",
+      "iconSymbol": "book.closed",
+      "documentationURL": "https://help.obsidian.md/Extending+Obsidian/Obsidian+URI",
+      "supportedIntegrationTypes": ["URL Scheme", "MCP Server", "Shortcuts"],
+      "requiredPermissions": [],
+      "discoverySource": "URL Scheme Probe",
+      "isUserRegistered": false,
+      "keywords": ["obsidian", "markdown", "vault", "notes", "knowledge"],
+      "capabilities": [
+        {
+          "id": "obsidian.open",
+          "title": "Open Obsidian",
+          "summary": "Launch Obsidian via obsidian://.",
+          "integrationType": "URL Scheme",
+          "actionIdentifier": "url.open",
+          "sensitivity": "Read Only",
+          "requiredPermissions": [],
+          "isVerifiedExecutable": true,
+          "parameterHints": ["url"]
+        }
+      ]
+    },
+    {
+      "id": "app.todoist",
+      "name": "Todoist",
+      "bundleIdentifier": "com.todoist.ios",
+      "urlScheme": "todoist://",
+      "category": "Productivity",
+      "summary": "Task management supporting todoist:// schemes, official REST API, and MCP servers.",
+      "iconSymbol": "checkmark.circle",
+      "documentationURL": "https://developer.todoist.com/rest/v2/",
+      "supportedIntegrationTypes": ["URL Scheme", "REST API", "MCP Server"],
+      "requiredPermissions": [],
+      "discoverySource": "URL Scheme Probe",
+      "isUserRegistered": false,
+      "keywords": ["todoist", "task", "todo", "inbox", "project"],
+      "capabilities": [
+        {
+          "id": "todoist.open",
+          "title": "Open Todoist",
+          "summary": "Launch Todoist via todoist://.",
+          "integrationType": "URL Scheme",
+          "actionIdentifier": "url.open",
+          "sensitivity": "Read Only",
+          "requiredPermissions": [],
+          "isVerifiedExecutable": true,
+          "parameterHints": []
+        }
+      ]
+    },
+    {
+      "id": "app.github",
+      "name": "GitHub",
+      "bundleIdentifier": "com.github.Stormcrow",
+      "urlScheme": "github://",
+      "category": "Productivity",
+      "summary": "PR reviews, CI build alerts, and issues. Connect GitHub's official MCP server or REST API alongside github://.",
+      "iconSymbol": "chevron.left.forwardslash.chevron.right",
+      "documentationURL": "https://docs.github.com/en/rest",
+      "supportedIntegrationTypes": ["MCP Server", "REST API", "URL Scheme"],
+      "requiredPermissions": [],
+      "discoverySource": "URL Scheme Probe",
+      "isUserRegistered": false,
+      "keywords": ["github", "pr", "issue", "commit", "actions", "ci"],
+      "capabilities": [
+        {
+          "id": "github.open",
+          "title": "Open GitHub",
+          "summary": "Launch GitHub via github://.",
+          "integrationType": "URL Scheme",
+          "actionIdentifier": "url.open",
+          "sensitivity": "Read Only",
+          "requiredPermissions": [],
+          "isVerifiedExecutable": true,
+          "parameterHints": []
+        }
+      ]
+    },
+    {
+      "id": "app.figma",
+      "name": "Figma",
+      "bundleIdentifier": "com.figma.mirror",
+      "urlScheme": "figma://",
+      "category": "Productivity",
+      "summary": "Design comment and review alerts. Connect Figma MCP/REST API alongside figma://.",
+      "iconSymbol": "paintbrush",
+      "documentationURL": "https://www.figma.com/developers/api",
+      "supportedIntegrationTypes": ["MCP Server", "REST API", "URL Scheme"],
+      "requiredPermissions": [],
+      "discoverySource": "URL Scheme Probe",
+      "isUserRegistered": false,
+      "keywords": ["figma", "design", "comment", "prototype"],
+      "capabilities": [
+        {
+          "id": "figma.open",
+          "title": "Open Figma",
+          "summary": "Launch Figma via figma://.",
+          "integrationType": "URL Scheme",
+          "actionIdentifier": "url.open",
+          "sensitivity": "Read Only",
+          "requiredPermissions": [],
+          "isVerifiedExecutable": true,
+          "parameterHints": []
+        }
+      ]
+    },
+    {
+      "id": "app.trello",
+      "name": "Trello",
+      "bundleIdentifier": "com.fogcreek.trello",
+      "urlScheme": "trello://",
+      "category": "Productivity",
+      "summary": "Kanban boards and card due-date alerts via trello:// and Trello REST API.",
+      "iconSymbol": "rectangle.split.3x1",
+      "documentationURL": "https://developer.atlassian.com/cloud/trello/rest/",
+      "supportedIntegrationTypes": ["REST API", "URL Scheme"],
+      "requiredPermissions": [],
+      "discoverySource": "URL Scheme Probe",
+      "isUserRegistered": false,
+      "keywords": ["trello", "board", "card", "kanban"],
+      "capabilities": [
+        {
+          "id": "trello.open",
+          "title": "Open Trello",
+          "summary": "Launch Trello via trello://.",
+          "integrationType": "URL Scheme",
+          "actionIdentifier": "url.open",
+          "sensitivity": "Read Only",
+          "requiredPermissions": [],
+          "isVerifiedExecutable": true,
+          "parameterHints": []
+        }
+      ]
+    },
+    {
+      "id": "app.asana",
+      "name": "Asana",
+      "bundleIdentifier": "com.asana.Asana",
+      "urlScheme": "asana://",
+      "category": "Productivity",
+      "summary": "Project tasks and milestone alerts via asana:// and Asana REST/MCP integrations.",
+      "iconSymbol": "list.bullet.rectangle",
+      "documentationURL": "https://developers.asana.com/docs",
+      "supportedIntegrationTypes": ["MCP Server", "REST API", "URL Scheme"],
+      "requiredPermissions": [],
+      "discoverySource": "URL Scheme Probe",
+      "isUserRegistered": false,
+      "keywords": ["asana", "task", "project", "deadline"],
+      "capabilities": [
+        {
+          "id": "asana.open",
+          "title": "Open Asana",
+          "summary": "Launch Asana via asana://.",
+          "integrationType": "URL Scheme",
+          "actionIdentifier": "url.open",
+          "sensitivity": "Read Only",
+          "requiredPermissions": [],
+          "isVerifiedExecutable": true,
+          "parameterHints": []
+        }
+      ]
+    },
+    {
+      "id": "app.onepassword",
+      "name": "1Password",
+      "bundleIdentifier": "com.1password.1password",
+      "urlScheme": "onepassword://",
+      "category": "Utilities",
+      "summary": "Security and vault alerts detectable via onepassword://.",
+      "iconSymbol": "key.fill",
+      "supportedIntegrationTypes": ["URL Scheme"],
+      "requiredPermissions": [],
+      "discoverySource": "URL Scheme Probe",
+      "isUserRegistered": false,
+      "keywords": ["1password", "password", "security", "passkey", "2fa"],
+      "capabilities": [
+        {
+          "id": "onepassword.open",
+          "title": "Open 1Password",
+          "summary": "Launch 1Password via onepassword://.",
+          "integrationType": "URL Scheme",
+          "actionIdentifier": "url.open",
+          "sensitivity": "Read Only",
+          "requiredPermissions": [],
+          "isVerifiedExecutable": true,
+          "parameterHints": []
+        }
+      ]
+    },
+    {
+      "id": "app.youtube",
+      "name": "YouTube",
+      "bundleIdentifier": "com.google.ios.youtube",
+      "urlScheme": "youtube://",
+      "category": "Entertainment",
+      "summary": "Channel uploads and live alerts detectable via youtube://.",
+      "iconSymbol": "play.rectangle.fill",
+      "supportedIntegrationTypes": ["URL Scheme", "REST API"],
+      "requiredPermissions": [],
+      "discoverySource": "URL Scheme Probe",
+      "isUserRegistered": false,
+      "keywords": ["youtube", "video", "channel", "livestream"],
+      "capabilities": [
+        {
+          "id": "youtube.open",
+          "title": "Open YouTube",
+          "summary": "Launch YouTube via youtube://.",
+          "integrationType": "URL Scheme",
+          "actionIdentifier": "url.open",
+          "sensitivity": "Read Only",
+          "requiredPermissions": [],
+          "isVerifiedExecutable": true,
+          "parameterHints": []
+        }
+      ]
+    },
+    {
+      "id": "app.reddit",
+      "name": "Reddit",
+      "bundleIdentifier": "com.reddit.Reddit",
+      "urlScheme": "reddit://",
+      "category": "Social Media",
+      "summary": "Reply and subreddit notifications detectable via reddit://.",
+      "iconSymbol": "text.bubble",
+      "supportedIntegrationTypes": ["URL Scheme", "REST API"],
+      "requiredPermissions": [],
+      "discoverySource": "URL Scheme Probe",
+      "isUserRegistered": false,
+      "keywords": ["reddit", "thread", "comment", "subreddit"],
+      "capabilities": [
+        {
+          "id": "reddit.open",
+          "title": "Open Reddit",
+          "summary": "Launch Reddit via reddit://.",
+          "integrationType": "URL Scheme",
+          "actionIdentifier": "url.open",
+          "sensitivity": "Read Only",
+          "requiredPermissions": [],
+          "isVerifiedExecutable": true,
+          "parameterHints": []
+        }
+      ]
+    },
+    {
+      "id": "app.linkedin",
+      "name": "LinkedIn",
+      "bundleIdentifier": "com.linkedin.LinkedIn",
+      "urlScheme": "linkedin://",
+      "category": "Social Media",
+      "summary": "Professional messages and connection alerts detectable via linkedin://.",
+      "iconSymbol": "briefcase",
+      "supportedIntegrationTypes": ["URL Scheme"],
+      "requiredPermissions": [],
+      "discoverySource": "URL Scheme Probe",
+      "isUserRegistered": false,
+      "keywords": ["linkedin", "message", "job", "recruiter", "network"],
+      "capabilities": [
+        {
+          "id": "linkedin.open",
+          "title": "Open LinkedIn",
+          "summary": "Launch LinkedIn via linkedin://.",
+          "integrationType": "URL Scheme",
+          "actionIdentifier": "url.open",
+          "sensitivity": "Read Only",
+          "requiredPermissions": [],
+          "isVerifiedExecutable": true,
+          "parameterHints": []
+        }
+      ]
+    },
+    {
+      "id": "app.twitter",
+      "name": "X (Twitter)",
+      "bundleIdentifier": "com.atebits.Tweetie2",
+      "urlScheme": "twitter://",
+      "category": "Social Media",
+      "summary": "Mentions and direct message alerts detectable via twitter://.",
+      "iconSymbol": "at",
+      "supportedIntegrationTypes": ["URL Scheme", "REST API"],
+      "requiredPermissions": [],
+      "discoverySource": "URL Scheme Probe",
+      "isUserRegistered": false,
+      "keywords": ["twitter", "x", "mention", "dm", "post"],
+      "capabilities": [
+        {
+          "id": "twitter.open",
+          "title": "Open X",
+          "summary": "Launch X via twitter://.",
+          "integrationType": "URL Scheme",
+          "actionIdentifier": "url.open",
+          "sensitivity": "Read Only",
+          "requiredPermissions": [],
+          "isVerifiedExecutable": true,
+          "parameterHints": []
+        }
+      ]
+    },
+    {
       "id": "notifierai.demo_mcp_hub",
       "name": "NotifierAI Demo Hub",
       "bundleIdentifier": "com.notifierai.app.demohub",

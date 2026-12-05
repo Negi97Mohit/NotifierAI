@@ -15,7 +15,8 @@ public final class LocalStore {
             StoredMCPServer.self,
             StoredNotification.self,
             StoredActivityEntry.self,
-            StoredIntegration.self
+            StoredIntegration.self,
+            StoredWorkflow.self
         ])
         let configuration = ModelConfiguration(schema: schema, isStoredInMemoryOnly: inMemory)
         do {
@@ -215,6 +216,44 @@ public final class LocalStore {
         }
     }
 
+    // MARK: - Workflows
+
+    public func loadWorkflows() -> [WorkflowPlan] {
+        let descriptor = FetchDescriptor<StoredWorkflow>(sortBy: [SortDescriptor(\.updatedAt, order: .reverse)])
+        guard let records = try? context.fetch(descriptor) else { return [] }
+        return records.compactMap { try? decoder.decode(WorkflowPlan.self, from: $0.payloadData) }
+    }
+
+    public func saveWorkflow(_ workflow: WorkflowPlan) {
+        guard let data = try? encoder.encode(workflow) else { return }
+        let workflowID = workflow.id
+        let descriptor = FetchDescriptor<StoredWorkflow>(
+            predicate: #Predicate { $0.workflowID == workflowID }
+        )
+        if let existing = try? context.fetch(descriptor).first {
+            existing.title = workflow.title
+            existing.updatedAt = Date()
+            existing.payloadData = data
+        } else {
+            context.insert(StoredWorkflow(
+                workflowID: workflow.id,
+                title: workflow.title,
+                payloadData: data
+            ))
+        }
+        try? context.save()
+    }
+
+    public func deleteWorkflow(id: UUID) {
+        let descriptor = FetchDescriptor<StoredWorkflow>(
+            predicate: #Predicate { $0.workflowID == id }
+        )
+        if let existing = try? context.fetch(descriptor).first {
+            context.delete(existing)
+            try? context.save()
+        }
+    }
+
     public func clearAllUserData() {
         clearNotifications()
         clearActivityEntries()
@@ -226,6 +265,9 @@ public final class LocalStore {
         }
         if let servers = try? context.fetch(FetchDescriptor<StoredMCPServer>()) {
             servers.forEach { context.delete($0) }
+        }
+        if let workflows = try? context.fetch(FetchDescriptor<StoredWorkflow>()) {
+            workflows.forEach { context.delete($0) }
         }
         try? context.save()
     }

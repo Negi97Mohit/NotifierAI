@@ -96,6 +96,7 @@ public struct ClaudeConfigurationView: View {
         }
         .navigationTitle("Claude Configuration")
         .navigationBarTitleDisplayMode(.inline)
+        .safeAreaPadding(.bottom, FloatingTabBar.reservedBottomPadding)
     }
 
     @MainActor

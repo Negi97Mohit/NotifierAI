@@ -6,8 +6,9 @@ public struct HomeView: View {
 
     @State private var showingSimulator = false
     @State private var showingNativeWorkspace = false
-    @State private var pendingActionRequest: ActionRequest?
-    @State private var showingConfirmation = false
+    @State private var showingCreateWorkflow = false
+    @State private var selectedActionSheetRequest: ActionRequest?
+    @State private var selectedWorkflowPlan: WorkflowPlan?
     @State private var latestExecutionResult: ActionExecutionResult?
 
     public init(container: AppContainer, selectedTab: Binding<PrimaryTab>) {
@@ -37,12 +38,14 @@ public struct HomeView: View {
         NavigationStack {
             List {
                 summaryMetricsSection
+                workflowsSection
                 integrationHealthSection
                 notificationIntelligenceSection
                 availableActionsSection
                 recentActivitySection
             }
             .listStyle(.insetGrouped)
+            .safeAreaPadding(.bottom, FloatingTabBar.reservedBottomPadding)
             .navigationTitle("NotifierAI")
             .toolbar {
                 ToolbarItem(placement: .primaryAction) {
@@ -72,23 +75,17 @@ public struct HomeView: View {
             .sheet(isPresented: $showingNativeWorkspace) {
                 NativeWorkspaceView(container: container)
             }
-            .sheet(item: $latestExecutionResult) { result in
-                ActionResultDetailSheet(result: result, shortcutsService: container.shortcutsService)
+            .sheet(isPresented: $showingCreateWorkflow) {
+                CreateWorkflowSheet(container: container)
             }
-            .confirmationDialog(
-                "Confirm Action Execution",
-                isPresented: $showingConfirmation,
-                titleVisibility: .visible,
-                presenting: pendingActionRequest
-            ) { request in
-                Button("Run \(request.capability.title)") {
-                    Task {
-                        latestExecutionResult = await container.actionEngine.execute(request)
-                    }
-                }
-                Button("Cancel", role: .cancel) {}
-            } message: { request in
-                Text("Execute '\(request.capability.title)' via \(request.capability.integrationType.rawValue) on \(request.appName)?")
+            .sheet(item: $selectedActionSheetRequest) { req in
+                ActionParameterSheet(container: container, request: req)
+            }
+            .sheet(item: $selectedWorkflowPlan) { plan in
+                WorkflowRunnerSheet(container: container, plan: plan)
+            }
+            .sheet(item: $latestExecutionResult) { result in
+                ActionResultDetailSheet(result: result, container: container)
             }
         }
     }
@@ -97,7 +94,10 @@ public struct HomeView: View {
 
     private var summaryMetricsSection: some View {
         Section {
-            LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: 10) {
+            LazyVGrid(
+                columns: [GridItem(.adaptive(minimum: 145, maximum: 220), spacing: 10)],
+                spacing: 10
+            ) {
                 MetricTile(
                     title: "Detected Apps",
                     value: "\(detectedAppsCount)",
@@ -125,6 +125,46 @@ public struct HomeView: View {
             }
             .listRowInsets(EdgeInsets(top: 6, leading: 0, bottom: 6, trailing: 0))
             .listRowBackground(Color.clear)
+        }
+    }
+
+    private var workflowsSection: some View {
+        Section {
+            ForEach(container.workflowEngine.savedWorkflows.prefix(4)) { plan in
+                Button {
+                    container.workflowEngine.prepareSession(plan: plan)
+                    selectedWorkflowPlan = plan
+                } label: {
+                    HStack(spacing: 12) {
+                        AppSymbolBadge(systemImage: plan.iconSymbol, tint: .accentColor, size: 36)
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text(plan.title)
+                                .font(.subheadline.weight(.semibold))
+                                .foregroundStyle(.primary)
+                            Text("\(plan.steps.count) steps • \(plan.summary)")
+                                .font(.caption)
+                                .foregroundStyle(.secondary)
+                                .lineLimit(2)
+                        }
+                        Spacer()
+                        Image(systemName: "play.circle.fill")
+                            .font(.title3)
+                            .foregroundStyle(Color.accentColor)
+                    }
+                    .padding(.vertical, 2)
+                }
+            }
+        } header: {
+            HStack {
+                Text("Multi-Step Workflows")
+                Spacer()
+                Button {
+                    showingCreateWorkflow = true
+                } label: {
+                    Label("New", systemImage: "plus")
+                        .font(.caption.weight(.semibold))
+                }
+            }
         }
     }
 
@@ -208,6 +248,12 @@ public struct HomeView: View {
                                 sourceDescription: "Notification Suggestion"
                             )
                             triggerAction(req)
+                        },
+                        onRunWorkflow: {
+                            if let plan = container.workflowEngine.contextualWorkflows(for: item).first {
+                                container.workflowEngine.prepareSession(plan: plan)
+                                selectedWorkflowPlan = plan
+                            }
                         }
                     )
                 }
@@ -222,7 +268,7 @@ public struct HomeView: View {
                 .font(.caption.weight(.semibold))
             }
         } footer: {
-            Text("iOS prevents third-party apps from reading notifications sent by other apps. Use the simulator or paste text to exercise the local NaturalLanguage pipeline.")
+            Text("iOS prevents third-party apps from reading notifications sent by other apps. Use the simulator or paste text to exercise the local NaturalLanguage pipeline and multi-step workflows.")
         }
     }
 
@@ -307,9 +353,8 @@ public struct HomeView: View {
     }
 
     private func triggerAction(_ request: ActionRequest) {
-        if container.actionEngine.requiresConfirmation(for: request) {
-            pendingActionRequest = request
-            showingConfirmation = true
+        if !request.capability.parameterHints.isEmpty || container.actionEngine.requiresConfirmation(for: request) {
+            selectedActionSheetRequest = request
         } else {
             Task {
                 latestExecutionResult = await container.actionEngine.execute(request)
@@ -321,6 +366,7 @@ public struct HomeView: View {
 private struct NotificationIntelligenceRow: View {
     let notification: IngestedNotification
     let onSelectSuggestion: (ActionSuggestion) -> Void
+    let onRunWorkflow: () -> Void
 
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
@@ -359,20 +405,27 @@ private struct NotificationIntelligenceRow: View {
                     }
                 }
 
-                if !analysis.suggestions.isEmpty {
-                    ScrollView(.horizontal, showsIndicators: false) {
-                        HStack(spacing: 8) {
-                            ForEach(analysis.suggestions.prefix(3)) { suggestion in
-                                Button {
-                                    onSelectSuggestion(suggestion)
-                                } label: {
-                                    Label(suggestion.title, systemImage: suggestion.capability.integrationType.systemImage)
-                                        .font(.caption.weight(.medium))
-                                }
-                                .buttonStyle(.bordered)
-                                .controlSize(.small)
-                                .tint(suggestion.isAvailableNow ? .accentColor : .secondary)
+                ScrollView(.horizontal, showsIndicators: false) {
+                    HStack(spacing: 8) {
+                        Button {
+                            onRunWorkflow()
+                        } label: {
+                            Label("Run Workflow", systemImage: "arrow.triangle.branch")
+                                .font(.caption.weight(.semibold))
+                        }
+                        .buttonStyle(.borderedProminent)
+                        .controlSize(.small)
+
+                        ForEach(analysis.suggestions.prefix(3)) { suggestion in
+                            Button {
+                                onSelectSuggestion(suggestion)
+                            } label: {
+                                Label(suggestion.title, systemImage: suggestion.capability.integrationType.systemImage)
+                                    .font(.caption.weight(.medium))
                             }
+                            .buttonStyle(.bordered)
+                            .controlSize(.small)
+                            .tint(suggestion.isAvailableNow ? .accentColor : .secondary)
                         }
                     }
                 }
@@ -384,51 +437,45 @@ private struct NotificationIntelligenceRow: View {
 
 public struct ActionResultDetailSheet: View {
     let result: ActionExecutionResult
-    let shortcutsService: ShortcutsService
+    let container: AppContainer
     @Environment(\.dismiss) private var dismiss
+    @State private var chainedRequest: ActionRequest?
+
+    public init(result: ActionExecutionResult, container: AppContainer) {
+        self.result = result
+        self.container = container
+    }
 
     public var body: some View {
         NavigationStack {
             List {
-                Section("Execution Status") {
-                    HStack {
-                        Label(result.title, systemImage: result.status.systemImage)
-                            .foregroundStyle(result.status.tintColor)
-                            .font(.headline)
-                        Spacer()
-                        StatusPill(title: result.status.rawValue, color: result.status.tintColor)
-                    }
-                    Text(result.detail)
-                        .font(.subheadline)
-                        .foregroundStyle(.secondary)
-                }
-
-                if let payload = result.outputPayload, !payload.isEmpty {
-                    Section("Verified Output") {
-                        Text(payload)
-                            .font(.system(.footnote, design: .monospaced))
-                            .textSelection(.enabled)
-                    }
-                }
-
-                if let fallbackURL = result.fallbackURL, result.status != .succeeded {
-                    Section("Fallback") {
-                        Button {
-                            Task {
-                                _ = await shortcutsService.openURL(fallbackURL)
-                            }
-                        } label: {
-                            Label("Open Original Application", systemImage: "arrow.up.forward.app")
+                Section {
+                    StructuredResponseView(
+                        result: result,
+                        container: container,
+                        onTriggerFollowUp: { followUp in
+                            chainedRequest = ActionRequest(
+                                appID: followUp.appID,
+                                appName: followUp.appName,
+                                capability: followUp.capability,
+                                parameters: followUp.parameters,
+                                sourceDescription: "Follow-Up Action"
+                            )
                         }
-                    }
+                    )
+                    .padding(.vertical, 4)
                 }
             }
+            .listStyle(.insetGrouped)
             .navigationTitle("Action Outcome")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
                     Button("Done") { dismiss() }
                 }
+            }
+            .sheet(item: $chainedRequest) { req in
+                ActionParameterSheet(container: container, request: req)
             }
         }
     }

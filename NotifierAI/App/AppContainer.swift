@@ -18,7 +18,10 @@ public final class AppContainer {
     public let shortcutsService: ShortcutsService
     public let notificationManager: NotificationManager
     public let intelligenceEngine: NotificationIntelligenceEngine
+    public let restService: RESTAPIService
+    public let appStoreLookup: AppStoreLookupService
     public let actionEngine: ActionEngine
+    public let workflowEngine: WorkflowEngine
     public let claudeConfig: ClaudeConfigService
 
     public init(inMemory: Bool = false) {
@@ -31,12 +34,15 @@ public final class AppContainer {
             discoveryService: discoveryService,
             mcpClient: mcpClient,
             permissionManager: permissionManager,
-            store: store
+            store: store,
+            keychain: keychain
         )
         let calendarService = CalendarService(permissionManager: permissionManager)
         let remindersService = RemindersService(permissionManager: permissionManager)
         let contactsService = ContactsService(permissionManager: permissionManager)
         let shortcutsService = ShortcutsService()
+        let restService = RESTAPIService(keychain: keychain)
+        let appStoreLookup = AppStoreLookupService()
         let notificationManager = NotificationManager(permissionManager: permissionManager)
         let intelligenceEngine = NotificationIntelligenceEngine(
             store: store,
@@ -53,7 +59,14 @@ public final class AppContainer {
             remindersService: remindersService,
             contactsService: contactsService,
             shortcutsService: shortcutsService,
+            restService: restService,
             store: store
+        )
+        let workflowEngine = WorkflowEngine(
+            store: store,
+            actionEngine: actionEngine,
+            integrationRegistry: integrationRegistry,
+            discoveryService: discoveryService
         )
         let claudeConfig = ClaudeConfigService(keychain: keychain)
 
@@ -67,9 +80,12 @@ public final class AppContainer {
         self.remindersService = remindersService
         self.contactsService = contactsService
         self.shortcutsService = shortcutsService
+        self.restService = restService
+        self.appStoreLookup = appStoreLookup
         self.notificationManager = notificationManager
         self.intelligenceEngine = intelligenceEngine
         self.actionEngine = actionEngine
+        self.workflowEngine = workflowEngine
         self.claudeConfig = claudeConfig
 
         notificationManager.onNotificationAction = { [weak intelligenceEngine, weak remindersService] title, body, actionID in

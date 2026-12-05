@@ -90,3 +90,19 @@ public final class StoredIntegration {
         self.payloadData = payloadData
     }
 }
+
+/// Persisted user-created or saved multi-step workflow plan.
+@Model
+public final class StoredWorkflow {
+    @Attribute(.unique) public var workflowID: UUID
+    public var title: String
+    public var updatedAt: Date
+    public var payloadData: Data
+
+    public init(workflowID: UUID, title: String, updatedAt: Date = Date(), payloadData: Data) {
+        self.workflowID = workflowID
+        self.title = title
+        self.updatedAt = updatedAt
+        self.payloadData = payloadData
+    }
+}

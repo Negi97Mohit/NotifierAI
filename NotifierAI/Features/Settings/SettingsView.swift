@@ -80,6 +80,7 @@ public struct SettingsView: View {
                 }
             }
             .listStyle(.insetGrouped)
+            .safeAreaPadding(.bottom, FloatingTabBar.reservedBottomPadding)
             .navigationTitle("Settings")
             .alert("Reset Local Data?", isPresented: $showingResetAlert) {
                 Button("Reset", role: .destructive) {

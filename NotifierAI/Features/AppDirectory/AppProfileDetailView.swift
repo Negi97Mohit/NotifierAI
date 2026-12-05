@@ -10,22 +10,31 @@ public struct AppProfileDetailView: View {
     @State private var newEndpointOrScheme = ""
     @State private var newShortcutName = ""
     @State private var newCapabilityTitle = ""
+    @State private var newRESTMethod: HTTPMethodKind = .get
+    @State private var newAuthRequirement: AuthRequirement = .none
+    @State private var newAuthHeaderName = "Authorization"
+    @State private var newAuthSecret = ""
+    @State private var newRESTBodyTemplate = ""
 
-    @State private var pendingAction: ActionRequest?
-    @State private var showingConfirm = false
+    @State private var selectedActionSheetRequest: ActionRequest?
     @State private var executionOutcome: ActionExecutionResult?
+    @State private var schemeProbeMessage: String?
 
     public init(container: AppContainer, app: AppProfile) {
         self.container = container
         self.app = app
     }
 
+    private var liveApp: AppProfile {
+        container.discoveryService.app(withID: app.id) ?? app
+    }
+
     private var integrations: [RegisteredIntegration] {
-        container.integrationRegistry.integrations(forAppID: app.id)
+        container.integrationRegistry.integrations(forAppID: liveApp.id)
     }
 
     private var allCapabilities: [AppCapability] {
-        var combined = app.capabilities
+        var combined = liveApp.capabilities
         for integration in integrations {
             for cap in integration.capabilities where !combined.contains(where: { $0.id == cap.id }) {
                 combined.append(cap)
@@ -41,17 +50,18 @@ public struct AppProfileDetailView: View {
             integrationsSection
             capabilitiesSection
 
-            if app.isUserRegistered {
+            if liveApp.isUserRegistered {
                 Section {
                     Button("Delete Custom Application", role: .destructive) {
-                        container.discoveryService.deleteCustomApp(id: app.id)
+                        container.discoveryService.deleteCustomApp(id: liveApp.id)
                         container.integrationRegistry.rebuildRegistry()
                     }
                 }
             }
         }
         .listStyle(.insetGrouped)
-        .navigationTitle(app.name)
+        .safeAreaPadding(.bottom, FloatingTabBar.reservedBottomPadding)
+        .navigationTitle(liveApp.name)
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItem(placement: .primaryAction) {
@@ -65,40 +75,28 @@ public struct AppProfileDetailView: View {
         .sheet(isPresented: $showingAddIntegration) {
             addIntegrationSheet
         }
-        .sheet(item: $executionOutcome) { result in
-            ActionResultDetailSheet(result: result, shortcutsService: container.shortcutsService)
+        .sheet(item: $selectedActionSheetRequest) { req in
+            ActionParameterSheet(container: container, request: req)
         }
-        .confirmationDialog(
-            "Confirm Action",
-            isPresented: $showingConfirm,
-            titleVisibility: .visible,
-            presenting: pendingAction
-        ) { req in
-            Button("Execute \(req.capability.title)") {
-                Task {
-                    executionOutcome = await container.actionEngine.execute(req)
-                }
-            }
-            Button("Cancel", role: .cancel) {}
-        } message: { req in
-            Text("Run '\(req.capability.title)' via \(req.capability.integrationType.rawValue)?")
+        .sheet(item: $executionOutcome) { result in
+            ActionResultDetailSheet(result: result, container: container)
         }
     }
 
     private var headerSection: some View {
         Section {
             HStack(spacing: 14) {
-                AppSymbolBadge(systemImage: app.iconSymbol, tint: .accentColor, size: 52)
+                AppSymbolBadge(systemImage: liveApp.iconSymbol, tint: .accentColor, size: 52)
                 VStack(alignment: .leading, spacing: 4) {
-                    Text(app.name)
+                    Text(liveApp.name)
                         .font(.title3.weight(.semibold))
-                    Text("\(app.category.rawValue) • \(app.discoverySource.rawValue)")
+                    Text("\(liveApp.category.rawValue) • \(liveApp.discoverySource.rawValue)")
                         .font(.caption)
                         .foregroundStyle(.secondary)
                     HStack(spacing: 6) {
-                        if app.isInstalledOnDevice == true {
+                        if liveApp.isInstalledOnDevice == true {
                             StatusPill(title: "Detected on iPhone", color: .green)
-                        } else if app.isInstalledOnDevice == false {
+                        } else if liveApp.isInstalledOnDevice == false {
                             StatusPill(title: "Not Detected", color: .secondary)
                         } else {
                             StatusPill(title: "Unprobed / Manual", color: .orange)
@@ -108,29 +106,50 @@ public struct AppProfileDetailView: View {
             }
             .padding(.vertical, 4)
 
-            Text(app.summary)
+            Text(liveApp.summary)
                 .font(.subheadline)
                 .foregroundStyle(.secondary)
+
+            if let scheme = liveApp.urlScheme, !scheme.isEmpty, liveApp.isInstalledOnDevice != true {
+                Button {
+                    Task {
+                        let ok = await container.discoveryService.testLaunchScheme(scheme)
+                        container.discoveryService.markAppVerifiedInstalled(id: liveApp.id, installed: ok)
+                        container.integrationRegistry.rebuildRegistry()
+                        schemeProbeMessage = ok
+                            ? "Launched \(scheme) — verified on this iPhone."
+                            : "Could not open \(scheme) on this device."
+                    }
+                } label: {
+                    Label("Test Launch \(scheme) on Device", systemImage: "arrow.up.forward.app")
+                }
+            }
+
+            if let schemeProbeMessage {
+                Text(schemeProbeMessage)
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+            }
         }
     }
 
     private var metadataSection: some View {
         Section("Profile Metadata") {
-            if let bundleID = app.bundleIdentifier {
+            if let bundleID = liveApp.bundleIdentifier {
                 LabeledContent("Bundle Identifier", value: bundleID)
             }
-            if let scheme = app.urlScheme {
+            if let scheme = liveApp.urlScheme {
                 LabeledContent("URL Scheme", value: scheme)
             }
-            if !app.supportedIntegrationTypes.isEmpty {
-                LabeledContent("Supported Methods", value: app.supportedIntegrationTypes.map(\.rawValue).joined(separator: ", "))
+            if !liveApp.supportedIntegrationTypes.isEmpty {
+                LabeledContent("Supported Methods", value: liveApp.supportedIntegrationTypes.map(\.rawValue).joined(separator: ", "))
             }
-            if !app.requiredPermissions.isEmpty {
-                LabeledContent("Permissions", value: app.requiredPermissions.map(\.rawValue).joined(separator: ", "))
+            if !liveApp.requiredPermissions.isEmpty {
+                LabeledContent("Permissions", value: liveApp.requiredPermissions.map(\.rawValue).joined(separator: ", "))
             }
-            if let docs = app.documentationURL, let url = URL(string: docs) {
+            if let docs = liveApp.documentationURL, let url = URL(string: docs) {
                 Link(destination: url) {
-                    Label("Official Integration Documentation", systemImage: "safari")
+                    Label("Official Documentation / Listing", systemImage: "safari")
                 }
             }
         }
@@ -139,7 +158,7 @@ public struct AppProfileDetailView: View {
     private var integrationsSection: some View {
         Section("Connected Services (\(integrations.count))") {
             if integrations.isEmpty {
-                Text("No active integrations attached yet. Tap '+' to attach a Shortcut, REST endpoint, or link an MCP server from the MCP tab.")
+                Text("No active integrations attached yet. Tap '+' to attach a REST API, Shortcut, URL template, or link an MCP server from the MCP tab.")
                     .font(.caption)
                     .foregroundStyle(.secondary)
             } else {
@@ -159,6 +178,15 @@ public struct AppProfileDetailView: View {
                     }
                     .padding(.vertical, 2)
                 }
+                .onDelete { offsets in
+                    let customIDs = Set(integrations.filter { $0.mcpServerID == nil && $0.integrationType != .nativeFramework && $0.integrationType != .urlScheme }.map(\.id))
+                    for idx in offsets {
+                        let candidate = integrations[idx]
+                        if customIDs.contains(candidate.id) || candidate.restConfig != nil || candidate.shortcutName != nil {
+                            container.integrationRegistry.removeCustomIntegration(id: candidate.id)
+                        }
+                    }
+                }
             }
         }
     }
@@ -166,21 +194,20 @@ public struct AppProfileDetailView: View {
     private var capabilitiesSection: some View {
         Section("Available Actions & Capabilities (\(allCapabilities.count))") {
             if allCapabilities.isEmpty {
-                Text("No verified actions are available until an integration (MCP tool, URL scheme, Shortcut, or native framework) is connected.")
+                Text("No verified actions are available until an integration (MCP tool, REST endpoint, URL scheme, Shortcut, or native framework) is connected.")
                     .font(.caption)
                     .foregroundStyle(.secondary)
             } else {
                 ForEach(allCapabilities) { cap in
                     Button {
                         let req = ActionRequest(
-                            appID: app.id,
-                            appName: app.name,
+                            appID: liveApp.id,
+                            appName: liveApp.name,
                             capability: cap,
                             sourceDescription: "App Profile"
                         )
-                        if container.actionEngine.requiresConfirmation(for: req) {
-                            pendingAction = req
-                            showingConfirm = true
+                        if !cap.parameterHints.isEmpty || container.actionEngine.requiresConfirmation(for: req) {
+                            selectedActionSheetRequest = req
                         } else {
                             Task {
                                 executionOutcome = await container.actionEngine.execute(req)
@@ -215,10 +242,10 @@ public struct AppProfileDetailView: View {
     private var addIntegrationSheet: some View {
         NavigationStack {
             Form {
-                Section("Service Binding for \(app.name)") {
-                    TextField("Service Name (e.g. Order Webhook, Shortcut)", text: $newServiceName)
+                Section("Service Binding for \(liveApp.name)") {
+                    TextField("Service Name (e.g. Order API, Shortcut)", text: $newServiceName)
                     Picker("Integration Type", selection: $newIntegrationType) {
-                        ForEach([IntegrationType.shortcuts, .urlScheme, .restAPI, .manual]) { type in
+                        ForEach([IntegrationType.restAPI, .shortcuts, .urlScheme, .manual]) { type in
                             Text(type.rawValue).tag(type)
                         }
                     }
@@ -228,16 +255,47 @@ public struct AppProfileDetailView: View {
                     if newIntegrationType == .shortcuts {
                         TextField("Exact Apple Shortcut Name", text: $newShortcutName)
                     } else if newIntegrationType == .restAPI {
-                        TextField("HTTPS Endpoint URL", text: $newEndpointOrScheme)
+                        Picker("HTTP Method", selection: $newRESTMethod) {
+                            ForEach(HTTPMethodKind.allCases) { method in
+                                Text(method.rawValue).tag(method)
+                            }
+                        }
+                        TextField("HTTPS URL (supports {{param}})", text: $newEndpointOrScheme)
                             .keyboardType(.URL)
                             .autocorrectionDisabled()
                             .textInputAutocapitalization(.never)
+                        if newRESTMethod != .get {
+                            TextField("JSON Body Template (e.g. {\"id\":\"{{id}}\"})", text: $newRESTBodyTemplate, axis: .vertical)
+                                .lineLimit(2...5)
+                                .autocorrectionDisabled()
+                                .textInputAutocapitalization(.never)
+                        }
                     } else {
-                        TextField("URL Scheme or Reference", text: $newEndpointOrScheme)
+                        TextField("URL or Deep-Link Template (supports {{param}})", text: $newEndpointOrScheme)
                             .autocorrectionDisabled()
                             .textInputAutocapitalization(.never)
                     }
                     TextField("Action Title (e.g. Check Status)", text: $newCapabilityTitle)
+                }
+
+                if newIntegrationType == .restAPI {
+                    Section("Authentication (iOS Keychain)") {
+                        Picker("Auth Type", selection: $newAuthRequirement) {
+                            ForEach([AuthRequirement.none, .bearerToken, .apiKeyHeader]) { auth in
+                                Text(auth.rawValue).tag(auth)
+                            }
+                        }
+                        if newAuthRequirement != .none {
+                            if newAuthRequirement == .apiKeyHeader {
+                                TextField("Header Name (e.g. X-API-Key)", text: $newAuthHeaderName)
+                                    .autocorrectionDisabled()
+                                    .textInputAutocapitalization(.never)
+                            }
+                            SecureField("Token / API Key", text: $newAuthSecret)
+                                .autocorrectionDisabled()
+                                .textInputAutocapitalization(.never)
+                        }
+                    }
                 }
             }
             .navigationTitle("Connect Service")
@@ -248,20 +306,40 @@ public struct AppProfileDetailView: View {
                 }
                 ToolbarItem(placement: .confirmationAction) {
                     Button("Save") {
+                        let restConfig: RESTEndpointConfig? = newIntegrationType == .restAPI
+                            ? RESTEndpointConfig(
+                                method: newRESTMethod,
+                                bodyTemplate: newRESTBodyTemplate.isEmpty ? nil : newRESTBodyTemplate,
+                                authHeaderName: newAuthRequirement == .bearerToken ? "Authorization" : newAuthHeaderName
+                            )
+                            : nil
                         container.integrationRegistry.addCustomIntegration(
-                            appID: app.id,
-                            appName: app.name,
-                            serviceName: newServiceName.isEmpty ? "\(app.name) Custom Service" : newServiceName,
+                            appID: liveApp.id,
+                            appName: liveApp.name,
+                            serviceName: newServiceName.isEmpty ? "\(liveApp.name) Custom Service" : newServiceName,
                             integrationType: newIntegrationType,
                             endpointURL: newEndpointOrScheme.isEmpty ? nil : newEndpointOrScheme,
                             shortcutName: newShortcutName.isEmpty ? nil : newShortcutName,
                             capabilityTitle: newCapabilityTitle.isEmpty ? "Run \(newIntegrationType.rawValue)" : newCapabilityTitle,
-                            capabilitySummary: "User-configured \(newIntegrationType.rawValue) integration for \(app.name)."
+                            capabilitySummary: "User-configured \(newIntegrationType.rawValue) integration for \(liveApp.name).",
+                            restConfig: restConfig,
+                            authRequirement: newIntegrationType == .restAPI ? newAuthRequirement : .none,
+                            authSecret: newAuthSecret
                         )
+                        resetAddForm()
                         showingAddIntegration = false
                     }
                 }
             }
         }
+    }
+
+    private func resetAddForm() {
+        newServiceName = ""
+        newEndpointOrScheme = ""
+        newShortcutName = ""
+        newCapabilityTitle = ""
+        newAuthSecret = ""
+        newRESTBodyTemplate = ""
     }
 }

@@ -71,6 +71,7 @@ public struct ActivityView: View {
                 }
             }
             .listStyle(.insetGrouped)
+            .safeAreaPadding(.bottom, FloatingTabBar.reservedBottomPadding)
             .navigationTitle("Activity")
             .toolbar {
                 if !container.actionEngine.activityLog.isEmpty {

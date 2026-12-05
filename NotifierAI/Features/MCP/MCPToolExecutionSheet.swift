@@ -10,6 +10,7 @@ public struct MCPToolExecutionSheet: View {
     @State private var showingApprovalDialog = false
     @State private var isExecuting = false
     @State private var executionResult: ActionExecutionResult?
+    @State private var chainedRequest: ActionRequest?
 
     public init(container: AppContainer, server: MCPServerConfig, tool: MCPToolDefinition) {
         self.container = container
@@ -54,11 +55,31 @@ public struct MCPToolExecutionSheet: View {
                                         .font(.caption2)
                                         .foregroundStyle(.secondary)
                                 }
-                                TextField(prop.description.isEmpty ? "Enter \(prop.name)" : prop.description, text: Binding(
-                                    get: { parameterValues[prop.name] ?? "" },
-                                    set: { parameterValues[prop.name] = $0 }
-                                ))
-                                .textFieldStyle(.roundedBorder)
+
+                                if !prop.enumValues.isEmpty {
+                                    Picker(prop.name, selection: Binding(
+                                        get: { parameterValues[prop.name] ?? prop.enumValues.first ?? "" },
+                                        set: { parameterValues[prop.name] = $0 }
+                                    )) {
+                                        ForEach(prop.enumValues, id: \.self) { option in
+                                            Text(option).tag(option)
+                                        }
+                                    }
+                                    .pickerStyle(.menu)
+                                } else if prop.type.lowercased() == "boolean" {
+                                    Toggle(prop.description.isEmpty ? prop.name : prop.description, isOn: Binding(
+                                        get: { (parameterValues[prop.name] ?? "false").lowercased() == "true" },
+                                        set: { parameterValues[prop.name] = $0 ? "true" : "false" }
+                                    ))
+                                    .font(.caption)
+                                } else {
+                                    TextField(prop.description.isEmpty ? "Enter \(prop.name)" : prop.description, text: Binding(
+                                        get: { parameterValues[prop.name] ?? "" },
+                                        set: { parameterValues[prop.name] = $0 }
+                                    ))
+                                    .textFieldStyle(.roundedBorder)
+                                    .keyboardType(prop.type.lowercased() == "integer" ? .numberPad : (prop.type.lowercased() == "number" ? .decimalPad : .default))
+                                }
                             }
                             .padding(.vertical, 2)
                         }
@@ -67,18 +88,20 @@ public struct MCPToolExecutionSheet: View {
 
                 if let executionResult {
                     Section("Execution Result") {
-                        HStack {
-                            Label(executionResult.title, systemImage: executionResult.status.systemImage)
-                                .foregroundStyle(executionResult.status.tintColor)
-                                .font(.subheadline.weight(.semibold))
-                            Spacer()
-                            StatusPill(title: executionResult.status.rawValue, color: executionResult.status.tintColor)
-                        }
-                        if let output = executionResult.outputPayload {
-                            Text(output)
-                                .font(.system(.caption, design: .monospaced))
-                                .textSelection(.enabled)
-                        }
+                        StructuredResponseView(
+                            result: executionResult,
+                            container: container,
+                            onTriggerFollowUp: { followUp in
+                                chainedRequest = ActionRequest(
+                                    appID: followUp.appID,
+                                    appName: followUp.appName,
+                                    capability: followUp.capability,
+                                    parameters: followUp.parameters,
+                                    sourceDescription: "MCP Follow-Up"
+                                )
+                            }
+                        )
+                        .padding(.vertical, 4)
                     }
                 }
             }
@@ -109,6 +132,9 @@ public struct MCPToolExecutionSheet: View {
             } message: {
                 Text("Send tools/call for '\(tool.name)' to \(server.name)?")
             }
+            .sheet(item: $chainedRequest) { req in
+                ActionParameterSheet(container: container, request: req)
+            }
         }
     }
 
@@ -126,7 +152,11 @@ public struct MCPToolExecutionSheet: View {
             isVerifiedExecutable: true
         )
 
-        let cleanParams = parameterValues.filter { !$0.value.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }
+        var merged = parameterValues
+        for prop in schemaProps where !prop.enumValues.isEmpty && merged[prop.name] == nil {
+            merged[prop.name] = prop.enumValues.first
+        }
+        let cleanParams = merged.filter { !$0.value.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }
         let request = ActionRequest(
             appID: server.linkedAppID ?? "notifierai.demo_mcp_hub",
             appName: server.name,

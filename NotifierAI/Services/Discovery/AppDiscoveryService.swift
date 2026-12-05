@@ -19,6 +19,7 @@ public final class AppDiscoveryService {
     public private(set) var queriedSchemeCount: Int = 0
     public private(set) var detectedSchemeCount: Int = 0
     public private(set) var declaredQuerySchemes: [String] = []
+    public static let appleSchemeLimit = 50
 
     private let store: LocalStore
 
@@ -87,7 +88,8 @@ public final class AppDiscoveryService {
         category: AppCategory,
         summary: String,
         documentationURL: String?,
-        keywords: [String]
+        keywords: [String],
+        verifiedInstalled: Bool? = nil
     ) -> AppProfile {
         let slug = name
             .lowercased()
@@ -128,7 +130,7 @@ public final class AppDiscoveryService {
             capabilities: capabilities,
             requiredPermissions: [],
             discoverySource: .manualRegistration,
-            isInstalledOnDevice: nil,
+            isInstalledOnDevice: verifiedInstalled,
             isUserRegistered: true,
             keywords: keywords
         )
@@ -136,6 +138,28 @@ public final class AppDiscoveryService {
         store.saveCustomApp(profile)
         reloadCatalog()
         return profile
+    }
+
+    /// Legitimate on-demand launch test for URL schemes beyond the 50-entry LSApplicationQueriesSchemes cap.
+    /// `UIApplication.shared.open` works for any valid scheme installed on the device even if not in Info.plist.
+    public func testLaunchScheme(_ rawScheme: String) async -> Bool {
+        let normalized = Self.normalizedProbeURLString(for: rawScheme.trimmingCharacters(in: .whitespacesAndNewlines))
+        guard let url = URL(string: normalized), !normalized.isEmpty else { return false }
+        #if canImport(UIKit)
+        return await UIApplication.shared.open(url)
+        #else
+        return false
+        #endif
+    }
+
+    public func markAppVerifiedInstalled(id: String, installed: Bool) {
+        if var custom = store.loadCustomApps().first(where: { $0.id == id }) {
+            custom.isInstalledOnDevice = installed
+            store.saveCustomApp(custom)
+            reloadCatalog()
+        } else if let idx = apps.firstIndex(where: { $0.id == id }) {
+            apps[idx].isInstalledOnDevice = installed
+        }
     }
 
     public func deleteCustomApp(id: String) {

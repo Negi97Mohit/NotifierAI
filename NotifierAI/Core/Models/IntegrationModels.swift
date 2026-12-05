@@ -104,6 +104,40 @@ public struct AppCapability: Codable, Identifiable, Hashable, Sendable {
     }
 }
 
+/// Supported HTTP methods for custom REST API integrations.
+public enum HTTPMethodKind: String, Codable, CaseIterable, Identifiable, Sendable {
+    case get = "GET"
+    case post = "POST"
+    case put = "PUT"
+    case patch = "PATCH"
+    case delete = "DELETE"
+
+    public var id: String { rawValue }
+}
+
+/// Structured configuration for authenticated REST API integrations.
+public struct RESTEndpointConfig: Codable, Hashable, Sendable {
+    public var method: HTTPMethodKind
+    public var headers: [String: String]
+    public var bodyTemplate: String?
+    public var authHeaderName: String
+    public var keychainAccountID: String?
+
+    public init(
+        method: HTTPMethodKind = .get,
+        headers: [String: String] = [:],
+        bodyTemplate: String? = nil,
+        authHeaderName: String = "Authorization",
+        keychainAccountID: String? = nil
+    ) {
+        self.method = method
+        self.headers = headers
+        self.bodyTemplate = bodyTemplate
+        self.authHeaderName = authHeaderName
+        self.keychainAccountID = keychainAccountID
+    }
+}
+
 /// A concrete integration binding attached to an application in the Integration Registry.
 /// Multiple integrations can belong to a single application (e.g., URL scheme + MCP server + Shortcut).
 public struct RegisteredIntegration: Identifiable, Codable, Hashable, Sendable {
@@ -120,6 +154,7 @@ public struct RegisteredIntegration: Identifiable, Codable, Hashable, Sendable {
     public var urlScheme: String?
     public var endpointURL: String?
     public var shortcutName: String?
+    public var restConfig: RESTEndpointConfig?
     public var lastVerifiedAt: Date?
     public var statusMessage: String?
 
@@ -137,6 +172,7 @@ public struct RegisteredIntegration: Identifiable, Codable, Hashable, Sendable {
         urlScheme: String? = nil,
         endpointURL: String? = nil,
         shortcutName: String? = nil,
+        restConfig: RESTEndpointConfig? = nil,
         lastVerifiedAt: Date? = nil,
         statusMessage: String? = nil
     ) {
@@ -153,6 +189,7 @@ public struct RegisteredIntegration: Identifiable, Codable, Hashable, Sendable {
         self.urlScheme = urlScheme
         self.endpointURL = endpointURL
         self.shortcutName = shortcutName
+        self.restConfig = restConfig
         self.lastVerifiedAt = lastVerifiedAt
         self.statusMessage = statusMessage
     }
@@ -187,6 +224,60 @@ public struct ActionRequest: Identifiable, Sendable {
     }
 }
 
+/// Key-value metadata pair displayed in rich structured response cards.
+public struct ResponseKeyValue: Identifiable, Hashable, Sendable {
+    public let id: String
+    public let key: String
+    public let value: String
+
+    public init(key: String, value: String) {
+        self.id = "\(key)::\(value)"
+        self.key = key
+        self.value = value
+    }
+}
+
+/// Rich typed response payload rendered by `StructuredResponseView` rather than limiting outputs to plain text.
+public enum ActionResponsePayload: Sendable {
+    case calendarEvents([CalendarEventSummary])
+    case conflictReport(CalendarConflictReport)
+    case reminders([ReminderItemSummary])
+    case contacts([ContactSummary])
+    case structuredJSON(statusCode: Int?, endpoint: String, fields: [ResponseKeyValue], rawJSON: String)
+    case mcpOutput(serverName: String, toolName: String, fields: [ResponseKeyValue], rawText: String)
+    case appHandoff(appName: String, url: URL)
+    case text(String)
+}
+
+/// Contextual next-step action surfaced directly inside a response card.
+public struct ActionFollowUp: Identifiable, Sendable {
+    public let id: UUID
+    public let title: String
+    public let systemImage: String
+    public let appID: String
+    public let appName: String
+    public let capability: AppCapability
+    public let parameters: [String: String]
+
+    public init(
+        id: UUID = UUID(),
+        title: String,
+        systemImage: String,
+        appID: String,
+        appName: String,
+        capability: AppCapability,
+        parameters: [String: String] = [:]
+    ) {
+        self.id = id
+        self.title = title
+        self.systemImage = systemImage
+        self.appID = appID
+        self.appName = appName
+        self.capability = capability
+        self.parameters = parameters
+    }
+}
+
 /// Execution outcome produced by the ActionEngine after running and verifying an action.
 public struct ActionExecutionResult: Identifiable, Sendable {
     public let id: UUID
@@ -195,6 +286,8 @@ public struct ActionExecutionResult: Identifiable, Sendable {
     public let title: String
     public let detail: String
     public let outputPayload: String?
+    public let responsePayload: ActionResponsePayload?
+    public let followUps: [ActionFollowUp]
     public let fallbackURL: URL?
     public let executedAt: Date
 
@@ -205,6 +298,8 @@ public struct ActionExecutionResult: Identifiable, Sendable {
         title: String,
         detail: String,
         outputPayload: String? = nil,
+        responsePayload: ActionResponsePayload? = nil,
+        followUps: [ActionFollowUp] = [],
         fallbackURL: URL? = nil,
         executedAt: Date = Date()
     ) {
@@ -214,6 +309,8 @@ public struct ActionExecutionResult: Identifiable, Sendable {
         self.title = title
         self.detail = detail
         self.outputPayload = outputPayload
+        self.responsePayload = responsePayload
+        self.followUps = followUps
         self.fallbackURL = fallbackURL
         self.executedAt = executedAt
     }

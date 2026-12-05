@@ -26,6 +26,7 @@ public final class ActionEngine {
     private let remindersService: RemindersService
     private let contactsService: ContactsService
     private let shortcutsService: ShortcutsService
+    private let restService: RESTAPIService
     private let store: LocalStore
 
     public init(
@@ -37,6 +38,7 @@ public final class ActionEngine {
         remindersService: RemindersService,
         contactsService: ContactsService,
         shortcutsService: ShortcutsService,
+        restService: RESTAPIService = RESTAPIService(),
         store: LocalStore
     ) {
         self.discoveryService = discoveryService
@@ -47,6 +49,7 @@ public final class ActionEngine {
         self.remindersService = remindersService
         self.contactsService = contactsService
         self.shortcutsService = shortcutsService
+        self.restService = restService
         self.store = store
         self.activityLog = store.loadActivityEntries()
     }
@@ -136,9 +139,9 @@ public final class ActionEngine {
         } else if identifier.hasPrefix("url.") {
             activityKind = .actionExecution
             outcome = await executeURLAction(request: request, identifier: identifier, appProfile: appProfile)
-        } else if identifier == "rest.get" {
+        } else if identifier.hasPrefix("rest.") {
             activityKind = .actionExecution
-            outcome = await executeRESTProbe(request: request, fallbackURL: fallbackURL)
+            outcome = await executeRESTAction(request: request, identifier: identifier, fallbackURL: fallbackURL)
         } else {
             activityKind = .actionExecution
             outcome = ActionExecutionResult(
@@ -175,17 +178,53 @@ public final class ActionEngine {
             )
         }
         let toolName = String(remainder[remainder.index(after: dotIndex)...])
+        let toolDef = mcpClient.discoveredTools[serverID]?.first(where: { $0.name == toolName })
+        let serverName = mcpClient.servers.first(where: { $0.id == serverID })?.name ?? request.appName
+        let arguments = Self.coerceMCPArguments(request.parameters, tool: toolDef)
 
-        let arguments: [String: JSONValue] = request.parameters.mapValues { .string($0) }
         do {
             let callResult = try await mcpClient.callTool(serverID: serverID, toolName: toolName, arguments: arguments)
             let isError = callResult.isError ?? false
+            let combined = callResult.combinedText
+            var fields: [ResponseKeyValue] = []
+            if let data = combined.data(using: .utf8),
+               let jsonObj = try? JSONSerialization.jsonObject(with: data) {
+                fields = RESTAPIService.extractSummaryFields(from: jsonObj)
+            }
+
+            let reminderFollowUp = ActionFollowUp(
+                title: "Save as Reminder",
+                systemImage: "checklist",
+                appID: "apple.reminders",
+                appName: "Apple Reminders",
+                capability: AppCapability(
+                    id: "followup.reminder.\(UUID().uuidString.prefix(6))",
+                    title: "Create Reminder",
+                    summary: "Save tool output into Apple Reminders.",
+                    integrationType: .nativeFramework,
+                    actionIdentifier: "native.reminders.create",
+                    sensitivity: .standard,
+                    requiredPermissions: [.reminders]
+                ),
+                parameters: [
+                    "title": "\(request.appName): \(toolName)",
+                    "notes": String(combined.prefix(400))
+                ]
+            )
+
             return ActionExecutionResult(
                 requestID: request.id,
                 status: isError ? .failed : .succeeded,
                 title: isError ? "MCP Tool Reported Error" : "Executed \(toolName)",
-                detail: isError ? "Tool '\(toolName)' returned isError=true." : "Completed via MCP tools/call.",
-                outputPayload: callResult.combinedText,
+                detail: isError ? "Tool '\(toolName)' returned isError=true." : "Completed via MCP tools/call on \(serverName).",
+                outputPayload: combined,
+                responsePayload: .mcpOutput(
+                    serverName: serverName,
+                    toolName: toolName,
+                    fields: fields,
+                    rawText: combined
+                ),
+                followUps: isError ? [] : [reminderFollowUp],
                 fallbackURL: fallbackURL
             )
         } catch {
@@ -199,6 +238,49 @@ public final class ActionEngine {
         }
     }
 
+    /// Coerces string parameters from SwiftUI/Workflow inputs into typed JSONValue values
+    /// matching the MCP tool's JSON Schema (`integer`, `number`, `boolean`, `string`).
+    public static func coerceMCPArguments(
+        _ rawParameters: [String: String],
+        tool: MCPToolDefinition?
+    ) -> [String: JSONValue] {
+        let propertyTypes: [String: String] = Dictionary(
+            uniqueKeysWithValues: (tool?.schemaProperties ?? []).map { ($0.name, $0.type.lowercased()) }
+        )
+
+        var result: [String: JSONValue] = [:]
+        for (key, rawValue) in rawParameters {
+            let trimmed = rawValue.trimmingCharacters(in: .whitespacesAndNewlines)
+            guard !trimmed.isEmpty else { continue }
+            switch propertyTypes[key] {
+            case "boolean":
+                let lower = trimmed.lowercased()
+                if lower == "true" || lower == "1" || lower == "yes" {
+                    result[key] = .bool(true)
+                } else if lower == "false" || lower == "0" || lower == "no" {
+                    result[key] = .bool(false)
+                } else {
+                    result[key] = .string(rawValue)
+                }
+            case "integer":
+                if let intVal = Int(trimmed) {
+                    result[key] = .integer(intVal)
+                } else {
+                    result[key] = .string(rawValue)
+                }
+            case "number":
+                if let doubleVal = Double(trimmed) {
+                    result[key] = .number(doubleVal)
+                } else {
+                    result[key] = .string(rawValue)
+                }
+            default:
+                result[key] = .string(rawValue)
+            }
+        }
+        return result
+    }
+
     private func executeNativeAction(
         request: ActionRequest,
         identifier: String,
@@ -210,12 +292,30 @@ public final class ActionEngine {
                 let days = Int(request.parameters["daysAhead"] ?? "14") ?? 14
                 let events = try await calendarService.fetchUpcomingEvents(daysAhead: days)
                 let lines = events.prefix(8).map { "• \($0.title) — \($0.startDate.formatted(date: .abbreviated, time: .shortened))" }
+                let createFollowUp = ActionFollowUp(
+                    title: "New Event",
+                    systemImage: "calendar.badge.plus",
+                    appID: "apple.calendar",
+                    appName: "Apple Calendar",
+                    capability: AppCapability(
+                        id: "followup.cal.create",
+                        title: "Create Calendar Event",
+                        summary: "Schedule a new event in Apple Calendar.",
+                        integrationType: .nativeFramework,
+                        actionIdentifier: "native.calendar.create_event",
+                        sensitivity: .standard,
+                        requiredPermissions: [.calendar]
+                    ),
+                    parameters: ["title": "Follow-up Event"]
+                )
                 return ActionExecutionResult(
                     requestID: request.id,
                     status: .succeeded,
                     title: "Fetched \(events.count) Event(s)",
                     detail: "Retrieved upcoming events from EventKit.",
                     outputPayload: lines.isEmpty ? "No upcoming events in the next \(days) days." : lines.joined(separator: "\n"),
+                    responsePayload: .calendarEvents(events),
+                    followUps: [createFollowUp],
                     fallbackURL: fallbackURL
                 )
 
@@ -230,12 +330,35 @@ public final class ActionEngine {
                 } else {
                     payload = "No scheduling conflicts found between \(report.windowStart.formatted(date: .abbreviated, time: .shortened)) and \(report.windowEnd.formatted(date: .omitted, time: .shortened))."
                 }
+                let iso = ISO8601DateFormatter().string(from: report.windowStart)
+                let scheduleFollowUp = ActionFollowUp(
+                    title: report.hasConflicts ? "Schedule Anyway" : "Book This Slot",
+                    systemImage: "calendar.badge.plus",
+                    appID: "apple.calendar",
+                    appName: "Apple Calendar",
+                    capability: AppCapability(
+                        id: "followup.cal.book",
+                        title: "Create Calendar Event",
+                        summary: "Save event to Apple Calendar.",
+                        integrationType: .nativeFramework,
+                        actionIdentifier: "native.calendar.create_event",
+                        sensitivity: .standard,
+                        requiredPermissions: [.calendar]
+                    ),
+                    parameters: [
+                        "title": request.parameters["title"] ?? "Scheduled Event",
+                        "startISO8601": iso,
+                        "durationMinutes": "\(duration)"
+                    ]
+                )
                 return ActionExecutionResult(
                     requestID: request.id,
                     status: .succeeded,
                     title: report.hasConflicts ? "Conflicts Detected" : "Window Clear",
                     detail: "Checked EventKit calendar availability.",
                     outputPayload: payload,
+                    responsePayload: .conflictReport(report),
+                    followUps: [scheduleFollowUp],
                     fallbackURL: fallbackURL
                 )
 
@@ -255,6 +378,7 @@ public final class ActionEngine {
                     title: "Calendar Event Created",
                     detail: "Saved '\(created.title)' to \(created.calendarTitle).",
                     outputPayload: "Starts: \(created.startDate.formatted(date: .abbreviated, time: .shortened))",
+                    responsePayload: .calendarEvents([created]),
                     fallbackURL: fallbackURL
                 )
 
@@ -267,6 +391,7 @@ public final class ActionEngine {
                     title: "Fetched \(items.count) Reminder(s)",
                     detail: "Retrieved incomplete tasks from EventKit.",
                     outputPayload: lines.isEmpty ? "No incomplete reminders." : lines.joined(separator: "\n"),
+                    responsePayload: .reminders(items),
                     fallbackURL: fallbackURL
                 )
 
@@ -284,6 +409,7 @@ public final class ActionEngine {
                     title: "Reminder Saved",
                     detail: "Added '\(created.title)' to \(created.listTitle).",
                     outputPayload: created.dueDate.map { "Due: \($0.formatted(date: .abbreviated, time: .shortened))" } ?? "No due date set.",
+                    responsePayload: .reminders([created]),
                     fallbackURL: fallbackURL
                 )
 
@@ -303,6 +429,7 @@ public final class ActionEngine {
                     status: .succeeded,
                     title: "Reminder Completed",
                     detail: "Marked reminder complete in EventKit.",
+                    responsePayload: .text("Reminder marked complete."),
                     fallbackURL: fallbackURL
                 )
 
@@ -316,6 +443,7 @@ public final class ActionEngine {
                     title: "Found \(contacts.count) Contact(s)",
                     detail: "Queried Apple Contacts framework.",
                     outputPayload: lines.isEmpty ? "No matching contacts found." : lines.joined(separator: "\n"),
+                    responsePayload: .contacts(contacts),
                     fallbackURL: fallbackURL
                 )
 
@@ -340,7 +468,9 @@ public final class ActionEngine {
     }
 
     private func executeShortcutAction(request: ActionRequest, fallbackURL: URL?) async -> ActionExecutionResult {
-        let name = request.parameters["name"] ?? request.capability.title
+        let matchedIntegration = integrationRegistry.integrations(forAppID: request.appID)
+            .first(where: { $0.integrationType == .shortcuts && $0.capabilities.contains(where: { $0.id == request.capability.id }) })
+        let name = request.parameters["name"] ?? matchedIntegration?.shortcutName ?? request.capability.title
         let input = request.parameters["input"]
         let opened = await shortcutsService.runShortcut(named: name, input: input)
         return ActionExecutionResult(
@@ -350,6 +480,7 @@ public final class ActionEngine {
             detail: opened
                 ? "Invoked Apple Shortcuts for '\(name)'."
                 : "iOS could not open shortcuts:// for '\(name)'. Verify the Shortcuts app is installed.",
+            responsePayload: opened ? .text("Handed off to Apple Shortcuts ('\(name)').") : nil,
             fallbackURL: fallbackURL
         )
     }
@@ -386,8 +517,11 @@ public final class ActionEngine {
             )
         }
 
-        let targetString = request.parameters["url"] ?? appProfile?.urlScheme ?? ""
-        guard let targetURL = URL(string: targetString), !targetString.isEmpty else {
+        let matchedIntegration = integrationRegistry.integrations(forAppID: request.appID)
+            .first(where: { $0.capabilities.contains(where: { $0.id == request.capability.id }) })
+        let rawTemplate = request.parameters["url"] ?? matchedIntegration?.endpointURL ?? matchedIntegration?.urlScheme ?? appProfile?.urlScheme ?? ""
+        guard let targetURL = shortcutsService.renderURLTemplate(rawTemplate, parameters: request.parameters),
+              !rawTemplate.isEmpty else {
             return ActionExecutionResult(
                 requestID: request.id,
                 status: .unsupported,
@@ -404,14 +538,29 @@ public final class ActionEngine {
             detail: opened
                 ? "Handed off to \(targetURL.absoluteString)."
                 : "iOS could not open \(targetURL.absoluteString). The application may not be installed on this device.",
+            responsePayload: opened ? .appHandoff(appName: request.appName, url: targetURL) : nil,
             fallbackURL: targetURL
         )
     }
 
-    private func executeRESTProbe(request: ActionRequest, fallbackURL: URL?) async -> ActionExecutionResult {
-        guard let urlStr = request.parameters["url"] ?? fallbackURL?.absoluteString,
-              let url = URL(string: urlStr),
-              url.scheme?.hasPrefix("http") == true else {
+    private func executeRESTAction(
+        request: ActionRequest,
+        identifier: String,
+        fallbackURL: URL?
+    ) async -> ActionExecutionResult {
+        var integration: RegisteredIntegration?
+        if identifier.hasPrefix("rest.request.") {
+            let uuidString = String(identifier.dropFirst("rest.request.".count))
+            if let uuid = UUID(uuidString: uuidString) {
+                integration = integrationRegistry.customIntegration(id: uuid)
+            }
+        }
+
+        let endpointTemplate = request.parameters["url"] ?? integration?.endpointURL ?? fallbackURL?.absoluteString ?? ""
+        let config = integration?.restConfig ?? RESTEndpointConfig(method: .get)
+        let auth = integration?.authRequirement ?? .none
+
+        guard !endpointTemplate.isEmpty else {
             return ActionExecutionResult(
                 requestID: request.id,
                 status: .unsupported,
@@ -422,25 +571,53 @@ public final class ActionEngine {
         }
 
         do {
-            var urlReq = URLRequest(url: url)
-            urlReq.httpMethod = "GET"
-            urlReq.timeoutInterval = 15
-            let (data, response) = try await URLSession.shared.data(for: urlReq)
-            let statusCode = (response as? HTTPURLResponse)?.statusCode ?? 0
-            let preview = String(data: data.prefix(800), encoding: .utf8) ?? "(Binary response)"
+            let result = try await restService.execute(
+                endpointTemplate: endpointTemplate,
+                config: config,
+                authRequirement: auth,
+                parameters: request.parameters
+            )
+            let reminderFollowUp = ActionFollowUp(
+                title: "Save Response Reminder",
+                systemImage: "checklist",
+                appID: "apple.reminders",
+                appName: "Apple Reminders",
+                capability: AppCapability(
+                    id: "followup.rest.reminder",
+                    title: "Create Reminder",
+                    summary: "Save REST API output summary to Apple Reminders.",
+                    integrationType: .nativeFramework,
+                    actionIdentifier: "native.reminders.create",
+                    sensitivity: .standard,
+                    requiredPermissions: [.reminders]
+                ),
+                parameters: [
+                    "title": "\(request.appName): HTTP \(result.statusCode)",
+                    "notes": String(result.prettyBody.prefix(400))
+                ]
+            )
             return ActionExecutionResult(
                 requestID: request.id,
-                status: (200..<300).contains(statusCode) ? .succeeded : .failed,
-                title: "HTTP \(statusCode)",
-                detail: "Executed GET request to \(url.host ?? url.absoluteString).",
-                outputPayload: preview
+                status: result.isSuccess ? .succeeded : .failed,
+                title: "\(result.method.rawValue) HTTP \(result.statusCode)",
+                detail: "Executed \(result.method.rawValue) request to \(result.endpointURL).",
+                outputPayload: result.prettyBody,
+                responsePayload: .structuredJSON(
+                    statusCode: result.statusCode,
+                    endpoint: result.endpointURL,
+                    fields: result.extractedFields,
+                    rawJSON: result.prettyBody
+                ),
+                followUps: result.isSuccess ? [reminderFollowUp] : [],
+                fallbackURL: fallbackURL
             )
         } catch {
             return ActionExecutionResult(
                 requestID: request.id,
                 status: .failed,
                 title: "REST Request Failed",
-                detail: error.localizedDescription
+                detail: error.localizedDescription,
+                fallbackURL: fallbackURL
             )
         }
     }

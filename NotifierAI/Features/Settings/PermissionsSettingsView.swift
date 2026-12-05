@@ -83,6 +83,7 @@ public struct PermissionsSettingsView: View {
             }
         }
         .listStyle(.insetGrouped)
+        .safeAreaPadding(.bottom, FloatingTabBar.reservedBottomPadding)
         .navigationTitle("Permissions")
         .navigationBarTitleDisplayMode(.inline)
         .onAppear {
