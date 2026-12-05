@@ -1,0 +1,606 @@
+{
+  "schemaVersion": "1.0.0",
+  "updatedAt": "2026-12-05",
+  "applications": [
+    {
+      "id": "apple.calendar",
+      "name": "Apple Calendar",
+      "bundleIdentifier": "com.apple.mobilecal",
+      "urlScheme": "calshow://",
+      "category": "Productivity",
+      "summary": "Native iOS calendar managed via EventKit for reading upcoming events, detecting scheduling conflicts, and creating new events.",
+      "iconSymbol": "calendar",
+      "documentationURL": "https://developer.apple.com/documentation/eventkit",
+      "supportedIntegrationTypes": ["Native iOS Framework", "URL Scheme", "App Intents"],
+      "requiredPermissions": ["Calendar"],
+      "discoverySource": "iOS System Framework",
+      "isUserRegistered": false,
+      "keywords": ["calendar", "meeting", "invite", "schedule", "event", "appointment"],
+      "capabilities": [
+        {
+          "id": "calendar.list_events",
+          "title": "Read Upcoming Events",
+          "summary": "Fetch upcoming events from authorized EventKit calendars.",
+          "integrationType": "Native iOS Framework",
+          "actionIdentifier": "native.calendar.list_events",
+          "sensitivity": "Read Only",
+          "requiredPermissions": ["Calendar"],
+          "isVerifiedExecutable": true,
+          "parameterHints": ["daysAhead"]
+        },
+        {
+          "id": "calendar.check_conflicts",
+          "title": "Check Scheduling Conflicts",
+          "summary": "Inspect EventKit for overlapping events around a target date and time.",
+          "integrationType": "Native iOS Framework",
+          "actionIdentifier": "native.calendar.check_conflicts",
+          "sensitivity": "Read Only",
+          "requiredPermissions": ["Calendar"],
+          "isVerifiedExecutable": true,
+          "parameterHints": ["startISO8601", "durationMinutes"]
+        },
+        {
+          "id": "calendar.create_event",
+          "title": "Create Calendar Event",
+          "summary": "Create a new event in the default EventKit calendar.",
+          "integrationType": "Native iOS Framework",
+          "actionIdentifier": "native.calendar.create_event",
+          "sensitivity": "Standard",
+          "requiredPermissions": ["Calendar"],
+          "isVerifiedExecutable": true,
+          "parameterHints": ["title", "startISO8601", "durationMinutes", "notes"]
+        },
+        {
+          "id": "calendar.open_app",
+          "title": "Open Apple Calendar",
+          "summary": "Launch Calendar via calshow:// URL scheme.",
+          "integrationType": "URL Scheme",
+          "actionIdentifier": "url.open",
+          "sensitivity": "Read Only",
+          "requiredPermissions": [],
+          "isVerifiedExecutable": true,
+          "parameterHints": []
+        }
+      ]
+    },
+    {
+      "id": "apple.reminders",
+      "name": "Apple Reminders",
+      "bundleIdentifier": "com.apple.reminders",
+      "urlScheme": "x-apple-reminderkit://",
+      "category": "Productivity",
+      "summary": "Native iOS task management via EventKit for listing incomplete tasks, creating reminders, and marking items complete.",
+      "iconSymbol": "checklist",
+      "documentationURL": "https://developer.apple.com/documentation/eventkit",
+      "supportedIntegrationTypes": ["Native iOS Framework", "URL Scheme", "App Intents"],
+      "requiredPermissions": ["Reminders"],
+      "discoverySource": "iOS System Framework",
+      "isUserRegistered": false,
+      "keywords": ["reminder", "todo", "task", "due", "deadline", "follow-up"],
+      "capabilities": [
+        {
+          "id": "reminders.list",
+          "title": "Read Upcoming Reminders",
+          "summary": "Fetch incomplete reminders from authorized EventKit lists.",
+          "integrationType": "Native iOS Framework",
+          "actionIdentifier": "native.reminders.list",
+          "sensitivity": "Read Only",
+          "requiredPermissions": ["Reminders"],
+          "isVerifiedExecutable": true,
+          "parameterHints": []
+        },
+        {
+          "id": "reminders.create",
+          "title": "Create Reminder",
+          "summary": "Add a reminder with optional due date and notes to the default list.",
+          "integrationType": "Native iOS Framework",
+          "actionIdentifier": "native.reminders.create",
+          "sensitivity": "Standard",
+          "requiredPermissions": ["Reminders"],
+          "isVerifiedExecutable": true,
+          "parameterHints": ["title", "dueISO8601", "notes"]
+        },
+        {
+          "id": "reminders.complete",
+          "title": "Mark Reminder Complete",
+          "summary": "Toggle completion state for an existing reminder.",
+          "integrationType": "Native iOS Framework",
+          "actionIdentifier": "native.reminders.complete",
+          "sensitivity": "Standard",
+          "requiredPermissions": ["Reminders"],
+          "isVerifiedExecutable": true,
+          "parameterHints": ["reminderID"]
+        }
+      ]
+    },
+    {
+      "id": "apple.contacts",
+      "name": "Apple Contacts",
+      "bundleIdentifier": "com.apple.MobileAddressBook",
+      "category": "Communication",
+      "summary": "Permitted on-demand contact lookup using Apple's Contacts framework.",
+      "iconSymbol": "person.crop.circle",
+      "documentationURL": "https://developer.apple.com/documentation/contacts",
+      "supportedIntegrationTypes": ["Native iOS Framework"],
+      "requiredPermissions": ["Contacts"],
+      "discoverySource": "iOS System Framework",
+      "isUserRegistered": false,
+      "keywords": ["contact", "phone", "email", "person", "address book"],
+      "capabilities": [
+        {
+          "id": "contacts.search",
+          "title": "Search Contacts",
+          "summary": "Find matching contacts by name, phone number, or email.",
+          "integrationType": "Native iOS Framework",
+          "actionIdentifier": "native.contacts.search",
+          "sensitivity": "Read Only",
+          "requiredPermissions": ["Contacts"],
+          "isVerifiedExecutable": true,
+          "parameterHints": ["query"]
+        }
+      ]
+    },
+    {
+      "id": "apple.shortcuts",
+      "name": "Apple Shortcuts",
+      "bundleIdentifier": "com.apple.shortcuts",
+      "urlScheme": "shortcuts://",
+      "category": "Utilities",
+      "summary": "Run user-configured Apple Shortcuts workflows via the shortcuts:// URL scheme and expose NotifierAI App Intents.",
+      "iconSymbol": "square.stack.3d.up",
+      "documentationURL": "https://support.apple.com/guide/shortcuts/run-a-shortcut-using-a-url-scheme-apd624386f42/ios",
+      "supportedIntegrationTypes": ["Shortcuts", "App Intents", "URL Scheme"],
+      "requiredPermissions": [],
+      "discoverySource": "URL Scheme Probe",
+      "isUserRegistered": false,
+      "keywords": ["shortcut", "automation", "workflow", "siri"],
+      "capabilities": [
+        {
+          "id": "shortcuts.run",
+          "title": "Run Named Shortcut",
+          "summary": "Launch a specific user Shortcut by name with optional text input.",
+          "integrationType": "Shortcuts",
+          "actionIdentifier": "shortcuts.run",
+          "sensitivity": "Standard",
+          "requiredPermissions": [],
+          "isVerifiedExecutable": true,
+          "parameterHints": ["name", "input"]
+        },
+        {
+          "id": "shortcuts.open",
+          "title": "Open Shortcuts App",
+          "summary": "Launch Apple Shortcuts.",
+          "integrationType": "URL Scheme",
+          "actionIdentifier": "url.open",
+          "sensitivity": "Read Only",
+          "requiredPermissions": [],
+          "isVerifiedExecutable": true,
+          "parameterHints": []
+        }
+      ]
+    },
+    {
+      "id": "apple.mail",
+      "name": "Apple Mail",
+      "bundleIdentifier": "com.apple.mobilemail",
+      "urlScheme": "mailto:",
+      "category": "Communication",
+      "summary": "Compose emails using the standard mailto: URL scheme.",
+      "iconSymbol": "envelope",
+      "supportedIntegrationTypes": ["URL Scheme"],
+      "requiredPermissions": [],
+      "discoverySource": "URL Scheme Probe",
+      "isUserRegistered": false,
+      "keywords": ["email", "mail", "compose", "reply", "support"],
+      "capabilities": [
+        {
+          "id": "mail.compose",
+          "title": "Compose Email",
+          "summary": "Open the system mail composer prefilled with recipient and subject.",
+          "integrationType": "URL Scheme",
+          "actionIdentifier": "url.compose_email",
+          "sensitivity": "Standard",
+          "requiredPermissions": [],
+          "isVerifiedExecutable": true,
+          "parameterHints": ["recipient", "subject", "body"]
+        }
+      ]
+    },
+    {
+      "id": "apple.messages",
+      "name": "Apple Messages",
+      "bundleIdentifier": "com.apple.MobileSMS",
+      "urlScheme": "sms:",
+      "category": "Communication",
+      "summary": "Initiate SMS or iMessage drafts via the system sms: URL scheme.",
+      "iconSymbol": "message",
+      "supportedIntegrationTypes": ["URL Scheme"],
+      "requiredPermissions": [],
+      "discoverySource": "URL Scheme Probe",
+      "isUserRegistered": false,
+      "keywords": ["sms", "imessage", "text", "message", "chat"],
+      "capabilities": [
+        {
+          "id": "messages.compose",
+          "title": "Draft Message",
+          "summary": "Open Messages with a recipient or message draft.",
+          "integrationType": "URL Scheme",
+          "actionIdentifier": "url.compose_sms",
+          "sensitivity": "Standard",
+          "requiredPermissions": [],
+          "isVerifiedExecutable": true,
+          "parameterHints": ["recipient", "body"]
+        }
+      ]
+    },
+    {
+      "id": "app.whatsapp",
+      "name": "WhatsApp",
+      "bundleIdentifier": "net.whatsapp.WhatsApp",
+      "urlScheme": "whatsapp://",
+      "category": "Communication",
+      "summary": "Messaging app detectable via whatsapp:// URL scheme. Connect an MCP bridge server for automated message actions.",
+      "iconSymbol": "bubble.left.and.text.bubble.right",
+      "documentationURL": "https://faq.whatsapp.com/5913398998672934",
+      "supportedIntegrationTypes": ["URL Scheme", "MCP Server"],
+      "requiredPermissions": [],
+      "discoverySource": "URL Scheme Probe",
+      "isUserRegistered": false,
+      "keywords": ["whatsapp", "chat", "message", "reply", "dm"],
+      "capabilities": [
+        {
+          "id": "whatsapp.open",
+          "title": "Open WhatsApp",
+          "summary": "Launch WhatsApp directly using its permitted URL scheme.",
+          "integrationType": "URL Scheme",
+          "actionIdentifier": "url.open",
+          "sensitivity": "Read Only",
+          "requiredPermissions": [],
+          "isVerifiedExecutable": true,
+          "parameterHints": []
+        }
+      ]
+    },
+    {
+      "id": "app.slack",
+      "name": "Slack",
+      "bundleIdentifier": "com.tinyspeck.chatlyio",
+      "urlScheme": "slack://",
+      "category": "Communication",
+      "summary": "Team workspace messaging detectable via slack://. Pair with a Slack MCP server or REST API token for channel operations.",
+      "iconSymbol": "number.square",
+      "documentationURL": "https://api.slack.com/messaging/interactivity",
+      "supportedIntegrationTypes": ["URL Scheme", "MCP Server", "REST API"],
+      "requiredPermissions": [],
+      "discoverySource": "URL Scheme Probe",
+      "isUserRegistered": false,
+      "keywords": ["slack", "workspace", "channel", "dm", "mention"],
+      "capabilities": [
+        {
+          "id": "slack.open",
+          "title": "Open Slack",
+          "summary": "Launch Slack via slack:// URL scheme.",
+          "integrationType": "URL Scheme",
+          "actionIdentifier": "url.open",
+          "sensitivity": "Read Only",
+          "requiredPermissions": [],
+          "isVerifiedExecutable": true,
+          "parameterHints": []
+        }
+      ]
+    },
+    {
+      "id": "app.revolut",
+      "name": "Revolut",
+      "bundleIdentifier": "com.revolut.revolut",
+      "urlScheme": "revolut://",
+      "category": "Finance",
+      "summary": "Personal finance and card notifications. Open app via URL scheme or attach a read-only personal finance MCP server.",
+      "iconSymbol": "creditcard.fill",
+      "supportedIntegrationTypes": ["URL Scheme", "MCP Server"],
+      "requiredPermissions": [],
+      "discoverySource": "URL Scheme Probe",
+      "isUserRegistered": false,
+      "keywords": ["revolut", "payment", "card", "transfer", "bank", "charge"],
+      "capabilities": [
+        {
+          "id": "revolut.open",
+          "title": "Open Revolut",
+          "summary": "Launch Revolut to inspect transactions and card activity.",
+          "integrationType": "URL Scheme",
+          "actionIdentifier": "url.open",
+          "sensitivity": "Read Only",
+          "requiredPermissions": [],
+          "isVerifiedExecutable": true,
+          "parameterHints": []
+        }
+      ]
+    },
+    {
+      "id": "app.paypal",
+      "name": "PayPal",
+      "bundleIdentifier": "com.yourcompany.PPClient",
+      "urlScheme": "paypal://",
+      "category": "Finance",
+      "summary": "Payment confirmations and subscription receipts. Detectable via paypal:// URL scheme.",
+      "iconSymbol": "dollarsign.circle",
+      "supportedIntegrationTypes": ["URL Scheme", "REST API"],
+      "requiredPermissions": [],
+      "discoverySource": "URL Scheme Probe",
+      "isUserRegistered": false,
+      "keywords": ["paypal", "payment", "receipt", "subscription", "refund"],
+      "capabilities": [
+        {
+          "id": "paypal.open",
+          "title": "Open PayPal",
+          "summary": "Launch PayPal via URL scheme.",
+          "integrationType": "URL Scheme",
+          "actionIdentifier": "url.open",
+          "sensitivity": "Read Only",
+          "requiredPermissions": [],
+          "isVerifiedExecutable": true,
+          "parameterHints": []
+        }
+      ]
+    },
+    {
+      "id": "app.amazon",
+      "name": "Amazon Shopping",
+      "bundleIdentifier": "com.amazon.Amazon",
+      "urlScheme": "amazon://",
+      "category": "Shopping",
+      "summary": "Retail order and shipment updates. Connect a shipment-tracking MCP server or open the Amazon app directly.",
+      "iconSymbol": "shippingbox",
+      "supportedIntegrationTypes": ["URL Scheme", "MCP Server"],
+      "requiredPermissions": [],
+      "discoverySource": "URL Scheme Probe",
+      "isUserRegistered": false,
+      "keywords": ["amazon", "order", "shipped", "package", "delivery", "tracking"],
+      "capabilities": [
+        {
+          "id": "amazon.open",
+          "title": "Open Amazon",
+          "summary": "Open Amazon Shopping via amazon:// URL scheme.",
+          "integrationType": "URL Scheme",
+          "actionIdentifier": "url.open",
+          "sensitivity": "Read Only",
+          "requiredPermissions": [],
+          "isVerifiedExecutable": true,
+          "parameterHints": []
+        }
+      ]
+    },
+    {
+      "id": "app.ubereats",
+      "name": "Uber Eats",
+      "bundleIdentifier": "com.ubercab.UberEats",
+      "urlScheme": "ubereats://",
+      "category": "Food and Delivery",
+      "summary": "Food delivery status and courier notifications. Connect a delivery MCP server for live status or open via URL scheme.",
+      "iconSymbol": "bag.fill",
+      "supportedIntegrationTypes": ["URL Scheme", "MCP Server", "Shortcuts"],
+      "requiredPermissions": [],
+      "discoverySource": "URL Scheme Probe",
+      "isUserRegistered": false,
+      "keywords": ["uber eats", "ubereats", "food", "delivery", "courier", "driver", "order"],
+      "capabilities": [
+        {
+          "id": "ubereats.open",
+          "title": "Open Uber Eats",
+          "summary": "Launch Uber Eats via ubereats:// URL scheme.",
+          "integrationType": "URL Scheme",
+          "actionIdentifier": "url.open",
+          "sensitivity": "Read Only",
+          "requiredPermissions": [],
+          "isVerifiedExecutable": true,
+          "parameterHints": []
+        }
+      ]
+    },
+    {
+      "id": "app.deliveroo",
+      "name": "Deliveroo",
+      "bundleIdentifier": "com.deliveroo.orderapp",
+      "urlScheme": "deliveroo://",
+      "category": "Food and Delivery",
+      "summary": "Restaurant and grocery delivery updates. Detectable via deliveroo:// URL scheme.",
+      "iconSymbol": "bicycle",
+      "supportedIntegrationTypes": ["URL Scheme", "MCP Server"],
+      "requiredPermissions": [],
+      "discoverySource": "URL Scheme Probe",
+      "isUserRegistered": false,
+      "keywords": ["deliveroo", "food", "delivery", "rider", "order"],
+      "capabilities": [
+        {
+          "id": "deliveroo.open",
+          "title": "Open Deliveroo",
+          "summary": "Launch Deliveroo via deliveroo:// URL scheme.",
+          "integrationType": "URL Scheme",
+          "actionIdentifier": "url.open",
+          "sensitivity": "Read Only",
+          "requiredPermissions": [],
+          "isVerifiedExecutable": true,
+          "parameterHints": []
+        }
+      ]
+    },
+    {
+      "id": "app.flighty",
+      "name": "Flighty",
+      "bundleIdentifier": "com.flightyapp.flighty",
+      "urlScheme": "flighty://",
+      "category": "Travel",
+      "summary": "Real-time flight tracking and gate alerts. Pair with a travel MCP server or launch directly via flighty://.",
+      "iconSymbol": "airplane.departure",
+      "supportedIntegrationTypes": ["URL Scheme", "MCP Server", "Shortcuts"],
+      "requiredPermissions": [],
+      "discoverySource": "URL Scheme Probe",
+      "isUserRegistered": false,
+      "keywords": ["flight", "gate", "boarding", "airline", "delay", "airport", "flighty"],
+      "capabilities": [
+        {
+          "id": "flighty.open",
+          "title": "Open Flighty",
+          "summary": "Launch Flighty via flighty:// URL scheme.",
+          "integrationType": "URL Scheme",
+          "actionIdentifier": "url.open",
+          "sensitivity": "Read Only",
+          "requiredPermissions": [],
+          "isVerifiedExecutable": true,
+          "parameterHints": []
+        }
+      ]
+    },
+    {
+      "id": "app.notion",
+      "name": "Notion",
+      "bundleIdentifier": "notion.id",
+      "urlScheme": "notion://",
+      "category": "Productivity",
+      "summary": "Connected workspace and notes. Supports official Notion MCP servers, REST APIs, and URL scheme launching.",
+      "iconSymbol": "doc.text",
+      "documentationURL": "https://developers.notion.com/docs/mcp",
+      "supportedIntegrationTypes": ["MCP Server", "REST API", "URL Scheme"],
+      "requiredPermissions": [],
+      "discoverySource": "URL Scheme Probe",
+      "isUserRegistered": false,
+      "keywords": ["notion", "workspace", "note", "page", "database", "comment"],
+      "capabilities": [
+        {
+          "id": "notion.open",
+          "title": "Open Notion",
+          "summary": "Launch Notion via notion:// URL scheme.",
+          "integrationType": "URL Scheme",
+          "actionIdentifier": "url.open",
+          "sensitivity": "Read Only",
+          "requiredPermissions": [],
+          "isVerifiedExecutable": true,
+          "parameterHints": []
+        }
+      ]
+    },
+    {
+      "id": "app.linear",
+      "name": "Linear",
+      "bundleIdentifier": "com.linear",
+      "urlScheme": "linear://",
+      "category": "Productivity",
+      "summary": "Issue tracking and engineering workflows. Supports official Linear MCP server and URL scheme.",
+      "iconSymbol": "checklist.checked",
+      "documentationURL": "https://linear.app/docs/mcp",
+      "supportedIntegrationTypes": ["MCP Server", "REST API", "URL Scheme"],
+      "requiredPermissions": [],
+      "discoverySource": "URL Scheme Probe",
+      "isUserRegistered": false,
+      "keywords": ["linear", "issue", "ticket", "sprint", "triage"],
+      "capabilities": [
+        {
+          "id": "linear.open",
+          "title": "Open Linear",
+          "summary": "Launch Linear via linear:// URL scheme.",
+          "integrationType": "URL Scheme",
+          "actionIdentifier": "url.open",
+          "sensitivity": "Read Only",
+          "requiredPermissions": [],
+          "isVerifiedExecutable": true,
+          "parameterHints": []
+        }
+      ]
+    },
+    {
+      "id": "app.instagram",
+      "name": "Instagram",
+      "bundleIdentifier": "com.burbn.instagram",
+      "urlScheme": "instagram://",
+      "category": "Social Media",
+      "summary": "Social activity and direct message alerts. Detectable via instagram:// URL scheme.",
+      "iconSymbol": "camera",
+      "supportedIntegrationTypes": ["URL Scheme"],
+      "requiredPermissions": [],
+      "discoverySource": "URL Scheme Probe",
+      "isUserRegistered": false,
+      "keywords": ["instagram", "dm", "follower", "mention", "reel"],
+      "capabilities": [
+        {
+          "id": "instagram.open",
+          "title": "Open Instagram",
+          "summary": "Launch Instagram via URL scheme.",
+          "integrationType": "URL Scheme",
+          "actionIdentifier": "url.open",
+          "sensitivity": "Read Only",
+          "requiredPermissions": [],
+          "isVerifiedExecutable": true,
+          "parameterHints": []
+        }
+      ]
+    },
+    {
+      "id": "app.spotify",
+      "name": "Spotify",
+      "bundleIdentifier": "com.spotify.client",
+      "urlScheme": "spotify://",
+      "category": "Entertainment",
+      "summary": "Music, podcasts, and subscription alerts. Detectable via spotify:// URL scheme.",
+      "iconSymbol": "music.note",
+      "supportedIntegrationTypes": ["URL Scheme", "REST API"],
+      "requiredPermissions": [],
+      "discoverySource": "URL Scheme Probe",
+      "isUserRegistered": false,
+      "keywords": ["spotify", "music", "podcast", "playlist", "subscription"],
+      "capabilities": [
+        {
+          "id": "spotify.open",
+          "title": "Open Spotify",
+          "summary": "Launch Spotify via spotify:// URL scheme.",
+          "integrationType": "URL Scheme",
+          "actionIdentifier": "url.open",
+          "sensitivity": "Read Only",
+          "requiredPermissions": [],
+          "isVerifiedExecutable": true,
+          "parameterHints": []
+        }
+      ]
+    },
+    {
+      "id": "app.strava",
+      "name": "Strava",
+      "bundleIdentifier": "com.strava.stravaride",
+      "urlScheme": "strava://",
+      "category": "Health and Fitness",
+      "summary": "Activity tracking and club alerts. Detectable via strava:// URL scheme.",
+      "iconSymbol": "figure.run",
+      "supportedIntegrationTypes": ["URL Scheme", "REST API"],
+      "requiredPermissions": [],
+      "discoverySource": "URL Scheme Probe",
+      "isUserRegistered": false,
+      "keywords": ["strava", "run", "workout", "fitness", "cycling"],
+      "capabilities": [
+        {
+          "id": "strava.open",
+          "title": "Open Strava",
+          "summary": "Launch Strava via strava:// URL scheme.",
+          "integrationType": "URL Scheme",
+          "actionIdentifier": "url.open",
+          "sensitivity": "Read Only",
+          "requiredPermissions": [],
+          "isVerifiedExecutable": true,
+          "parameterHints": []
+        }
+      ]
+    },
+    {
+      "id": "notifierai.demo_mcp_hub",
+      "name": "NotifierAI Demo Hub",
+      "bundleIdentifier": "com.notifierai.app.demohub",
+      "category": "Other",
+      "summary": "Built-in local MCP demonstration service exposing deterministic tools (order tracking, flight status lookup, receipt parsing, subscription audit) for testing without external servers or API keys.",
+      "iconSymbol": "cpu",
+      "supportedIntegrationTypes": ["MCP Server"],
+      "requiredPermissions": [],
+      "discoverySource": "MCP Server",
+      "isUserRegistered": false,
+      "keywords": ["demo", "mcp", "tracking", "order", "flight", "subscription", "receipt"],
+      "capabilities": []
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "name": "notifierai-mock-mcp-server",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Zero-dependency Streamable HTTP MCP 2025-03-26 test server for NotifierAI",
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs"
+  }
+}

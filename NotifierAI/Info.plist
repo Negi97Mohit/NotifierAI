@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>$(DEVELOPMENT_LANGUAGE)</string>
+	<key>CFBundleDisplayName</key>
+	<string>NotifierAI</string>
+	<key>CFBundleExecutable</key>
+	<string>$(EXECUTABLE_NAME)</string>
+	<key>CFBundleIdentifier</key>
+	<string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
+	<key>CFBundleInfoDictionaryVersion</key>
+	<string>6.0</string>
+	<key>CFBundleName</key>
+	<string>$(PRODUCT_NAME)</string>
+	<key>CFBundlePackageType</key>
+	<string>$(PRODUCT_BUNDLE_TYPE)</string>
+	<key>CFBundleShortVersionString</key>
+	<string>1.0.0</string>
+	<key>CFBundleVersion</key>
+	<string>1</string>
+	<key>LSRequiresIPhoneOS</key>
+	<true/>
+	<key>UIApplicationSceneManifest</key>
+	<dict>
+		<key>UIApplicationSupportsMultipleScenes</key>
+		<false/>
+	</dict>
+	<key>UILaunchScreen</key>
+	<dict>
+		<key>UIColorName</key>
+		<string>AccentColor</string>
+	</dict>
+	<key>UISupportedInterfaceOrientations</key>
+	<array>
+		<string>UIInterfaceOrientationPortrait</string>
+		<string>UIInterfaceOrientationLandscapeLeft</string>
+		<string>UIInterfaceOrientationLandscapeRight</string>
+	</array>
+	<key>UISupportedInterfaceOrientations~ipad</key>
+	<array>
+		<string>UIInterfaceOrientationPortrait</string>
+		<string>UIInterfaceOrientationPortraitUpsideDown</string>
+		<string>UIInterfaceOrientationLandscapeLeft</string>
+		<string>UIInterfaceOrientationLandscapeRight</string>
+	</array>
+	<key>NSCalendarsFullAccessUsageDescription</key>
+	<string>NotifierAI uses Calendar access to display upcoming events, detect scheduling conflicts, and create events when you request them.</string>
+	<key>NSRemindersFullAccessUsageDescription</key>
+	<string>NotifierAI uses Reminders access to display upcoming tasks, create new reminders, and mark reminders complete at your request.</string>
+	<key>NSContactsUsageDescription</key>
+	<string>NotifierAI uses Contacts access only when you look up a contact or run a contact-related action.</string>
+	<key>NSAppTransportSecurity</key>
+	<dict>
+		<key>NSAllowsLocalNetworking</key>
+		<true/>
+	</dict>
+	<key>LSApplicationQueriesSchemes</key>
+	<array>
+		<string>calshow</string>
+		<string>x-apple-reminderkit</string>
+		<string>shortcuts</string>
+		<string>mailto</string>
+		<string>sms</string>
+		<string>tel</string>
+		<string>whatsapp</string>
+		<string>tg</string>
+		<string>slack</string>
+		<string>msteams</string>
+		<string>googlegmail</string>
+		<string>ms-outlook</string>
+		<string>revolut</string>
+		<string>paypal</string>
+		<string>wise</string>
+		<string>amazon</string>
+		<string>uber</string>
+		<string>ubereats</string>
+		<string>deliveroo</string>
+		<string>doordash</string>
+		<string>flighty</string>
+		<string>notion</string>
+		<string>obsidian</string>
+		<string>todoist</string>
+		<string>linear</string>
+		<string>spotify</string>
+		<string>youtube</string>
+		<string>instagram</string>
+		<string>twitter</string>
+		<string>maps</string>
+		<string>comgooglemaps</string>
+		<string>apple-health</string>
+		<string>strava</string>
+	</array>
+</dict>
+</plist>

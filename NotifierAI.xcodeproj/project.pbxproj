@@ -1,0 +1,528 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		E296F2CD27C55D7E98B16775 /* AppContainer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 90696D00C9C65AA386071949 /* AppContainer.swift */; };
+		5B194393F2E9520A85581DB8 /* NotifierAIApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9C2BA852584D5B2194E27F9C /* NotifierAIApp.swift */; };
+		02D4651F321F5AE1B98E30F4 /* RootTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = ABA01AB425015F7792BA22E9 /* RootTabView.swift */; };
+		CB6AD698E2AD5E9081EA62B0 /* Components.swift in Sources */ = {isa = PBXBuildFile; fileRef = 56836750701A5B4EBF67ADC0 /* Components.swift */; };
+		5AB60D0DD1C556F1802EAC8B /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = D43C534127FE566E8EDD486E /* Theme.swift */; };
+		4832D47062A854919B7D72E9 /* ActivityModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA324947A4D25A6891E7DB93 /* ActivityModels.swift */; };
+		EC292BC4316C563683A801EB /* AppCategory.swift in Sources */ = {isa = PBXBuildFile; fileRef = A9EA6E6F332358C5AAC2E2E7 /* AppCategory.swift */; };
+		615D92A76B67565584ACF75D /* AppProfile.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1206D5F33E75569B9590F8D /* AppProfile.swift */; };
+		8D297C605AC75E8293C16561 /* IntegrationModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1DD3667B6B8E50178F65CD3A /* IntegrationModels.swift */; };
+		2A9819C86C8A5D4BA0C8E3BD /* MCPModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1E1FD59C9135F1C885A08B1 /* MCPModels.swift */; };
+		E79C630A1E2D5A5F953F9331 /* NotificationModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 34A4417EEBEB5699B871CB8E /* NotificationModels.swift */; };
+		53FF23FC06EC51D2A85AC301 /* LocalStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3105E512E079529DBE3CF6BA /* LocalStore.swift */; };
+		452BCD2CEAB5513BB2F94B64 /* PersistenceModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3514DEB9DADE5B2EBF248DD1 /* PersistenceModels.swift */; };
+		FCBCB32EBB495327ADDDDA35 /* KeychainStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3D7956BC68BA56A986346C54 /* KeychainStore.swift */; };
+		BAF7F18B58C452C6BE37B210 /* ActivityView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 34FD678922CB5026853D7204 /* ActivityView.swift */; };
+		BD4FAF80B07A522ABA85E84E /* AppDirectoryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B915811E35AA5592AEF628DF /* AppDirectoryView.swift */; };
+		2CC3AF23230C5D63BBC06592 /* AppProfileDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0E6D4F8B35A45D33A18424C2 /* AppProfileDetailView.swift */; };
+		CFC534865B5854BE80A11961 /* ManualAppRegistrationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AAE8E37F05D85C1883E8ECA2 /* ManualAppRegistrationView.swift */; };
+		F186560C1E8051E7AE3016EA /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E8759E1928125B9EBDD602D0 /* HomeView.swift */; };
+		E7FC00D70E035D148F804038 /* NotificationSimulatorSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3CE189C49D6D50D3B871F233 /* NotificationSimulatorSheet.swift */; };
+		78F8FD386E0950A19FC85B60 /* AddMCPServerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00DB34AD2D6B5E66B17C8891 /* AddMCPServerView.swift */; };
+		A2B4D7EDB9B05FE29C48F10B /* MCPConnectionsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3C1E7821C2045E20AD7E7962 /* MCPConnectionsView.swift */; };
+		C57A87B3C2215C469474801A /* MCPServerDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB3181A0A0F6544598AD0DAF /* MCPServerDetailView.swift */; };
+		44A706A3F29356918B269A4D /* MCPToolExecutionSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5402413F3D4504B93D23CF1 /* MCPToolExecutionSheet.swift */; };
+		E23F8383E13951F4AF3D5600 /* NativeWorkspaceView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 02A5CB3F27D755ABAE0EB641 /* NativeWorkspaceView.swift */; };
+		D0FAFB39FD1B5455B6A6765C /* ArchitectureDiagnosticsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 396BBA999D4358DD97F1B725 /* ArchitectureDiagnosticsView.swift */; };
+		98801E5ADCAD51529C8F7092 /* ClaudeConfigurationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9B5979FF1F1A578D98ECB0F3 /* ClaudeConfigurationView.swift */; };
+		E391675C4FF75587BE8B41BC /* PermissionsSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FE189FA31341550DB1F8EA76 /* PermissionsSettingsView.swift */; };
+		28C2549E19525BFAB3871C8F /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0EFA3AD201AF5E1B8FAB74A7 /* SettingsView.swift */; };
+		606CE1D96665560F9FC9E74A /* AIProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = F7EBE8AF9139593AA17951EA /* AIProvider.swift */; };
+		2A65D9001C2757CDAF0F3FEA /* ClaudeConfigService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 86B9857B5DAC5E5AA76AB3B2 /* ClaudeConfigService.swift */; };
+		004C216162BB5E67A9A6ED58 /* ActionEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3A97AAD1D4105C5C918601D7 /* ActionEngine.swift */; };
+		EB39D72521925F0286596D14 /* AppDiscoveryService.swift in Sources */ = {isa = PBXBuildFile; fileRef = D2EB96AFADED5DD5BA272064 /* AppDiscoveryService.swift */; };
+		11AF9CBE4C225796A97238B6 /* NotificationIntelligenceEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 29A24ADC148D59BAA7518226 /* NotificationIntelligenceEngine.swift */; };
+		AD0A489ACA9A58E6A0BBE4C1 /* SampleNotifications.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8231BA2A0DA3503FBEF48058 /* SampleNotifications.swift */; };
+		09A8E65FE3F8586F9F161A49 /* MCPClientService.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC25FC35B0515FE9BD69F597 /* MCPClientService.swift */; };
+		CE6902E042D95EF1833623BC /* MCPTransport.swift in Sources */ = {isa = PBXBuildFile; fileRef = 191FBB91D7D85B538B4F889C /* MCPTransport.swift */; };
+		B06F8EAB05FC507BB0E19DAA /* CalendarService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3CD2CBA43BD855CA90778230 /* CalendarService.swift */; };
+		56E062157BF05DCC976525A7 /* ContactsService.swift in Sources */ = {isa = PBXBuildFile; fileRef = E152DEFF6291510F872E442A /* ContactsService.swift */; };
+		3F51239CC8F152909DA6F17F /* PermissionManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0EC9C34D1FE952C79F3C17D4 /* PermissionManager.swift */; };
+		86ECE41C68AE521C87BC19D8 /* RemindersService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0B0BEEF06F5955D8B5E55FB9 /* RemindersService.swift */; };
+		4A726AB9436B5FDDAB739C3D /* ShortcutsService.swift in Sources */ = {isa = PBXBuildFile; fileRef = D72BD619A95A54A3ADAFA76C /* ShortcutsService.swift */; };
+		B26119FE47D55F15B6000746 /* NotificationManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 58FA4B98C22D509E874788DE /* NotificationManager.swift */; };
+		3CE2F50D7AE7549E9FD1DE43 /* NotifierAppIntents.swift in Sources */ = {isa = PBXBuildFile; fileRef = E3ED0C6244F154EAAFDD04E6 /* NotifierAppIntents.swift */; };
+		2723488D77575EFAA3BC2EA2 /* IntegrationRegistry.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5B565A02CEA5E0FAB630B19 /* IntegrationRegistry.swift */; };
+		E0FF50BD3B42519F8975A919 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 8FBB4BD1D9985FABAC8C2FDD /* Assets.xcassets */; };
+		05772801FF9C539B83BBA163 /* DefaultAppManifests.json in Resources */ = {isa = PBXBuildFile; fileRef = EE163AF8464B595ABD56F20F /* DefaultAppManifests.json */; };
+		3C38EDEB307D5CF59C8C6DDA /* ActionEngineTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D5967784E83D54E483AD779F /* ActionEngineTests.swift */; };
+		A6F68389C37E52738B3E6337 /* IntegrationRegistryTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 73E6E9370F3657938D848D0A /* IntegrationRegistryTests.swift */; };
+		AF080EB3C1E5594EB8045F19 /* MCPClientTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A25B512F3AB652EDB3C8FF91 /* MCPClientTests.swift */; };
+		036B8861A88658F3B5F4064B /* NotificationIntelligenceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 90D240ED253A5DDAB0F8236C /* NotificationIntelligenceTests.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		8AE03C2FECB25EF9AA18A0BE /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 58284DD97058559788F10840 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 2364F26775105EBCB7EFA66B;
+			remoteInfo = NotifierAI;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		90696D00C9C65AA386071949 /* AppContainer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "AppContainer.swift"; path = "NotifierAI/App/AppContainer.swift"; sourceTree = SOURCE_ROOT; };
+		9C2BA852584D5B2194E27F9C /* NotifierAIApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "NotifierAIApp.swift"; path = "NotifierAI/App/NotifierAIApp.swift"; sourceTree = SOURCE_ROOT; };
+		ABA01AB425015F7792BA22E9 /* RootTabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "RootTabView.swift"; path = "NotifierAI/App/RootTabView.swift"; sourceTree = SOURCE_ROOT; };
+		56836750701A5B4EBF67ADC0 /* Components.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "Components.swift"; path = "NotifierAI/Core/DesignSystem/Components.swift"; sourceTree = SOURCE_ROOT; };
+		D43C534127FE566E8EDD486E /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "Theme.swift"; path = "NotifierAI/Core/DesignSystem/Theme.swift"; sourceTree = SOURCE_ROOT; };
+		AA324947A4D25A6891E7DB93 /* ActivityModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "ActivityModels.swift"; path = "NotifierAI/Core/Models/ActivityModels.swift"; sourceTree = SOURCE_ROOT; };
+		A9EA6E6F332358C5AAC2E2E7 /* AppCategory.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "AppCategory.swift"; path = "NotifierAI/Core/Models/AppCategory.swift"; sourceTree = SOURCE_ROOT; };
+		B1206D5F33E75569B9590F8D /* AppProfile.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "AppProfile.swift"; path = "NotifierAI/Core/Models/AppProfile.swift"; sourceTree = SOURCE_ROOT; };
+		1DD3667B6B8E50178F65CD3A /* IntegrationModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "IntegrationModels.swift"; path = "NotifierAI/Core/Models/IntegrationModels.swift"; sourceTree = SOURCE_ROOT; };
+		F1E1FD59C9135F1C885A08B1 /* MCPModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "MCPModels.swift"; path = "NotifierAI/Core/Models/MCPModels.swift"; sourceTree = SOURCE_ROOT; };
+		34A4417EEBEB5699B871CB8E /* NotificationModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "NotificationModels.swift"; path = "NotifierAI/Core/Models/NotificationModels.swift"; sourceTree = SOURCE_ROOT; };
+		3105E512E079529DBE3CF6BA /* LocalStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "LocalStore.swift"; path = "NotifierAI/Core/Persistence/LocalStore.swift"; sourceTree = SOURCE_ROOT; };
+		3514DEB9DADE5B2EBF248DD1 /* PersistenceModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "PersistenceModels.swift"; path = "NotifierAI/Core/Persistence/PersistenceModels.swift"; sourceTree = SOURCE_ROOT; };
+		3D7956BC68BA56A986346C54 /* KeychainStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "KeychainStore.swift"; path = "NotifierAI/Core/Security/KeychainStore.swift"; sourceTree = SOURCE_ROOT; };
+		34FD678922CB5026853D7204 /* ActivityView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "ActivityView.swift"; path = "NotifierAI/Features/Activity/ActivityView.swift"; sourceTree = SOURCE_ROOT; };
+		B915811E35AA5592AEF628DF /* AppDirectoryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "AppDirectoryView.swift"; path = "NotifierAI/Features/AppDirectory/AppDirectoryView.swift"; sourceTree = SOURCE_ROOT; };
+		0E6D4F8B35A45D33A18424C2 /* AppProfileDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "AppProfileDetailView.swift"; path = "NotifierAI/Features/AppDirectory/AppProfileDetailView.swift"; sourceTree = SOURCE_ROOT; };
+		AAE8E37F05D85C1883E8ECA2 /* ManualAppRegistrationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "ManualAppRegistrationView.swift"; path = "NotifierAI/Features/AppDirectory/ManualAppRegistrationView.swift"; sourceTree = SOURCE_ROOT; };
+		E8759E1928125B9EBDD602D0 /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "HomeView.swift"; path = "NotifierAI/Features/Home/HomeView.swift"; sourceTree = SOURCE_ROOT; };
+		3CE189C49D6D50D3B871F233 /* NotificationSimulatorSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "NotificationSimulatorSheet.swift"; path = "NotifierAI/Features/Home/NotificationSimulatorSheet.swift"; sourceTree = SOURCE_ROOT; };
+		00DB34AD2D6B5E66B17C8891 /* AddMCPServerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "AddMCPServerView.swift"; path = "NotifierAI/Features/MCP/AddMCPServerView.swift"; sourceTree = SOURCE_ROOT; };
+		3C1E7821C2045E20AD7E7962 /* MCPConnectionsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "MCPConnectionsView.swift"; path = "NotifierAI/Features/MCP/MCPConnectionsView.swift"; sourceTree = SOURCE_ROOT; };
+		DB3181A0A0F6544598AD0DAF /* MCPServerDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "MCPServerDetailView.swift"; path = "NotifierAI/Features/MCP/MCPServerDetailView.swift"; sourceTree = SOURCE_ROOT; };
+		E5402413F3D4504B93D23CF1 /* MCPToolExecutionSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "MCPToolExecutionSheet.swift"; path = "NotifierAI/Features/MCP/MCPToolExecutionSheet.swift"; sourceTree = SOURCE_ROOT; };
+		02A5CB3F27D755ABAE0EB641 /* NativeWorkspaceView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "NativeWorkspaceView.swift"; path = "NotifierAI/Features/NativeIntegrations/NativeWorkspaceView.swift"; sourceTree = SOURCE_ROOT; };
+		396BBA999D4358DD97F1B725 /* ArchitectureDiagnosticsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "ArchitectureDiagnosticsView.swift"; path = "NotifierAI/Features/Settings/ArchitectureDiagnosticsView.swift"; sourceTree = SOURCE_ROOT; };
+		9B5979FF1F1A578D98ECB0F3 /* ClaudeConfigurationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "ClaudeConfigurationView.swift"; path = "NotifierAI/Features/Settings/ClaudeConfigurationView.swift"; sourceTree = SOURCE_ROOT; };
+		FE189FA31341550DB1F8EA76 /* PermissionsSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "PermissionsSettingsView.swift"; path = "NotifierAI/Features/Settings/PermissionsSettingsView.swift"; sourceTree = SOURCE_ROOT; };
+		0EFA3AD201AF5E1B8FAB74A7 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "SettingsView.swift"; path = "NotifierAI/Features/Settings/SettingsView.swift"; sourceTree = SOURCE_ROOT; };
+		F7EBE8AF9139593AA17951EA /* AIProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "AIProvider.swift"; path = "NotifierAI/Services/AI/AIProvider.swift"; sourceTree = SOURCE_ROOT; };
+		86B9857B5DAC5E5AA76AB3B2 /* ClaudeConfigService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "ClaudeConfigService.swift"; path = "NotifierAI/Services/AI/ClaudeConfigService.swift"; sourceTree = SOURCE_ROOT; };
+		3A97AAD1D4105C5C918601D7 /* ActionEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "ActionEngine.swift"; path = "NotifierAI/Services/Actions/ActionEngine.swift"; sourceTree = SOURCE_ROOT; };
+		D2EB96AFADED5DD5BA272064 /* AppDiscoveryService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "AppDiscoveryService.swift"; path = "NotifierAI/Services/Discovery/AppDiscoveryService.swift"; sourceTree = SOURCE_ROOT; };
+		29A24ADC148D59BAA7518226 /* NotificationIntelligenceEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "NotificationIntelligenceEngine.swift"; path = "NotifierAI/Services/Intelligence/NotificationIntelligenceEngine.swift"; sourceTree = SOURCE_ROOT; };
+		8231BA2A0DA3503FBEF48058 /* SampleNotifications.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "SampleNotifications.swift"; path = "NotifierAI/Services/Intelligence/SampleNotifications.swift"; sourceTree = SOURCE_ROOT; };
+		CC25FC35B0515FE9BD69F597 /* MCPClientService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "MCPClientService.swift"; path = "NotifierAI/Services/MCP/MCPClientService.swift"; sourceTree = SOURCE_ROOT; };
+		191FBB91D7D85B538B4F889C /* MCPTransport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "MCPTransport.swift"; path = "NotifierAI/Services/MCP/MCPTransport.swift"; sourceTree = SOURCE_ROOT; };
+		3CD2CBA43BD855CA90778230 /* CalendarService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "CalendarService.swift"; path = "NotifierAI/Services/Native/CalendarService.swift"; sourceTree = SOURCE_ROOT; };
+		E152DEFF6291510F872E442A /* ContactsService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "ContactsService.swift"; path = "NotifierAI/Services/Native/ContactsService.swift"; sourceTree = SOURCE_ROOT; };
+		0EC9C34D1FE952C79F3C17D4 /* PermissionManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "PermissionManager.swift"; path = "NotifierAI/Services/Native/PermissionManager.swift"; sourceTree = SOURCE_ROOT; };
+		0B0BEEF06F5955D8B5E55FB9 /* RemindersService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "RemindersService.swift"; path = "NotifierAI/Services/Native/RemindersService.swift"; sourceTree = SOURCE_ROOT; };
+		D72BD619A95A54A3ADAFA76C /* ShortcutsService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "ShortcutsService.swift"; path = "NotifierAI/Services/Native/ShortcutsService.swift"; sourceTree = SOURCE_ROOT; };
+		58FA4B98C22D509E874788DE /* NotificationManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "NotificationManager.swift"; path = "NotifierAI/Services/Notifications/NotificationManager.swift"; sourceTree = SOURCE_ROOT; };
+		E3ED0C6244F154EAAFDD04E6 /* NotifierAppIntents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "NotifierAppIntents.swift"; path = "NotifierAI/Services/Notifications/NotifierAppIntents.swift"; sourceTree = SOURCE_ROOT; };
+		E5B565A02CEA5E0FAB630B19 /* IntegrationRegistry.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "IntegrationRegistry.swift"; path = "NotifierAI/Services/Registry/IntegrationRegistry.swift"; sourceTree = SOURCE_ROOT; };
+		8FBB4BD1D9985FABAC8C2FDD /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; name = "Assets.xcassets"; path = "NotifierAI/Assets.xcassets"; sourceTree = SOURCE_ROOT; };
+		EE163AF8464B595ABD56F20F /* DefaultAppManifests.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; name = "DefaultAppManifests.json"; path = "NotifierAI/Resources/DefaultAppManifests.json"; sourceTree = SOURCE_ROOT; };
+		8F53EA20985B5AB4AF4FFE00 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; name = "Info.plist"; path = "NotifierAI/Info.plist"; sourceTree = SOURCE_ROOT; };
+		F1F65005B16D5C0E87FAF015 /* NotifierAI.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; name = "NotifierAI.entitlements"; path = "NotifierAI/NotifierAI.entitlements"; sourceTree = SOURCE_ROOT; };
+		D5967784E83D54E483AD779F /* ActionEngineTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "ActionEngineTests.swift"; path = "NotifierAITests/ActionEngineTests.swift"; sourceTree = SOURCE_ROOT; };
+		73E6E9370F3657938D848D0A /* IntegrationRegistryTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "IntegrationRegistryTests.swift"; path = "NotifierAITests/IntegrationRegistryTests.swift"; sourceTree = SOURCE_ROOT; };
+		A25B512F3AB652EDB3C8FF91 /* MCPClientTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "MCPClientTests.swift"; path = "NotifierAITests/MCPClientTests.swift"; sourceTree = SOURCE_ROOT; };
+		90D240ED253A5DDAB0F8236C /* NotificationIntelligenceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "NotificationIntelligenceTests.swift"; path = "NotifierAITests/NotificationIntelligenceTests.swift"; sourceTree = SOURCE_ROOT; };
+		1BACCBA708505DDB802DA4F5 /* NotifierAI.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = NotifierAI.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		786D26E8148654BC8B7F3D26 /* NotifierAITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = NotifierAITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		D91F31896BAA5726AEC8573C /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		74CF4C9E69A3565D84C3829D /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		C9D2A5898BFD5FCEA2407AC3 = {
+			isa = PBXGroup;
+			children = (
+				D20D233FBEEE53078A4600F3 /* NotifierAI */,
+				AAFC8AF8177E5D8193FB98A0 /* NotifierAITests */,
+				1107382EB08B5E96BC4F3B4D /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		D20D233FBEEE53078A4600F3 /* NotifierAI */ = {
+			isa = PBXGroup;
+			children = (
+				90696D00C9C65AA386071949 /* AppContainer.swift */,
+				9C2BA852584D5B2194E27F9C /* NotifierAIApp.swift */,
+				ABA01AB425015F7792BA22E9 /* RootTabView.swift */,
+				56836750701A5B4EBF67ADC0 /* Components.swift */,
+				D43C534127FE566E8EDD486E /* Theme.swift */,
+				AA324947A4D25A6891E7DB93 /* ActivityModels.swift */,
+				A9EA6E6F332358C5AAC2E2E7 /* AppCategory.swift */,
+				B1206D5F33E75569B9590F8D /* AppProfile.swift */,
+				1DD3667B6B8E50178F65CD3A /* IntegrationModels.swift */,
+				F1E1FD59C9135F1C885A08B1 /* MCPModels.swift */,
+				34A4417EEBEB5699B871CB8E /* NotificationModels.swift */,
+				3105E512E079529DBE3CF6BA /* LocalStore.swift */,
+				3514DEB9DADE5B2EBF248DD1 /* PersistenceModels.swift */,
+				3D7956BC68BA56A986346C54 /* KeychainStore.swift */,
+				34FD678922CB5026853D7204 /* ActivityView.swift */,
+				B915811E35AA5592AEF628DF /* AppDirectoryView.swift */,
+				0E6D4F8B35A45D33A18424C2 /* AppProfileDetailView.swift */,
+				AAE8E37F05D85C1883E8ECA2 /* ManualAppRegistrationView.swift */,
+				E8759E1928125B9EBDD602D0 /* HomeView.swift */,
+				3CE189C49D6D50D3B871F233 /* NotificationSimulatorSheet.swift */,
+				00DB34AD2D6B5E66B17C8891 /* AddMCPServerView.swift */,
+				3C1E7821C2045E20AD7E7962 /* MCPConnectionsView.swift */,
+				DB3181A0A0F6544598AD0DAF /* MCPServerDetailView.swift */,
+				E5402413F3D4504B93D23CF1 /* MCPToolExecutionSheet.swift */,
+				02A5CB3F27D755ABAE0EB641 /* NativeWorkspaceView.swift */,
+				396BBA999D4358DD97F1B725 /* ArchitectureDiagnosticsView.swift */,
+				9B5979FF1F1A578D98ECB0F3 /* ClaudeConfigurationView.swift */,
+				FE189FA31341550DB1F8EA76 /* PermissionsSettingsView.swift */,
+				0EFA3AD201AF5E1B8FAB74A7 /* SettingsView.swift */,
+				F7EBE8AF9139593AA17951EA /* AIProvider.swift */,
+				86B9857B5DAC5E5AA76AB3B2 /* ClaudeConfigService.swift */,
+				3A97AAD1D4105C5C918601D7 /* ActionEngine.swift */,
+				D2EB96AFADED5DD5BA272064 /* AppDiscoveryService.swift */,
+				29A24ADC148D59BAA7518226 /* NotificationIntelligenceEngine.swift */,
+				8231BA2A0DA3503FBEF48058 /* SampleNotifications.swift */,
+				CC25FC35B0515FE9BD69F597 /* MCPClientService.swift */,
+				191FBB91D7D85B538B4F889C /* MCPTransport.swift */,
+				3CD2CBA43BD855CA90778230 /* CalendarService.swift */,
+				E152DEFF6291510F872E442A /* ContactsService.swift */,
+				0EC9C34D1FE952C79F3C17D4 /* PermissionManager.swift */,
+				0B0BEEF06F5955D8B5E55FB9 /* RemindersService.swift */,
+				D72BD619A95A54A3ADAFA76C /* ShortcutsService.swift */,
+				58FA4B98C22D509E874788DE /* NotificationManager.swift */,
+				E3ED0C6244F154EAAFDD04E6 /* NotifierAppIntents.swift */,
+				E5B565A02CEA5E0FAB630B19 /* IntegrationRegistry.swift */,
+				8FBB4BD1D9985FABAC8C2FDD /* Assets.xcassets */,
+				EE163AF8464B595ABD56F20F /* DefaultAppManifests.json */,
+				8F53EA20985B5AB4AF4FFE00 /* Info.plist */,
+				F1F65005B16D5C0E87FAF015 /* NotifierAI.entitlements */,
+			);
+			name = NotifierAI;
+			sourceTree = "<group>";
+		};
+		AAFC8AF8177E5D8193FB98A0 /* NotifierAITests */ = {
+			isa = PBXGroup;
+			children = (
+				D5967784E83D54E483AD779F /* ActionEngineTests.swift */,
+				73E6E9370F3657938D848D0A /* IntegrationRegistryTests.swift */,
+				A25B512F3AB652EDB3C8FF91 /* MCPClientTests.swift */,
+				90D240ED253A5DDAB0F8236C /* NotificationIntelligenceTests.swift */,
+			);
+			name = NotifierAITests;
+			sourceTree = "<group>";
+		};
+		1107382EB08B5E96BC4F3B4D /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				1BACCBA708505DDB802DA4F5 /* NotifierAI.app */,
+				786D26E8148654BC8B7F3D26 /* NotifierAITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		2364F26775105EBCB7EFA66B /* NotifierAI */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = FBC6B1FC08F959BEA8D559A9 /* Build configuration list for PBXNativeTarget "NotifierAI" */;
+			buildPhases = (
+				2E68CE8FBA17508A97768230 /* Sources */,
+				D91F31896BAA5726AEC8573C /* Frameworks */,
+				65AEC5F783B550158EB883F1 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = NotifierAI;
+			productName = NotifierAI;
+			productReference = 1BACCBA708505DDB802DA4F5 /* NotifierAI.app */;
+			productType = "com.apple.product-type.application";
+		};
+		BFBE024EF4EC573B99C8DA5B /* NotifierAITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 5DFC882C77C75115A487FF0E /* Build configuration list for PBXNativeTarget "NotifierAITests" */;
+			buildPhases = (
+				33F8C0219EEC5801A932C2F2 /* Sources */,
+				74CF4C9E69A3565D84C3829D /* Frameworks */,
+				4F2B3816798D502CB2CEBA1F /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				650780D6C5DE58B4BF04D601 /* PBXTargetDependency */,
+			);
+			name = NotifierAITests;
+			productName = NotifierAITests;
+			productReference = 786D26E8148654BC8B7F3D26 /* NotifierAITests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		58284DD97058559788F10840 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1600;
+				LastUpgradeCheck = 1600;
+			};
+			buildConfigurationList = 68FABF4DED4D58B292DF6A39 /* Build configuration list for PBXProject "NotifierAI" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = C9D2A5898BFD5FCEA2407AC3;
+			productRefGroup = 1107382EB08B5E96BC4F3B4D /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				2364F26775105EBCB7EFA66B /* NotifierAI */,
+				BFBE024EF4EC573B99C8DA5B /* NotifierAITests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		65AEC5F783B550158EB883F1 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				E0FF50BD3B42519F8975A919 /* Assets.xcassets in Resources */,
+				05772801FF9C539B83BBA163 /* DefaultAppManifests.json in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		4F2B3816798D502CB2CEBA1F /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		2E68CE8FBA17508A97768230 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				E296F2CD27C55D7E98B16775 /* AppContainer.swift in Sources */,
+				5B194393F2E9520A85581DB8 /* NotifierAIApp.swift in Sources */,
+				02D4651F321F5AE1B98E30F4 /* RootTabView.swift in Sources */,
+				CB6AD698E2AD5E9081EA62B0 /* Components.swift in Sources */,
+				5AB60D0DD1C556F1802EAC8B /* Theme.swift in Sources */,
+				4832D47062A854919B7D72E9 /* ActivityModels.swift in Sources */,
+				EC292BC4316C563683A801EB /* AppCategory.swift in Sources */,
+				615D92A76B67565584ACF75D /* AppProfile.swift in Sources */,
+				8D297C605AC75E8293C16561 /* IntegrationModels.swift in Sources */,
+				2A9819C86C8A5D4BA0C8E3BD /* MCPModels.swift in Sources */,
+				E79C630A1E2D5A5F953F9331 /* NotificationModels.swift in Sources */,
+				53FF23FC06EC51D2A85AC301 /* LocalStore.swift in Sources */,
+				452BCD2CEAB5513BB2F94B64 /* PersistenceModels.swift in Sources */,
+				FCBCB32EBB495327ADDDDA35 /* KeychainStore.swift in Sources */,
+				BAF7F18B58C452C6BE37B210 /* ActivityView.swift in Sources */,
+				BD4FAF80B07A522ABA85E84E /* AppDirectoryView.swift in Sources */,
+				2CC3AF23230C5D63BBC06592 /* AppProfileDetailView.swift in Sources */,
+				CFC534865B5854BE80A11961 /* ManualAppRegistrationView.swift in Sources */,
+				F186560C1E8051E7AE3016EA /* HomeView.swift in Sources */,
+				E7FC00D70E035D148F804038 /* NotificationSimulatorSheet.swift in Sources */,
+				78F8FD386E0950A19FC85B60 /* AddMCPServerView.swift in Sources */,
+				A2B4D7EDB9B05FE29C48F10B /* MCPConnectionsView.swift in Sources */,
+				C57A87B3C2215C469474801A /* MCPServerDetailView.swift in Sources */,
+				44A706A3F29356918B269A4D /* MCPToolExecutionSheet.swift in Sources */,
+				E23F8383E13951F4AF3D5600 /* NativeWorkspaceView.swift in Sources */,
+				D0FAFB39FD1B5455B6A6765C /* ArchitectureDiagnosticsView.swift in Sources */,
+				98801E5ADCAD51529C8F7092 /* ClaudeConfigurationView.swift in Sources */,
+				E391675C4FF75587BE8B41BC /* PermissionsSettingsView.swift in Sources */,
+				28C2549E19525BFAB3871C8F /* SettingsView.swift in Sources */,
+				606CE1D96665560F9FC9E74A /* AIProvider.swift in Sources */,
+				2A65D9001C2757CDAF0F3FEA /* ClaudeConfigService.swift in Sources */,
+				004C216162BB5E67A9A6ED58 /* ActionEngine.swift in Sources */,
+				EB39D72521925F0286596D14 /* AppDiscoveryService.swift in Sources */,
+				11AF9CBE4C225796A97238B6 /* NotificationIntelligenceEngine.swift in Sources */,
+				AD0A489ACA9A58E6A0BBE4C1 /* SampleNotifications.swift in Sources */,
+				09A8E65FE3F8586F9F161A49 /* MCPClientService.swift in Sources */,
+				CE6902E042D95EF1833623BC /* MCPTransport.swift in Sources */,
+				B06F8EAB05FC507BB0E19DAA /* CalendarService.swift in Sources */,
+				56E062157BF05DCC976525A7 /* ContactsService.swift in Sources */,
+				3F51239CC8F152909DA6F17F /* PermissionManager.swift in Sources */,
+				86ECE41C68AE521C87BC19D8 /* RemindersService.swift in Sources */,
+				4A726AB9436B5FDDAB739C3D /* ShortcutsService.swift in Sources */,
+				B26119FE47D55F15B6000746 /* NotificationManager.swift in Sources */,
+				3CE2F50D7AE7549E9FD1DE43 /* NotifierAppIntents.swift in Sources */,
+				2723488D77575EFAA3BC2EA2 /* IntegrationRegistry.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		33F8C0219EEC5801A932C2F2 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				3C38EDEB307D5CF59C8C6DDA /* ActionEngineTests.swift in Sources */,
+				A6F68389C37E52738B3E6337 /* IntegrationRegistryTests.swift in Sources */,
+				AF080EB3C1E5594EB8045F19 /* MCPClientTests.swift in Sources */,
+				036B8861A88658F3B5F4064B /* NotificationIntelligenceTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		650780D6C5DE58B4BF04D601 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 2364F26775105EBCB7EFA66B /* NotifierAI */;
+			targetProxy = 8AE03C2FECB25EF9AA18A0BE /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		E6446F57F73C50639E1A1C38 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.9;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		3200FF490C285BE6B1C8A975 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.9;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		A7FF276E1C5055ACA0EA36C9 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = NotifierAI/NotifierAI.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_PREVIEWS = YES;
+				INFOPLIST_FILE = NotifierAI/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.notifierai.app;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+			};
+			name = Debug;
+		};
+		7FD5481ED4FD5076B6509775 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = NotifierAI/NotifierAI.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_PREVIEWS = YES;
+				INFOPLIST_FILE = NotifierAI/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.notifierai.app;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+			};
+			name = Release;
+		};
+		63B5B68770FC52A1BAE51F1B /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = com.notifierai.app.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/NotifierAI.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/NotifierAI";
+			};
+			name = Debug;
+		};
+		D7EF6EAC8B4F51878C3AEB7D /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = com.notifierai.app.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/NotifierAI.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/NotifierAI";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		68FABF4DED4D58B292DF6A39 /* Build configuration list for PBXProject "NotifierAI" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				E6446F57F73C50639E1A1C38 /* Debug */,
+				3200FF490C285BE6B1C8A975 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		FBC6B1FC08F959BEA8D559A9 /* Build configuration list for PBXNativeTarget "NotifierAI" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A7FF276E1C5055ACA0EA36C9 /* Debug */,
+				7FD5481ED4FD5076B6509775 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		5DFC882C77C75115A487FF0E /* Build configuration list for PBXNativeTarget "NotifierAITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				63B5B68770FC52A1BAE51F1B /* Debug */,
+				D7EF6EAC8B4F51878C3AEB7D /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+	};
+	rootObject = 58284DD97058559788F10840 /* Project object */;
+}
