@@ -65,7 +65,7 @@ public struct ClaudeConfigurationView: View {
             }
 
             Section("Model Selection (Phase 2 Placeholder)") {
-                Picker("Preferred Model", selection: $container.claudeConfig.selectedModel) {
+                Picker("Preferred Model", selection: selectedModelBinding) {
                     ForEach(ClaudeModelOption.allCases) { model in
                         Text(model.displayName).tag(model)
                     }
@@ -96,5 +96,13 @@ public struct ClaudeConfigurationView: View {
         }
         .navigationTitle("Claude Configuration")
         .navigationBarTitleDisplayMode(.inline)
+    }
+
+    @MainActor
+    private var selectedModelBinding: Binding<ClaudeModelOption> {
+        Binding(
+            get: { container.claudeConfig.selectedModel },
+            set: { container.claudeConfig.selectedModel = $0 }
+        )
     }
 }

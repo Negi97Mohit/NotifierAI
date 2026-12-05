@@ -35,7 +35,7 @@ jobs:
           xcodebuild -showsdks | grep -i iphone
 
       - name: Run NotifierAITests on iOS Simulator
-        if: ${{ inputs.run_tests != false }}
+        if: ${{ github.event_name != 'workflow_dispatch' || inputs.run_tests == true }}
         run: |
           SIM_UDID=$(python3 -c '
           import json, subprocess, sys
@@ -58,8 +58,7 @@ jobs:
             -project NotifierAI.xcodeproj \
             -scheme NotifierAI \
             -destination "platform=iOS Simulator,id=${SIM_UDID}" \
-            -derivedDataPath build-sim \
-            CODE_SIGNING_ALLOWED=NO
+            -derivedDataPath build-sim
 
       - name: Build unsigned Release app for iOS
         run: |
